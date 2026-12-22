@@ -176,7 +176,7 @@ The GPU screen uses Metal on Apple silicon; set `KEPLERX_GPU=0` to run on the CP
 
 ## Citation
 
-> Betka, A. 2026, *Finding and validating 10 new exoplanets in the Kepler Bonus archival light curves*, https://adambetka.com/kepler-bonus-survey/, code: https://github.com/adambetka2/Kepler-Bonus-Survey
+> Betka, A. 2026, *Finding and validating 10 new exoplanets in the Kepler Bonus archival light curves*, https://adambetka.com/kepler-bonus-survey/, code: https://github.com/adambetka2/kepler-bonus
 
 ## License
 
