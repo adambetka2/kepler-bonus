@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "name": "calibration-sample",
+  "state": "BUILT",
+  "root": "data/calibration-sample",
+  "records": {
+    "plan.json": {
+      "path": "data/calibration-sample/plan.json",
+      "bytes": 5121,
+      "sha256": "deb3aa802959850ac6c02c9d6e6e19ac13529763ab842959105fda9374db55a5"
+    },
+    "summary.json": {
+      "path": "data/calibration-sample/summary.json",
+      "bytes": 2447,
+      "sha256": "0daad8d0e9252ab0f7200509ff8bdf3bc77f70c52478c29283c5efbf80fde9ca"
+    },
+    "quality.json": {
+      "path": "data/calibration-sample/quality.json",
+      "bytes": 23453,
+      "sha256": "149d700a3ccb7ccc308f04ee6f23877f5fe1fd72733c1ce495ab1c4ac220dcb7"
+    },
+    "audit.json": {
+      "path": "data/calibration-sample/audit.json",
+      "bytes": 607,
+      "sha256": "a056720f6a0c939217ddf6c053198586163d14750cd2857539f084dc7133d037"
+    },
+    "cases.parquet": {
+      "path": "data/calibration-sample/cases.parquet",
+      "bytes": 5692771,
+      "sha256": "bc7c0a7265198bd5eb73d0ba2ca1307c346a5e91fdba0a7efbbef879241fd1ed"
+    },
+    "signals.parquet": {
+      "path": "data/calibration-sample/signals.parquet",
+      "bytes": 3605015,
+      "sha256": "e9405f1a3c17944e5d0d3f1c8248df74e9e5d6529ed823440a8699feaab83ddc"
+    },
+    "host-features.parquet": {
+      "path": "data/calibration-sample/host-features.parquet",
+      "bytes": 1239516,
+      "sha256": "71015f374e1e7f4a77519fbd6ff64a8212098c6c5ebb59baf16f741c934c99d7"
+    },
+    "failures.json": {
+      "path": "data/calibration-sample/failures.json",
+      "bytes": 126,
+      "sha256": "55546f68b0a805970c2319c4f5caf8176d1d9e803f6c03153c7a459d46f3f0c7"
+    },
+    "artifact-validation.json": {
+      "path": "data/calibration-sample/artifact-validation.json",
+      "bytes": 3252,
+      "sha256": "9cfd185abea135d7286f0e63ac977de3fc2fdc0a060ad966a59b45417c473d93"
+    },
+    "validated-planets.json": {
+      "path": "data/calibration-sample/validated-planets.json",
+      "bytes": 3972,
+      "sha256": "d9be0288325a1900820a76c454d8e40c6fc2a34409c2a76847cb8d1c29a901cc"
+    },
+    "empty-curves.json": {
+      "path": "data/calibration-sample/empty-curves.json",
+      "bytes": 384,
+      "sha256": "ec5cbe1b10d7657f0ac9d6f884f6f7d422e004627242ee613663cb4142096611"
+    }
+  },
+  "manifests": {
+    "development-all": {
+      "path": "data/calibration-sample/manifests/development-all.jsonl",
+      "bytes": 1379196,
+      "sha256": "2cb1d4b0613413a849a7e218d67d02862d3ddb0ad19bfbe809dcb7bf91c88fdd"
+    },
+    "development-quick": {
+      "path": "data/calibration-sample/manifests/development-quick.jsonl",
+      "bytes": 224523,
+      "sha256": "d239a2e661fd1c73bcf5e0b4b8da5217c2b99c6e5f461017bdc71be52f186c05"
+    },
+    "holdout-all": {
+      "path": "data/calibration-sample/manifests/holdout-all.jsonl",
+      "bytes": 1357083,
+      "sha256": "03ab29d10c72b34c2e28aae7841444bd18e5be0063fc0d17156517b11cb5d41b"
+    },
+    "holdout-quick": {
+      "path": "data/calibration-sample/manifests/holdout-quick.jsonl",
+      "bytes": 204633,
+      "sha256": "153044d998788332141a55e3c906711bcda5a5b50946e8ca0404322d8de405a8"
+    }
+  }
+}

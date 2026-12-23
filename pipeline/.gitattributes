@@ -1,0 +1,2 @@
+# Preserve the frozen upstream reference and its original checksum.
+calibration/dwarf-sequence.txt -whitespace

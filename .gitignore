@@ -2,7 +2,7 @@
 /discSSD
 /discPCIe
 /vizier_cache/
-/pipeline/deterministic/target/
+/campaigns/v1/pipeline/deterministic/target/
 .DS_Store
 __pycache__/
 *.py[cod]
@@ -14,5 +14,5 @@ __pycache__/
 !.env.example
 
 # Scratch areas and half-written temp files
-fast_triceratops/scratch/
+tools/probability/scratch/
 *.partial-*

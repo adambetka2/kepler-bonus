@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "name": "calibration-sample-sap",
+  "state": "BUILT",
+  "view": "sap_flat",
+  "root": "data/calibration-sample-sap",
+  "records": {
+    "plan.json": {
+      "path": "data/calibration-sample-sap-r3/plan.json",
+      "bytes": 8109,
+      "sha256": "53fb77f12cac27f2366a9c32b2c4841204286f6ff7d136498b145ee573088e7c"
+    },
+    "summary.json": {
+      "path": "data/calibration-sample-sap-r3/summary.json",
+      "bytes": 1019,
+      "sha256": "06adbaf1742401ba37aa178af6f3f4a5e34acb1a59e744ab13eaf2ae979e4da2"
+    },
+    "audit.json": {
+      "path": "data/calibration-sample-sap-r3/audit.json",
+      "bytes": 856,
+      "sha256": "47f7d2fefdea00ffd01a3ec9b3c7c58746b0cc1e867827c76d613694a576257d"
+    },
+    "cases.parquet": {
+      "path": "data/calibration-sample-sap-r3/cases.parquet",
+      "bytes": 11038949,
+      "sha256": "4c56d41daffd85a69270364ae694e0844c051df790d8ac8faf51016d0a987cb8"
+    },
+    "signals.parquet": {
+      "path": "data/calibration-sample-sap-r3/signals.parquet",
+      "bytes": 6233577,
+      "sha256": "acf347fda67c2fbe0c75ace97e0125c0d56e9878a938c4585641bcb7fc3b58d5"
+    },
+    "host-features.parquet": {
+      "path": "data/calibration-sample-sap-r3/host-features.parquet",
+      "bytes": 2056993,
+      "sha256": "2f3de7074051b98cd1ee1d94b8cb9a4a7960b24d9486f17c264a152c506d17b5"
+    },
+    "failures.json": {
+      "path": "data/calibration-sample-sap-r3/failures.json",
+      "bytes": 17419,
+      "sha256": "a65fbf88f5d31df7b73c2360df6bb93a2d5042299fb07fcdd731b434d4d665e4"
+    },
+    "artifact-validation.json": {
+      "path": "data/calibration-sample-sap-r3/artifact-validation.json",
+      "bytes": 3333,
+      "sha256": "9df0fe464c690fef14404c6c2a5fb8e20b670144a612011c3e6b690006bf9b4b"
+    },
+    "validated-planets.json": {
+      "path": "data/calibration-sample-sap-r3/validated-planets.json",
+      "bytes": 3972,
+      "sha256": "d9be0288325a1900820a76c454d8e40c6fc2a34409c2a76847cb8d1c29a901cc"
+    },
+    "empty-curves.json": {
+      "path": "data/calibration-sample-sap-r3/empty-curves.json",
+      "bytes": 384,
+      "sha256": "261b3915f96abe99cfe28b327286fb46529aee7e06c1c5d3a8bf6edbbafe1a1e"
+    }
+  },
+  "manifests": {
+    "development-all": {
+      "path": "data/calibration-sample-sap-r3/manifests/development-all.jsonl",
+      "bytes": 4020666,
+      "sha256": "715d096f457692e61843b443dd545e36eb1713dfd7ee6322438d3930baba88e6"
+    },
+    "development-quick": {
+      "path": "data/calibration-sample-sap-r3/manifests/development-quick.jsonl",
+      "bytes": 643407,
+      "sha256": "c90bb6823f6994df617c31f229c52601ab7696129448566b1917369115195739"
+    },
+    "holdout-all": {
+      "path": "data/calibration-sample-sap-r3/manifests/holdout-all.jsonl",
+      "bytes": 3937423,
+      "sha256": "b34f5af416f838619c9a93ccf393c2d774e0a5b4ee29faa8cfd100dfed487ad4"
+    },
+    "holdout-quick": {
+      "path": "data/calibration-sample-sap-r3/manifests/holdout-quick.jsonl",
+      "bytes": 596980,
+      "sha256": "b77107e9c3925cb13b493d8f0b5179d64b589e958b92dc369934ae6d5cc3b89c"
+    }
+  }
+}
