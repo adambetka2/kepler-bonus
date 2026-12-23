@@ -81,7 +81,6 @@ The transit-search software of the main campaign is based on or inspired by [TRA
 | `pipeline/cuda/` | search and vetting in C and CUDA, used for the full sample |
 | `campaigns/` | code of v1 and v2 |
 | `tools/` | statistical validation and TESS photometry |
-| `atlas/` | reference light curves of planets and of signals that resemble them |
 
 ```bash
 bash pipeline/run.sh setup    # Python environment
