@@ -167,14 +167,17 @@ def test_bois_are_one_row_per_signal():
         )
         return merged(table)
 
-    # One signal in both products, its period known to a few parts in a thousand; another planet beside it.
+    # One signal in both products, its periods within 0.1%; another planet beside it.
     entries, chosen = bois(
         ("psf_flat", 5.0, 130.0, 12.0),
-        ("sap_flat", 5.01, 130.02, 11.0),
+        ("sap_flat", 5.004, 130.02, 11.0),
         ("sap_flat", 9.0, 131.0, 9.0),
     )
     assert [e[1] for e in entries] == ["psf_flat+sap_flat", "sap_flat"]
     assert chosen == {0, 1, 2}
+    # Periods further apart are two signals.
+    entries, _ = bois(("psf_flat", 5.0, 130.0, 12.0), ("sap_flat", 5.01, 130.02, 11.0))
+    assert [e[1] for e in entries] == ["psf_flat", "sap_flat"]
     # Localized on the star in one product is enough, in none it is no BOI.
     assert bois(
         ("psf_flat", 5.0, 130.0, 12.0), ("sap_flat", 5.0, 130.0, 11.0, 2.0, "ELSEWHERE")

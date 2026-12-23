@@ -306,8 +306,8 @@ def kepler_hosts(signals):
 
 
 def same_period(a, b):
-    """Periods within 1%: no two planets of a star, and as far as one quarter's data may misplace one."""
-    return abs(a.period - b.period) < 0.01 * a.period
+    """Periods within 0.1%."""
+    return abs(a.period - b.period) < 0.001 * a.period
 
 
 def same_signal(a, b):

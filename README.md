@@ -4,7 +4,7 @@ We searched the light curves of 406,547 *Kepler* background sources for transiti
 
 ## Main campaign (v3)
 
-We used two photometric products, the flattened PSF photometry (PSF Flat, 250,923 sources) and the simple aperture photometry (SAP, all sources), and searched for periods of 0.5–500 d. Of the 1,938,018 detections, 14,078 signals passed five vetting tests, and 1452 signals around 1298 stars were attributed to their source in the *Kepler* pixels. We refer to them as KBonus objects of interest (BOIs). Of these, 474 were found in both products, and 113 stars host more than one. The BOIs include 12 confirmed *Kepler* planets that were rediscovered in the search.
+We used two photometric products, the flattened PSF photometry (PSF Flat, 250,923 sources) and the simple aperture photometry (SAP, all sources), and searched for periods of 0.5–500 d. Of the 1,938,018 detections, 14,078 signals passed five vetting tests, and 1458 signals around 1298 stars were attributed to their source in the *Kepler* pixels. We refer to them as KBonus objects of interest (BOIs). Of these, 468 were found in both products, with periods that agree within 0.1%, and 119 stars host more than one. For six of these stars, the two BOIs are probably the same signal, as their periods in the two products differ by only 0.1–0.4%. The BOIs include 12 confirmed *Kepler* planets that were rediscovered in the search.
 
 <img src="figures/pipeline.png" width="440">
 
