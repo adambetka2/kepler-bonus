@@ -57,19 +57,24 @@ A second detector used in v1, which was less well calibrated, resulted in 2438 f
 
 ## Catalogue
 
-All tables are in the Parquet format. Sources are identified by their *Gaia* DR3 `source_id`, periods and durations are given in days, epochs in BJD − 2454833, and depths (`depth_ppt`) in parts per thousand. The column `localization` is `ON_STAR` for signals attributed to their source, `NEIGHBOUR` for those inseparable from a neighboring star, `ELSEWHERE` for those from another position, `NOT_SEEN` for those not detected in the pixels, and `NO_PIXELS` for those without usable pixels.
+All tables are in the Parquet format. Sources are identified by their *Gaia* DR3 `source_id`, and epochs are given in BJD − 2454833. The folders `v1/`, `v2/`, and `v3/` contain the results of each campaign.
 
 | File | Contents |
 | --- | --- |
-| `v3/candidates` | the 1452 BOIs |
-| `v3/detections/` | all detections with their vetting and localization |
+| `candidates` | BOIs |
+| `held` | signals for which vetting was inconclusive |
+| `dismissed` | signals rejected by vetting, with the reasons |
+| `calibration/` | calibration sets, divided into development and holdout sets |
+| `v3/passed` | the 14,078 signals that passed vetting, with their localization |
 | `v3/transits` | individual transits of the signals that passed the first two tests |
 | `v3/curves`, `v3/stars` | the searched light curves and the stellar parameters |
 | `v3/contamination` | signals of KOIs detected in neighboring sources |
-| `v3/injections` | injected planets of the holdout set |
 | `v3/validation` | false-positive probabilities of 29 signals |
-| `v1/`, `v2/` | candidates, proposed signals, and validation of the previous campaigns |
+| `v2/stars`, `v2/systems` | the searched M and K dwarfs, and the stars with more than one BOI |
+| `v1/validation` | statistical validation of 125 signals |
 | `planets` | the ten validated planets |
+
+The calibration sets contain injected signals, known planets, and controls, including false positives and light curves without injected signals. The v1 set also includes 7000 injected signals and 5000 sources (`release`) that were prepared but not scored.
 
 ## Software
 
