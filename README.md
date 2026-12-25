@@ -4,7 +4,7 @@ We searched the light curves of 406,547 *Kepler* background sources for transiti
 
 ## Main campaign (v3)
 
-We used two photometric products, the flattened PSF photometry (PSF Flat, 250,923 sources) and the simple aperture photometry (SAP, all sources), and searched for periods of 0.5–500 d. Of the 1,938,018 detections, 14,078 signals passed five vetting tests, and 1458 signals around 1298 stars were attributed to their source in the *Kepler* pixels. We refer to them as KBonus objects of interest (BOIs). Of these, 468 were found in both products, with periods that agree within 0.1%, and 119 stars host more than one. For six of these stars, the two BOIs are probably the same signal, as their periods in the two products differ by only 0.1–0.4%. The BOIs include 12 confirmed *Kepler* planets that were rediscovered in the search.
+We used two photometric products, the flattened PSF photometry (PSF Flat, 250,923 sources) and the simple aperture photometry (SAP, all sources), and searched for periods of 0.5–500 d. Of the 1,938,018 detections, 14,078 signals passed five vetting tests, and 1440 signals around 1281 stars were attributed to their source in the *Kepler* pixels. We refer to them as KBonus objects of interest (BOIs). Of these, 466 were found in both products, with periods that agree within 0.1%, and 118 stars host more than one. For six of these stars, the two BOIs are probably the same signal, as their periods in the two products differ by only 0.1–0.4%. The BOIs include 12 confirmed *Kepler* planets that were rediscovered in the search.
 
 <img src="figures/pipeline.png" width="440">
 
@@ -16,9 +16,9 @@ We used two photometric products, the flattened PSF photometry (PSF Flat, 250,92
 
 ![](figures/localization.png)
 
-**Fig. 3.** Localization of the signals. Panels a and b: S/N of a transit signal at each position, for a signal that originates from its source and for one that originates from Kepler-11. Panel c: distance between the best position and the host star for transits of KOIs detected in the light curves of neighboring sources, with crosses marking the cases excluded from the test. Panel d: fraction of signals attributed to the source, as a function of the distance of the star from which they originate.
+**Fig. 3.** Localization of the signals. Panels a and b: S/N of a transit signal at each position, for a signal that originates from its source and for one that originates from Kepler-11. Panel c: distance between the best position and the host star for transits of KOIs detected in the light curves of neighboring sources. Panel d: fraction of signals attributed to the source, as a function of the distance of the star from which they originate.
 
-We evaluated the search and vetting with planets injected into real light curves, using a holdout set that was not used to develop the vetting. When vetting is included, the detection efficiency reaches 50% at S/N = 7.86 in PSF Flat and 8.36 in SAP. Of the known *Kepler* planets detected in at least one product, 98.9% passed vetting. Of the signals detected from injected eclipsing binaries, 34% in PSF Flat and 38% in SAP also passed, and some of the weak long-period BOIs are likely false alarms. We expect that approximately 55 of the BOIs originate from a neighboring *Gaia* star.
+We evaluated the search and vetting with planets injected into real light curves, using a holdout set that was not used to develop the vetting. When vetting is included, the detection efficiency reaches 50% at S/N = 7.86 in PSF Flat and 8.36 in SAP. Of the known *Kepler* planets detected in at least one product, 98.9% passed vetting. Of the signals detected from injected eclipsing binaries, 34% in PSF Flat and 38% in SAP also passed, and some of the weak long-period BOIs are likely false alarms. We expect that approximately 100 of the BOIs originate from a neighboring *Gaia* star.
 
 ![](figures/efficiency.png)
 
@@ -68,7 +68,8 @@ All tables are in the Parquet format. Sources are identified by their *Gaia* DR3
 | `v3/passed` | the 14,078 signals that passed vetting, with their localization |
 | `v3/transits` | individual transits of the signals that passed the first two tests |
 | `v3/curves`, `v3/stars` | the searched light curves and the stellar parameters |
-| `v3/contamination` | signals of KOIs detected in neighboring sources |
+| `v3/contamination` | signals of KOIs detected in neighboring sources, with the localization of the source and of the KOI host |
+| `v3/calibration/localization-*` | tests of the localization: transits injected at the source or at a neighboring star, the S/N without a transit, and the signals of the inverted light curves |
 | `v3/validation` | false-positive probabilities of 29 signals |
 | `v2/stars`, `v2/systems` | the searched M and K dwarfs, and the stars with more than one BOI |
 | `v1/validation` | statistical validation of 125 signals |
@@ -90,10 +91,14 @@ The transit-search software of the main campaign is based on or inspired by [TRA
 ```bash
 bash pipeline/run.sh setup    # Python environment
 bash pipeline/run.sh check    # tests
+pipeline/runtime/pipeline-environment/bin/python pipeline/calibration/paper.py numbers   # the numbers of the paper
+pipeline/runtime/pipeline-environment/bin/python pipeline/calibration/paper.py figures   # its figures, in figures/
 make -C pipeline/cuda         # C and CUDA program
 ```
 
 The pipeline reads the KBonus data from `pipeline/data/`, or from the folder named by the environment variable `KBONUS_DATA`: `index.sqlite`, the light curves in `kbonus/lc2/`, the target pixel files in `pixels/kepler/`, `reference-catalogues/`, and `kepler-planets/`. The calibration samples and the *Gaia* field are read from `pipeline/data/`. The code of v1 and v2 expects the two halves of the light curves in `volume-even/` and `volume-odd/` of its campaign folder, and local paths in its records are written as `$KBONUS_*` placeholders.
+
+`paper.py` computes the numbers and figures of the paper from `catalogue/`. The numbers on the sample and on the localization method, the example light curve and the two sky maps also read the KBonus data and the localizer's results.
 
 ## Citation
 

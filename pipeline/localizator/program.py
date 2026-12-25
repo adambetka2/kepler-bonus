@@ -88,7 +88,7 @@ def open_tpf(raw, item, request, arrays):
 
 
 def left_out(arrays, candidate, lane, exposure):
-    """The signal's transits on glitch days, while two others remain."""
+    """The signal's transits on glitch days, of those with a cadence at mid-transit."""
     period, t0, tdur = (candidate[k] for k in ("period", "t0", "tdur"))
     time = arrays["time"][arrays["mask"]]
     first, last = (
@@ -103,7 +103,7 @@ def left_out(arrays, candidate, lane, exposure):
     if not len(centres):
         return []
     dropped, _ = on_glitches(centres, tdur, lane)
-    return centres[dropped].tolist() if (~dropped).sum() >= 2 else []
+    return centres[dropped].tolist()
 
 
 def pixel_inputs(request, arrays, candidates, connections):
@@ -206,7 +206,7 @@ def located(responses, maps, stars, names, depth_ppt, ra, dec):
     own = position.nearest(stars)
     light = position.flux(stars[:, 4])
     found = position.locate(
-        position.Sky(responses, maps, tuple(stars[own][2:4])), stars, own, light
+        position.Sky(responses, maps, tuple(stars[own][2:4])), stars, own
     )
     expected = None if depth_ppt is None else depth_ppt / 1e3 * light[own]
     x, y, covariance, cos = (

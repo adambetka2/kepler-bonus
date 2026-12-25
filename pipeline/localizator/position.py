@@ -17,16 +17,14 @@ EPOCH = 2016.0  # Gaia DR3's
 MAX_SHIFT = 0.5  # pixels a quarter's coordinates may move
 FAINTER = 5.0  # magnitudes below the brightest star that still help to align a quarter
 REACH = 48.0  # arcsec: Gaia stars considered
-# Position error that remains in the brightest signals of known hosts, per axis (calibration/localization.py).
+# Systematic error of the PRF and the coordinates, per axis.
 FLOOR = 0.2
 # Chi-square by which a star may explain a signal worse than the best position: 3 sigma in two dimensions.
 CONSISTENT = 11.83
 # S/N a signal needs in the pixels, at its star and at its best position.
 SEEN = 4.0
-# The star must be the likeliest source of all the Gaia stars that can lose so much light.
+# The star must be the likeliest source of all the Gaia stars.
 LIKELIEST = 0.5
-# Arcsec from the best position within which a star is also tried displaced by the coordinates' error.
-CLOSE = 4.0
 
 
 ZERO_FLUX = 1.74e5  # e/s of a 12th magnitude star in Kepler's band
@@ -262,10 +260,10 @@ class Sky:
         return np.linalg.inv(curvature)
 
 
-def worse(sky, best, star, at):
-    """Chi-square by which a star explains the signal worse than the best gain, at `at`.
+def worse(sky, best, star):
+    """Chi-square by which a star explains the signal worse than the best gain.
 
-    Coordinates and PRF are off by FLOOR per axis: a star near the best position may be displaced, at that cost.
+    Coordinates and PRF are off by FLOOR per axis: a star may be displaced, at that cost.
     """
     x, y, motion = star[0], star[1], (star[2], star[3])
 
@@ -274,7 +272,7 @@ def worse(sky, best, star, at):
         return best - snr * abs(snr) + (dx * dx + dy * dy) / FLOOR**2
 
     value, (a, b), step = excess(0.0, 0.0), (0.0, 0.0), FLOOR
-    if value <= 0.0 or math.hypot(x - at[0], y - at[1]) > CLOSE:
+    if value <= 0.0:
         return max(value, 0.0)
     while step > 0.02:
         around = [
@@ -304,11 +302,8 @@ def aligned(maps, ra, dec, stars):
     return responses
 
 
-def locate(sky, stars, own, limits=None):
-    """The best position and how the light curve's star (row `own` of `stars`) and its neighbours compare with it.
-
-    `limits`: each star's flux in the maps' units; a star cannot lose more light than it gives.
-    """
+def locate(sky, stars, own):
+    """The best position and how the light curve's star (row `own` of `stars`) and its neighbours compare with it."""
     snr = np.array([sky.snr(s[0], s[1], (s[2], s[3])) for s in stars])
     starts = [(0.0, 0.0)] + [
         (stars[k][0], stars[k][1])
@@ -317,21 +312,14 @@ def locate(sky, stars, own, limits=None):
     ]
     best, x, y = max(sky.climb(*p) for p in starts)
     covariance = sky.covariance(x, y, best)
-    behind = np.array([worse(sky, best, s, (x, y)) for s in stars])
+    behind = np.array([worse(sky, best, s) for s in stars])
     terms = sky.quarters(0.0, 0.0, (stars[own][2], stars[own][3]))
     top, bottom = terms.sum(axis=0)
     drop, error = (
         (top / bottom, 1.0 / math.sqrt(bottom)) if bottom > 0 else (0.0, math.inf)
     )
-    able = np.ones(len(stars), bool)
-    if limits is not None:
-        # The drop a neighbour would need, from its own matched filter.
-        for k, s in enumerate(stars):
-            t, b = sky.quarters(s[0], s[1], (s[2], s[3])).sum(axis=0)
-            able[k] = b > 0 and t / b - 3.0 / math.sqrt(b) < limits[k]
-        able[own] = True
-    weight = np.where(able, np.exp(-0.5 * (behind - behind[able].min())), 0.0)
-    rivals = [k for k in np.argsort(behind) if k != own and able[k]]
+    weight = np.exp(-0.5 * (behind - behind.min()))
+    rivals = [k for k in np.argsort(behind) if k != own]
     used = terms[:, 1] > 0
     amplitude = terms[used, 0] / terms[used, 1]
     return {

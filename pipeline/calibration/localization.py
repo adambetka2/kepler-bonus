@@ -2,8 +2,10 @@
 
 localization.py measure WORKERS     every signal's position and verdict, and tests in the same pixels: the S/N of
                                     nothing at the star, transits injected at the star and at a neighbour
-localization.py inverted                    the verdicts of the inverted light curves' signals, where nothing transits
-localization.py apply               the catalogue: kept-signals.csv with every position, bois.csv
+localization.py inverted            the verdicts of the inverted light curves' signals, where nothing transits:
+                                    localization-inverted.parquet
+localization.py apply               the catalogue: kept-signals.csv with every position, bois.csv, koi-check.csv,
+                                    localization-injections.parquet and localization-empty.parquet
 """
 
 import hashlib
@@ -36,6 +38,17 @@ COLUMNS = {
     "rival": "nearest_rival", "rival_separation": "rival_separation_arcsec", "rival_g": "rival_g", "rival_behind": "rival_chi2",
 }  # fmt: skip
 INJECTIONS = 2  # at the star, and as many at a neighbour
+# The KOI test: the verdict had the light curve been its host's, and the host's place from the star.
+HOST = {
+    "host_x": "host_east_arcsec", "host_y": "host_north_arcsec", "host_g": "host_g", "host_verdict": "host_localization",
+    "host_behind": "host_chi2", "host_share": "host_share_of_probability",
+}  # fmt: skip
+# The injection test, by the names of the catalogue.
+TRIALS = {
+    "parent": "parent_kic", "want": "injected_snr", "separation": "separation_arcsec", "error": "error_arcsec",
+    "best_snr": "pixel_snr", "star_snr": "pixel_snr_at_star", "behind": "offset_chi2", "share": "star_share_of_probability",
+    "sigma": "sigma_arcsec", "verdict": "localization", "g": "phot_g_mean_mag",
+}  # fmt: skip
 
 
 @lru_cache(maxsize=1)
@@ -110,10 +123,7 @@ def as_host(sky, stars, host, r):
     if distance[k] > 3:
         return {}
     found = position.locate(
-        position.Sky(sky.responses, sky.maps, tuple(stars[k][2:4])),
-        stars,
-        k,
-        position.flux(stars[:, 4]),
+        position.Sky(sky.responses, sky.maps, tuple(stars[k][2:4])), stars, k
     )
     return {
         "host_x": float(stars[k][0]), "host_y": float(stars[k][1]), "host_g": float(stars[k][4]),
@@ -146,7 +156,7 @@ def one_file(path):
             known[m["quarter"]] = response
         responses = [known[m["quarter"]] for m in quarters]
         sky = position.Sky(responses, quarters, (stars[own][2], stars[own][3]))
-        found = position.locate(sky, stars, own, position.flux(stars[:, 4]))
+        found = position.locate(sky, stars, own)
         covariance = found.pop("covariance")
         rival = found.pop("rival")
         found |= {
@@ -248,7 +258,7 @@ def inverted():
                     tuple(stars[own][2:4]),
                     [-m["depth"] for m in quarters],
                 )
-                found = position.locate(sky, stars, own, position.flux(stars[:, 4]))
+                found = position.locate(sky, stars, own)
                 row["verdict"] = position.verdict(found)
                 row |= {
                     k: found[k] for k in ("best_snr", "star_snr", "behind", "share")
@@ -258,6 +268,10 @@ def inverted():
         table.reset_index(), on=["lane", "signal_id"], validate="1:1"
     )
     rows.drop(columns=["left_out"]).to_parquet(OUT / "inverted.parquet")
+    rows[["partition", "lane", "source_id", "signal_id", "period", "t0", "tdur", "mes", "depth_ppt", "verdict",
+          "best_snr", "star_snr", "behind", "share"]].rename(columns=COLUMNS).to_parquet(
+        CATALOGUE / "localization-inverted.parquet", index=False
+    )  # fmt: skip
     print(pd.crosstab(rows.verdict, rows.lane, margins=True).to_string())
 
 
@@ -357,7 +371,8 @@ def merged(rows):
 
 
 def check_kois(signals):
-    """The KOIs seen through a neighbour: each signal's verdict, and its best position's distance from the KOI's host."""
+    """The KOIs seen through a neighbour: each signal's verdict, its best position's distance from the KOI's host, and
+    the verdict had the light curve been the host's (`host_*`, the host from Gaia DR3 within 3 arcsec)."""
     table = pd.read_csv(CATALOGUE / "koi-check.csv", dtype={"source_id": str})
     table = table[
         ["lane", "signal_id", "source_id", "parent_kic", "koi", "disposition"]
@@ -419,6 +434,9 @@ def record_counts(kept, bois):
         "koi-check.csv",
         "audit.json",
         "koi-check.json",
+        "localization-injections.parquet",
+        "localization-empty.parquet",
+        "localization-inverted.parquet",
     ]
     sums = [
         f"{hashlib.sha256((CATALOGUE / n).read_bytes()).hexdigest()}  {n}\n"
@@ -427,9 +445,37 @@ def record_counts(kept, bois):
     (CATALOGUE / "SHA256SUMS").write_text("".join(sums))
 
 
+def own_names(bois):
+    """Each BOI its own name: of BOIs of a star that share one, the later is named after the star's last detection."""
+    from calibration.transit_gate import survey_rows
+
+    taken = bois.boi_id.duplicated()
+    stars = set(bois.source_id[taken])
+    last = {}
+    cases = {f"{lane}:{s}" for s in stars for lane in ("psf_flat", "sap_flat")}
+    for row in survey_rows("chunks", cases) if stars else []:
+        star = row["case_id"].split(":")[1]
+        for signal in row.get("signals") or []:
+            number = int(signal["signal_id"].split(":")[1])
+            last[star] = max(last.get(star, 0), number)
+    names = bois.boi_id.copy()
+    for i in bois.index[taken]:
+        star = bois.source_id[i]
+        last[star] += 1
+        names[i] = f"BOI-{star}-{last[star]}"
+    return bois.assign(boi_id=names)
+
+
 def apply():
     """The localization of every signal that passes the gates, and the BOIs: those whose light comes from their star."""
-    signals, _ = results()
+    signals, trials = results()
+    trials.rename(columns=TRIALS).to_parquet(
+        CATALOGUE / "localization-injections.parquet", index=False
+    )
+    empty = signals[["lane", "signal_id", "nothing"]].explode("nothing").dropna()
+    empty.rename(columns={"nothing": "pixel_snr_at_star"}).astype(
+        {"pixel_snr_at_star": float}
+    ).to_parquet(CATALOGUE / "localization-empty.parquet", index=False)
     signals["offset"] = np.hypot(signals.x, signals.y)
     along = (
         signals.x**2 * signals.sxx
@@ -438,9 +484,11 @@ def apply():
     ) / signals.offset**2
     signals["sigma"] = np.sqrt(along.where(along > 0))
     places = ["ra_deg", "dec_deg"]
-    signals = signals[["lane", "signal_id", *places, *COLUMNS]].rename(columns=COLUMNS)
+    signals = signals[["lane", "signal_id", *places, *COLUMNS, *HOST]].rename(
+        columns=COLUMNS | HOST
+    )
     check_kois(signals)
-    signals = signals.drop(columns=places)
+    signals = signals.drop(columns=[*places, *HOST.values()])
     kept = pd.read_csv(
         CATALOGUE / "kept-signals.csv", dtype={"source_id": str}, low_memory=False
     )
@@ -480,6 +528,7 @@ def apply():
         .assign(lanes=lanes, boi_ids=names)
     )
     bois = bois.merge(gates, on=["lane", "signal_id"], how="left", validate="1:1")
+    bois = own_names(bois)
     bois.to_csv(CATALOGUE / "bois.csv", index=False)
     record_counts(kept, bois)
     print(pd.crosstab(kept.localization, kept.lane, margins=True).to_string())
