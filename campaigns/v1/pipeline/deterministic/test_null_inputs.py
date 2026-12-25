@@ -23,7 +23,7 @@ def save(path, value):
 
 @pytest.fixture
 def bound_lc2(tmp_path):
-    relative = "discSSD/data/kbonus/lc2/shard-0000"
+    relative = "volume-even/data/kbonus/lc2/shard-0000"
     folder = tmp_path / relative
     folder.mkdir(parents=True)
     count = 360

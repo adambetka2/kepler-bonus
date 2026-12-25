@@ -93,6 +93,8 @@ bash pipeline/run.sh check    # tests
 make -C pipeline/cuda         # C and CUDA program
 ```
 
+The pipeline reads the KBonus data from `pipeline/data/`, or from the folder named by the environment variable `KBONUS_DATA`: `index.sqlite`, the light curves in `kbonus/lc2/`, the target pixel files in `pixels/kepler/`, `reference-catalogues/`, and `kepler-planets/`. The calibration samples and the *Gaia* field are read from `pipeline/data/`. The code of v1 and v2 expects the two halves of the light curves in `volume-even/` and `volume-odd/` of its campaign folder, and local paths in its records are written as `$KBONUS_*` placeholders.
+
 ## Citation
 
 Betka, A. 2026, *Finding and statistically validating exoplanets in Kepler Bonus*, https://adambetka.com/finding-and-statistically-validating-exoplanets-in-kepler-bonus/, code: https://github.com/adambetka2/kepler-bonus

@@ -28,7 +28,7 @@ def synchronize(case):
         {
             "provenance": {
                 "original_inputs": [
-                    {"origin_path": "discSSD/data/index.sqlite", **producer.reference(case.index)}
+                    {"origin_path": "volume-even/data/index.sqlite", **producer.reference(case.index)}
                 ]
             }
         },
@@ -39,7 +39,7 @@ def synchronize(case):
 
 
 def replace_metadata(case, shard, records):
-    volume = "discPCIe" if shard == 1 else "discSSD"
+    volume = "volume-odd" if shard == 1 else "volume-even"
     path = case.root / volume / f"data/kbonus/lc2/shard-{shard:04d}/source.parquet"
     pq.write_table(pa.Table.from_pylist(records), path, row_group_size=1)
     with sqlite3.connect(case.index) as database:
@@ -58,7 +58,7 @@ def replace_metadata(case, shard, records):
 @pytest.fixture
 def case(tmp_path, monkeypatch):
     root = tmp_path / "corpus"
-    index = root / "discSSD/data/index.sqlite"
+    index = root / "volume-even/data/index.sqlite"
     index.parent.mkdir(parents=True)
     groups = {0: [1, 2], 1: [4, 5], 2: [3]}
     metadata = {
@@ -80,7 +80,7 @@ def case(tmp_path, monkeypatch):
             "create table files (volume text,path text,collection text,bytes integer,sha256 text,status text,format text);"
         )
         for shard, ids in groups.items():
-            volume = "discPCIe" if shard == 1 else "discSSD"
+            volume = "volume-odd" if shard == 1 else "volume-even"
             folder = root / volume / f"data/kbonus/lc2/shard-{shard:04d}"
             folder.mkdir(parents=True)
             for sid in ids:
@@ -378,7 +378,7 @@ def test_all_three_original_reader_products_are_required(case, damage):
 
 
 def test_source_hash_precedes_metadata_and_original_products_stay_read_only(case, monkeypatch):
-    source = case.root / "discSSD/data/kbonus/lc2/shard-0000/source.parquet"
+    source = case.root / "volume-even/data/kbonus/lc2/shard-0000/source.parquet"
     original = source.read_bytes()
     source.write_bytes(original[:-1] + bytes([original[-1] ^ 1]))
     corrupt = source.read_bytes()

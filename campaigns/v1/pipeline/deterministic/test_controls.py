@@ -72,7 +72,7 @@ PLANET_REPORT_SPEC.loader.exec_module(planet_control_report)
 
 def test_source_pools_are_disjoint_ordered_and_exclude_opened_sources():
     available = {
-        str(value): {"source_id": str(value), "volume": "discSSD", "shard": 0}
+        str(value): {"source_id": str(value), "volume": "volume-even", "shard": 0}
         for value in range(1, 20)
     }
     cohorts = {
@@ -266,7 +266,7 @@ def test_injection_exclusions_use_verified_parent_source_contract(
 
     from pipeline.deterministic import shallow_injections
 
-    data = tmp_path / "discSSD/data"
+    data = tmp_path / "volume-even/data"
     metadata = data / "kbonus/lc2/shard-0001/source.parquet"
     metadata.parent.mkdir(parents=True)
     pq.write_table(
@@ -285,10 +285,10 @@ def test_injection_exclusions_use_verified_parent_source_contract(
         database.execute(
             "create table sources(gaia_source_id integer, volume text, shard integer)"
         )
-        database.execute("insert into sources values(1, 'discSSD', 1)")
+        database.execute("insert into sources values(1, 'volume-even', 1)")
         database.execute("create table files(volume, path, sha256, collection)")
         database.execute(
-            "insert into files values('discSSD', ?, ?, 'kbonus')",
+            "insert into files values('volume-even', ?, ?, 'kbonus')",
             (str(metadata.relative_to(data)), expected),
         )
     source_ids = tmp_path / "opened.csv"
@@ -306,7 +306,7 @@ def test_injection_exclusions_use_verified_parent_source_contract(
             assert parents == {"10"}
             assert files == [
                 {
-                    "volume": "discSSD",
+                    "volume": "volume-even",
                     "path": str(metadata.relative_to(data)),
                     "sha256": expected,
                 }
@@ -2021,7 +2021,7 @@ def test_freeze_hash_binds_inputs_and_outputs(tmp_path, monkeypatch):
             "create table sources(gaia_source_id text, volume text, shard integer)"
         )
         database.executemany(
-            "insert into sources values (?, 'discSSD', 0)",
+            "insert into sources values (?, 'volume-even', 0)",
             [(str(value),) for value in range(1, 9)],
         )
     opened = root / "opened.csv"
@@ -2095,7 +2095,7 @@ def test_false_class_pool_is_deterministic_and_parent_disjoint():
                 "quarter_count": 4,
                 "finite_psf_flat_kbonus": 10000,
                 "raw_fits_sha256": source_id,
-                "volume": "discSSD",
+                "volume": "volume-even",
             }
     plan = {
         "seed": "test",

@@ -78,7 +78,7 @@ def case(tmp_path, monkeypatch):
         "sources": {
             row["source_id"]: {
                 "metadata": metadata[row["source_id"]],
-                "lc2_folder": "discSSD/data/kbonus/lc2/shard-0000",
+                "lc2_folder": "volume-even/data/kbonus/lc2/shard-0000",
                 "original_pool_row": row,
             }
             for row in rows

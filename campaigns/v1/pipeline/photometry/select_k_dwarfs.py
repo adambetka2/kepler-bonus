@@ -15,7 +15,7 @@ import pyarrow.parquet as pq
 from astropy.io.votable import parse_single_table
 from astropy.table import Table
 
-POPULATION = "discSSD/data/kbonus/catalogue/fsc_lc2_background_population.parquet"
+POPULATION = "volume-even/data/kbonus/catalogue/fsc_lc2_background_population.parquet"
 POPULATION_SHA256 = "c2974d021d0141c238bb09a0194b3767ed8cc60f0372b930a85ad1a5e4f58071"
 INDEX_SHA256 = "394490f58fce4848df9e5dae670f5d1689904f6e83e61654ae05ec54fed40d24"
 SEQUENCE_URL = (
@@ -94,10 +94,10 @@ def digest(path):
 
 
 def storage(root, out):
-    for name in ("discSSD", "discPCIe"):
-        volume = Path("/Volumes") / name
-        if not volume.is_mount() or (root / name).resolve() != volume:
-            raise ValueError(f"Missing mounted volume or incorrect symlink: {name}")
+    for name in ("volume-even", "volume-odd"):
+        volume = (root / name).resolve()
+        if not volume.is_dir():
+            raise ValueError(f"Missing data folder: {name}")
         if shutil.disk_usage(volume).free < 2 * 1024**3 + 512 * 1024**2:
             raise ValueError(f"Insufficient free space on {name}")
     dump = root / "dump"
@@ -275,7 +275,7 @@ def schema(database):
 
 
 def link_shards(root, out, database, data):
-    index = root / "discSSD/data/index.sqlite"
+    index = root / "volume-even/data/index.sqlite"
     if digest(index) != INDEX_SHA256:
         raise ValueError("Index differs from the verified frozen LC2 index")
     with sqlite3.connect(f"file:{index.resolve()}?mode=ro", uri=True) as original:

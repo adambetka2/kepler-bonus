@@ -112,7 +112,7 @@ def case(tmp_path, monkeypatch):
                 "protocol": "ORIGINAL", "generator": {"original.py": "d" * 64},
                 "truth": {"path": "original.jsonl", "sha256": "e" * 64},
                 "gaia_astrometry": {"path": "original-gaia.json", "sha256": sha(gaia)}, "sources": {SID: copy.deepcopy(source)}}
-    template["sources"][SID]["metadata"]["shard_path"] = str(corpus / "discSSD/data/kbonus/lc2/shard-0000")
+    template["sources"][SID]["metadata"]["shard_path"] = str(corpus / "volume-even/data/kbonus/lc2/shard-0000")
     manifest = corpus / "transport/periodic_planet/input-manifest.json"
     write(manifest, template)
     prep = tmp_path / "preparation.json"

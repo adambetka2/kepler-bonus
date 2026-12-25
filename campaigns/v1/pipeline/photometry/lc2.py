@@ -177,7 +177,7 @@ def verified_lc2_file(path, stamp, expected):
 def lc2_manifest_files(root, manifest, item):
     folder = item["lc2_folder"]
     if manifest.get("protocol") != LC2_MANIFEST or not re.fullmatch(
-        r"disc(?:SSD|PCIe)/data/kbonus/lc2/shard-[0-9]{4}", folder
+        r"volume-(?:even|odd)/data/kbonus/lc2/shard-[0-9]{4}", folder
     ):
         raise ValueError("Invalid hash-bound LC2 source storage")
     products = manifest["lc2_products"][folder]
@@ -268,7 +268,7 @@ def array_manifest_source(path, item, source_id):
 def load_source(root, source_id, manifest=None):
     if manifest is not None:
         return manifest_source(root, source_id, manifest)
-    index = Path(root) / "discSSD/data/index.sqlite"
+    index = Path(root) / "volume-even/data/index.sqlite"
     with sqlite3.connect(f"file:{index.resolve()}?mode=ro", uri=True) as database:
         row = database.execute(
             "select volume, shard from sources where gaia_source_id = ?",
@@ -284,7 +284,7 @@ def load_source(root, source_id, manifest=None):
 
 def source_catalogue(root, shards, columns=None):
     for shard in shards:
-        volume = "discSSD" if shard % 2 == 0 else "discPCIe"
+        volume = "volume-even" if shard % 2 == 0 else "volume-odd"
         folder = Path(root) / volume / f"data/kbonus/lc2/shard-{shard:04d}"
         parquet = pq.ParquetFile(folder / "source.parquet")
         rows = parquet.read(columns=columns).to_pylist()
@@ -389,7 +389,7 @@ def load_curve(root, source_id, view="psf", manifest=None):
         }
         return curve
     prefix = VIEWS[view]
-    index = Path(root) / "discSSD/data/index.sqlite"
+    index = Path(root) / "volume-even/data/index.sqlite"
     with sqlite3.connect(f"file:{index.resolve()}?mode=ro", uri=True) as database:
         row = database.execute(
             "SELECT volume, shard FROM sources WHERE gaia_source_id = ?",

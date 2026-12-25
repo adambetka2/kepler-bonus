@@ -95,7 +95,7 @@ def common_support(arrays, qdiag, stitched, present):
 
 
 def export(entry, destination):
-    folder = ROOT / f"discSSD/data/kbonus/lc2/shard-{entry['shard']:04d}"
+    folder = ROOT / f"volume-even/data/kbonus/lc2/shard-{entry['shard']:04d}"
     with fits.open(entry["tpf_path"], memmap=False) as hdus:
         ph, header = hdus[0].header.copy(), hdus[1].header.copy()
         arrays = {

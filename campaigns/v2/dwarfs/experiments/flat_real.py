@@ -60,7 +60,7 @@ def decision(progress, report):
 
 def shard_folder(root, row):
     shard = int(row["shard"])
-    volume = "discSSD" if shard % 2 == 0 else "discPCIe"
+    volume = "volume-even" if shard % 2 == 0 else "volume-odd"
     return root / volume / f"data/kbonus/lc2/shard-{shard:04d}"
 
 

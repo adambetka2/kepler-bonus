@@ -114,7 +114,7 @@ def excluded_parents(plan):
         inputs.append(path)
     mapped, _, metadata_files = parent_sources(
         ROOT,
-        ROOT / "discSSD/data/index.sqlite",
+        ROOT / "volume-even/data/index.sqlite",
         sorted(opened_sources),
     )
     parents.update(mapped.values())

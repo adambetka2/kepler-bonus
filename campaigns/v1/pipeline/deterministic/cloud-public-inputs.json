@@ -38,7 +38,7 @@
         "finite_psf_flat_kbonus": 28931,
         "quality_zero_rows": 26938,
         "flatten_mask_zero_rows": 28784,
-        "shard_path": "/Users/adam/Other/spacelab/discPCIe/data/kbonus/lc2/shard-0431",
+        "shard_path": "$KBONUS_REPO/volume-odd/data/kbonus/lc2/shard-0431",
         "shard": 431
       },
       "raw_view_sha256": "59b5b4c2c185688b2977fcf61c0bf28653942fc1a41cd894514c33fb45f103c3",
@@ -72,7 +72,7 @@
         "finite_psf_flat_kbonus": 33001,
         "quality_zero_rows": 46855,
         "flatten_mask_zero_rows": 49197,
-        "shard_path": "/Users/adam/Other/spacelab/discSSD/data/kbonus/lc2/shard-0060",
+        "shard_path": "$KBONUS_REPO/volume-even/data/kbonus/lc2/shard-0060",
         "shard": 60
       },
       "raw_view_sha256": "118ca7f8e95b485607074b5937dd36cc0be76b89a86b921db0a7e75ef5715df5",
@@ -106,7 +106,7 @@
         "finite_psf_flat_kbonus": 8811,
         "quality_zero_rows": 27634,
         "flatten_mask_zero_rows": 28621,
-        "shard_path": "/Users/adam/Other/spacelab/discSSD/data/kbonus/lc2/shard-0704",
+        "shard_path": "$KBONUS_REPO/volume-even/data/kbonus/lc2/shard-0704",
         "shard": 704
       },
       "raw_view_sha256": "4cb68ea269e1ff8353233e27a6db27b0ea0f68e35bb878ac00ce0b83dfdca5bd",
@@ -140,7 +140,7 @@
         "finite_psf_flat_kbonus": 50651,
         "quality_zero_rows": 44299,
         "flatten_mask_zero_rows": 50329,
-        "shard_path": "/Users/adam/Other/spacelab/discPCIe/data/kbonus/lc2/shard-0601",
+        "shard_path": "$KBONUS_REPO/volume-odd/data/kbonus/lc2/shard-0601",
         "shard": 601
       },
       "raw_view_sha256": "1c9bb79bfb44fac2ec7e380f92b0be50ca03e3ae5ee1da6ad59b8ea9e2682582",
@@ -174,7 +174,7 @@
         "finite_psf_flat_kbonus": 469,
         "quality_zero_rows": 58097,
         "flatten_mask_zero_rows": 58128,
-        "shard_path": "/Users/adam/Other/spacelab/discPCIe/data/kbonus/lc2/shard-0097",
+        "shard_path": "$KBONUS_REPO/volume-odd/data/kbonus/lc2/shard-0097",
         "shard": 97
       },
       "raw_view_sha256": "c01ab2e04c3b8c666e0273e5804851473c0d2728f6ce86ad3f008a3ac5f75e48",
@@ -208,7 +208,7 @@
         "finite_psf_flat_kbonus": 27302,
         "quality_zero_rows": 32774,
         "flatten_mask_zero_rows": 34349,
-        "shard_path": "/Users/adam/Other/spacelab/discSSD/data/kbonus/lc2/shard-0676",
+        "shard_path": "$KBONUS_REPO/volume-even/data/kbonus/lc2/shard-0676",
         "shard": 676
       },
       "raw_view_sha256": "58f4a8cfe3250191604c4199bf3b9e32d2cd33e1be08e689ac7f5dcff533d8b8",
@@ -242,7 +242,7 @@
         "finite_psf_flat_kbonus": 65276,
         "quality_zero_rows": 54781,
         "flatten_mask_zero_rows": 64926,
-        "shard_path": "/Users/adam/Other/spacelab/discSSD/data/kbonus/lc2/shard-0514",
+        "shard_path": "$KBONUS_REPO/volume-even/data/kbonus/lc2/shard-0514",
         "shard": 514
       },
       "raw_view_sha256": "a072ed1eabf5a608caf8254fecb609c4034183601d1c83fa5f310eab7d3d39bc",
@@ -276,7 +276,7 @@
         "finite_psf_flat_kbonus": 46703,
         "quality_zero_rows": 36786,
         "flatten_mask_zero_rows": 49162,
-        "shard_path": "/Users/adam/Other/spacelab/discSSD/data/kbonus/lc2/shard-0766",
+        "shard_path": "$KBONUS_REPO/volume-even/data/kbonus/lc2/shard-0766",
         "shard": 766
       },
       "raw_view_sha256": "d44f33674ad5cc4e3c7fdbbf8cacfef348bc11fe800a451506a210aa3a80adee",
@@ -310,7 +310,7 @@
         "finite_psf_flat_kbonus": 36839,
         "quality_zero_rows": 59739,
         "flatten_mask_zero_rows": 62169,
-        "shard_path": "/Users/adam/Other/spacelab/discPCIe/data/kbonus/lc2/shard-0789",
+        "shard_path": "$KBONUS_REPO/volume-odd/data/kbonus/lc2/shard-0789",
         "shard": 789
       },
       "raw_view_sha256": "922b853acdd54fec4f6152dbbc7020bfacf956dfb9dfe76b6a01a400bfe8b97c",
@@ -344,7 +344,7 @@
         "finite_psf_flat_kbonus": 64807,
         "quality_zero_rows": 51485,
         "flatten_mask_zero_rows": 64463,
-        "shard_path": "/Users/adam/Other/spacelab/discPCIe/data/kbonus/lc2/shard-0797",
+        "shard_path": "$KBONUS_REPO/volume-odd/data/kbonus/lc2/shard-0797",
         "shard": 797
       },
       "raw_view_sha256": "6c9b169ec3ba6b7df90675254ccfa6e2df678b2ba6b736d6a1b8b89d04b0f1d0",
@@ -378,7 +378,7 @@
         "finite_psf_flat_kbonus": 60196,
         "quality_zero_rows": 25970,
         "flatten_mask_zero_rows": 62787,
-        "shard_path": "/Users/adam/Other/spacelab/discSSD/data/kbonus/lc2/shard-0414",
+        "shard_path": "$KBONUS_REPO/volume-even/data/kbonus/lc2/shard-0414",
         "shard": 414
       },
       "raw_view_sha256": "94515d6fc94f7c3e2f2edfcc8de05a2e12f860bb1f42f4827c78a6ec159ed258",
@@ -412,7 +412,7 @@
         "finite_psf_flat_kbonus": 60334,
         "quality_zero_rows": 59070,
         "flatten_mask_zero_rows": 63929,
-        "shard_path": "/Users/adam/Other/spacelab/discSSD/data/kbonus/lc2/shard-0794",
+        "shard_path": "$KBONUS_REPO/volume-even/data/kbonus/lc2/shard-0794",
         "shard": 794
       },
       "raw_view_sha256": "54a2a905ae06af83afd0fe105fb49a5be25109c4fde476e1a72553656bbe3ec3",
@@ -446,7 +446,7 @@
         "finite_psf_flat_kbonus": 43282,
         "quality_zero_rows": 47096,
         "flatten_mask_zero_rows": 51459,
-        "shard_path": "/Users/adam/Other/spacelab/discPCIe/data/kbonus/lc2/shard-0471",
+        "shard_path": "$KBONUS_REPO/volume-odd/data/kbonus/lc2/shard-0471",
         "shard": 471
       },
       "raw_view_sha256": "bb9bcb011cbc45ef8f95f94e6c25a947da69b00d3bcf5e8c925f5c2dba66df5c",
@@ -480,7 +480,7 @@
         "finite_psf_flat_kbonus": 469,
         "quality_zero_rows": 436,
         "flatten_mask_zero_rows": 469,
-        "shard_path": "/Users/adam/Other/spacelab/discPCIe/data/kbonus/lc2/shard-0191",
+        "shard_path": "$KBONUS_REPO/volume-odd/data/kbonus/lc2/shard-0191",
         "shard": 191
       },
       "raw_view_sha256": "79a5848780a901e551537ca5575123c73795677eee58bdf702d85281381dff7a",
@@ -514,7 +514,7 @@
         "finite_psf_flat_kbonus": 42951,
         "quality_zero_rows": 40153,
         "flatten_mask_zero_rows": 42751,
-        "shard_path": "/Users/adam/Other/spacelab/discPCIe/data/kbonus/lc2/shard-0085",
+        "shard_path": "$KBONUS_REPO/volume-odd/data/kbonus/lc2/shard-0085",
         "shard": 85
       },
       "raw_view_sha256": "2be67e47356c39150d6c9e31fb13e83be5d87527e381260350366a0eb2b63de0",
@@ -548,7 +548,7 @@
         "finite_psf_flat_kbonus": 469,
         "quality_zero_rows": 7860,
         "flatten_mask_zero_rows": 7883,
-        "shard_path": "/Users/adam/Other/spacelab/discPCIe/data/kbonus/lc2/shard-0587",
+        "shard_path": "$KBONUS_REPO/volume-odd/data/kbonus/lc2/shard-0587",
         "shard": 587
       },
       "raw_view_sha256": "692367293acce7b0fca92182eb2430699245b3037c53c7b6d701563b70d1f5d7",

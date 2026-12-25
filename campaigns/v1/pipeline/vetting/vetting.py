@@ -402,7 +402,7 @@ def scene_rows(cohort, metadata):
         preparation = read((ROOT / config["queue"]).parent / "preparation.json")
         shards = sorted({r["shard"] for r in preparation["sources"]})
     else:
-        index = ROOT / "discSSD/data/index.sqlite"
+        index = ROOT / "volume-even/data/index.sqlite"
         with sqlite3.connect(f"file:{index.resolve()}?mode=ro", uri=True) as database:
             locations = [
                 database.execute(

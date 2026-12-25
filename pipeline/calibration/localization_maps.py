@@ -25,6 +25,7 @@ from calibration import survey_curves  # noqa: E402
 from calibration.lane_census import INVENTORY  # noqa: E402
 from calibration.sample_builder import LC2_COLUMNS, config  # noqa: E402
 from calibration.sap_sample import VIEW, view_columns  # noqa: E402
+from common import DATA  # noqa: E402
 from localizator import mast_pixels, pixel_maps  # noqa: E402
 from localizator.program import left_out  # noqa: E402
 from photometry import program  # noqa: E402
@@ -33,7 +34,7 @@ from photometry.star_share import lc2_quarters  # noqa: E402
 CATALOGUE = ROOT / "catalogues/2026-12-full-study"
 OUT = ROOT / "results/calibration-studies/2026-12-23-localizer"
 GATES = ROOT / "results/calibration-studies/2026-12-22-transit-gate"
-DISCS = [Path(f"/Volumes/{d}/data/pixels/kepler") for d in ("discSSD", "discPCIe")]
+DISCS = [DATA / "pixels/kepler"]
 EXPOSURE = 0.02043361111111111
 CONNECTIONS = 12
 

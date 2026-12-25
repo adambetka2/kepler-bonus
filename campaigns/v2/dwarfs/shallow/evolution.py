@@ -445,7 +445,7 @@ def combine_cohorts(args):
 
 
 def capacity(destination, anticipated_bytes):
-    for disk in (Path("/Volumes/discSSD"), Path("/Volumes/discPCIe")):
+    for disk in (ROOT / "volume-even", ROOT / "volume-odd"):
         if disk.exists() and shutil.disk_usage(disk).free < 2 * 1024**3:
             raise ValueError(f"External reserve below 2 GiB: {disk}")
     if (

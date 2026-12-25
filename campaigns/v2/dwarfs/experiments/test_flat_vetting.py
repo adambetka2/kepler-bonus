@@ -27,7 +27,7 @@ def test_real_proposal_handoff_preserves_frozen_records_and_supplied_clocks(tmp_
             path.is_file()
             and (
                 root
-                / "discSSD/data/kbonus/lc2"
+                / "volume-even/data/kbonus/lc2"
                 / f"shard-{int(case['shard']):04d}/cadence.parquet"
             ).is_file()
         ):

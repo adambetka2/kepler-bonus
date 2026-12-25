@@ -206,12 +206,12 @@
           "251680aeae739064789c324d5b368af08d19e6d3214e9788e4694e8b2b22f56d"
         ],
         "original_manifest": {
-          "path": "/Volumes/discPCIe/forgotten-stars-workspace/dump/controls-20260926/local-storage-migration-20260927/deadline-controls-20260925/catalogue-eb-independent-v1-inputs/input-manifest.json",
+          "path": "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/controls-20260926/local-storage-migration-20260927/deadline-controls-20260925/catalogue-eb-independent-v1-inputs/input-manifest.json",
           "bytes": 365019,
           "sha256": "dda37f18dc26de577778a5a8ba8f877aada344ec35eeebb293448804298c576d"
         },
         "truth_reference": {
-          "path": "/Volumes/discPCIe/forgotten-stars-workspace/dump/controls-20260926/local-storage-migration-20260927/deadline-controls-20260925/catalogue-eb-independent-v1-inputs/truth.jsonl",
+          "path": "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/controls-20260926/local-storage-migration-20260927/deadline-controls-20260925/catalogue-eb-independent-v1-inputs/truth.jsonl",
           "bytes": 278574,
           "sha256": "de1fbf501f54a0ccf5fd59ba8e15720ceb533ff49c67862e365e1dde8f3fc8f4"
         }
@@ -417,12 +417,12 @@
           "9610e937be216e4f13d8f765a9483380a770e55568240c7ade3ace05dcd65412"
         ],
         "original_manifest": {
-          "path": "/Volumes/discPCIe/forgotten-stars-workspace/dump/controls-20260926/local-storage-migration-20260927/deadline-controls-20260925/catalogue-eb-independent-v1-inputs/input-manifest.json",
+          "path": "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/controls-20260926/local-storage-migration-20260927/deadline-controls-20260925/catalogue-eb-independent-v1-inputs/input-manifest.json",
           "bytes": 365019,
           "sha256": "dda37f18dc26de577778a5a8ba8f877aada344ec35eeebb293448804298c576d"
         },
         "truth_reference": {
-          "path": "/Volumes/discPCIe/forgotten-stars-workspace/dump/controls-20260926/local-storage-migration-20260927/deadline-controls-20260925/catalogue-eb-independent-v1-inputs/truth.jsonl",
+          "path": "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/controls-20260926/local-storage-migration-20260927/deadline-controls-20260925/catalogue-eb-independent-v1-inputs/truth.jsonl",
           "bytes": 278574,
           "sha256": "de1fbf501f54a0ccf5fd59ba8e15720ceb533ff49c67862e365e1dde8f3fc8f4"
         }
@@ -628,12 +628,12 @@
           "ca028bda9a006a3ad966fd407136a5cb3c108ffbb2ad980c654cbe91b295c38c"
         ],
         "original_manifest": {
-          "path": "/Volumes/discPCIe/forgotten-stars-workspace/dump/controls-20260926/local-storage-migration-20260927/deadline-controls-20260925/catalogue-eb-independent-v1-inputs/input-manifest.json",
+          "path": "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/controls-20260926/local-storage-migration-20260927/deadline-controls-20260925/catalogue-eb-independent-v1-inputs/input-manifest.json",
           "bytes": 365019,
           "sha256": "dda37f18dc26de577778a5a8ba8f877aada344ec35eeebb293448804298c576d"
         },
         "truth_reference": {
-          "path": "/Volumes/discPCIe/forgotten-stars-workspace/dump/controls-20260926/local-storage-migration-20260927/deadline-controls-20260925/catalogue-eb-independent-v1-inputs/truth.jsonl",
+          "path": "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/controls-20260926/local-storage-migration-20260927/deadline-controls-20260925/catalogue-eb-independent-v1-inputs/truth.jsonl",
           "bytes": 278574,
           "sha256": "de1fbf501f54a0ccf5fd59ba8e15720ceb533ff49c67862e365e1dde8f3fc8f4"
         }
@@ -839,12 +839,12 @@
           "e1556a6414db378c9e97608e36135a77f1117c5e497ea93c4f41aea22784e047"
         ],
         "original_manifest": {
-          "path": "/Volumes/discPCIe/forgotten-stars-workspace/dump/controls-20260926/local-storage-migration-20260927/deadline-controls-20260925/catalogue-eb-independent-v1-inputs/input-manifest.json",
+          "path": "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/controls-20260926/local-storage-migration-20260927/deadline-controls-20260925/catalogue-eb-independent-v1-inputs/input-manifest.json",
           "bytes": 365019,
           "sha256": "dda37f18dc26de577778a5a8ba8f877aada344ec35eeebb293448804298c576d"
         },
         "truth_reference": {
-          "path": "/Volumes/discPCIe/forgotten-stars-workspace/dump/controls-20260926/local-storage-migration-20260927/deadline-controls-20260925/catalogue-eb-independent-v1-inputs/truth.jsonl",
+          "path": "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/controls-20260926/local-storage-migration-20260927/deadline-controls-20260925/catalogue-eb-independent-v1-inputs/truth.jsonl",
           "bytes": 278574,
           "sha256": "de1fbf501f54a0ccf5fd59ba8e15720ceb533ff49c67862e365e1dde8f3fc8f4"
         }
@@ -1673,7 +1673,7 @@
         "finite_psf_flat_kbonus": 51828,
         "quality_zero_rows": 42679,
         "flatten_mask_zero_rows": 51530,
-        "shard_path": "/Users/adam/Other/spacelab/discPCIe/data/kbonus/lc2/shard-0055",
+        "shard_path": "$KBONUS_REPO/volume-odd/data/kbonus/lc2/shard-0055",
         "shard": 55
       },
       "opened_cohort": "periodic_planet",
@@ -1924,12 +1924,12 @@
           "936420dba48070cd470984fbc64483fdeb69031d97f0b6db25bee515e4903a5b"
         ],
         "original_manifest": {
-          "path": "/Volumes/discPCIe/forgotten-stars-workspace/dump/controls-20260926/spacelab-dump/release-planet-pixels-development-v9/input-manifest.json",
-          "bytes": 1255072,
-          "sha256": "f5a42fb9a72361d14afdcaa1426d3ceacdd23db2a4c394aadae652c86f729be7"
+          "path": "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/controls-20260926/spacelab-dump/release-planet-pixels-development-v9/input-manifest.json",
+          "bytes": 1238942,
+          "sha256": "0dc077ca34f1fb90399db0f5e54034a05a3d14b62233caddb959510d7c9a9f32"
         },
         "truth_reference": {
-          "path": "/Volumes/discPCIe/forgotten-stars-workspace/dump/controls-20260926/spacelab-dump/release-planet-pixels-development-v9/truth.jsonl",
+          "path": "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/controls-20260926/spacelab-dump/release-planet-pixels-development-v9/truth.jsonl",
           "bytes": 65370,
           "sha256": "84452289a4ffd9ea1693f12e493f57246ff89f1bc3a1ba006094cd1bd37ea409"
         },
@@ -2245,7 +2245,7 @@
         "finite_psf_flat_kbonus": 50508,
         "quality_zero_rows": 60797,
         "flatten_mask_zero_rows": 63981,
-        "shard_path": "/Users/adam/Other/spacelab/discPCIe/data/kbonus/lc2/shard-0093",
+        "shard_path": "$KBONUS_REPO/volume-odd/data/kbonus/lc2/shard-0093",
         "shard": 93
       },
       "opened_cohort": "periodic_planet",
@@ -2496,12 +2496,12 @@
           "c681533a84581467fb2827022a2246b4501f93f80a14785cde9860192ee0905d"
         ],
         "original_manifest": {
-          "path": "/Volumes/discPCIe/forgotten-stars-workspace/dump/controls-20260926/spacelab-dump/release-planet-pixels-development-v9/input-manifest.json",
-          "bytes": 1255072,
-          "sha256": "f5a42fb9a72361d14afdcaa1426d3ceacdd23db2a4c394aadae652c86f729be7"
+          "path": "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/controls-20260926/spacelab-dump/release-planet-pixels-development-v9/input-manifest.json",
+          "bytes": 1238942,
+          "sha256": "0dc077ca34f1fb90399db0f5e54034a05a3d14b62233caddb959510d7c9a9f32"
         },
         "truth_reference": {
-          "path": "/Volumes/discPCIe/forgotten-stars-workspace/dump/controls-20260926/spacelab-dump/release-planet-pixels-development-v9/truth.jsonl",
+          "path": "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/controls-20260926/spacelab-dump/release-planet-pixels-development-v9/truth.jsonl",
           "bytes": 65370,
           "sha256": "84452289a4ffd9ea1693f12e493f57246ff89f1bc3a1ba006094cd1bd37ea409"
         },
@@ -2817,7 +2817,7 @@
         "finite_psf_flat_kbonus": 56349,
         "quality_zero_rows": 45474,
         "flatten_mask_zero_rows": 56019,
-        "shard_path": "/Users/adam/Other/spacelab/discPCIe/data/kbonus/lc2/shard-0089",
+        "shard_path": "$KBONUS_REPO/volume-odd/data/kbonus/lc2/shard-0089",
         "shard": 89
       },
       "opened_cohort": "periodic_planet",
@@ -3068,12 +3068,12 @@
           "b181b8da7b96b4afa03417254345857d9690788a693b28c6192b7114b03b12d9"
         ],
         "original_manifest": {
-          "path": "/Volumes/discPCIe/forgotten-stars-workspace/dump/controls-20260926/spacelab-dump/release-planet-pixels-development-v9/input-manifest.json",
-          "bytes": 1255072,
-          "sha256": "f5a42fb9a72361d14afdcaa1426d3ceacdd23db2a4c394aadae652c86f729be7"
+          "path": "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/controls-20260926/spacelab-dump/release-planet-pixels-development-v9/input-manifest.json",
+          "bytes": 1238942,
+          "sha256": "0dc077ca34f1fb90399db0f5e54034a05a3d14b62233caddb959510d7c9a9f32"
         },
         "truth_reference": {
-          "path": "/Volumes/discPCIe/forgotten-stars-workspace/dump/controls-20260926/spacelab-dump/release-planet-pixels-development-v9/truth.jsonl",
+          "path": "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/controls-20260926/spacelab-dump/release-planet-pixels-development-v9/truth.jsonl",
           "bytes": 65370,
           "sha256": "84452289a4ffd9ea1693f12e493f57246ff89f1bc3a1ba006094cd1bd37ea409"
         },
@@ -3389,7 +3389,7 @@
         "finite_psf_flat_kbonus": 64809,
         "quality_zero_rows": 58756,
         "flatten_mask_zero_rows": 64433,
-        "shard_path": "/Users/adam/Other/spacelab/discPCIe/data/kbonus/lc2/shard-0107",
+        "shard_path": "$KBONUS_REPO/volume-odd/data/kbonus/lc2/shard-0107",
         "shard": 107
       },
       "opened_cohort": "periodic_planet",
@@ -3640,12 +3640,12 @@
           "c7c8ded0770d60fd9ee4c557627f45d853432e29410a313395d730218f2f318f"
         ],
         "original_manifest": {
-          "path": "/Volumes/discPCIe/forgotten-stars-workspace/dump/controls-20260926/spacelab-dump/release-planet-pixels-development-v9/input-manifest.json",
-          "bytes": 1255072,
-          "sha256": "f5a42fb9a72361d14afdcaa1426d3ceacdd23db2a4c394aadae652c86f729be7"
+          "path": "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/controls-20260926/spacelab-dump/release-planet-pixels-development-v9/input-manifest.json",
+          "bytes": 1238942,
+          "sha256": "0dc077ca34f1fb90399db0f5e54034a05a3d14b62233caddb959510d7c9a9f32"
         },
         "truth_reference": {
-          "path": "/Volumes/discPCIe/forgotten-stars-workspace/dump/controls-20260926/spacelab-dump/release-planet-pixels-development-v9/truth.jsonl",
+          "path": "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/controls-20260926/spacelab-dump/release-planet-pixels-development-v9/truth.jsonl",
           "bytes": 65370,
           "sha256": "84452289a4ffd9ea1693f12e493f57246ff89f1bc3a1ba006094cd1bd37ea409"
         },
@@ -3961,7 +3961,7 @@
         "finite_psf_flat_kbonus": 52297,
         "quality_zero_rows": 47792,
         "flatten_mask_zero_rows": 51999,
-        "shard_path": "/Users/adam/Other/spacelab/discPCIe/data/kbonus/lc2/shard-0049",
+        "shard_path": "$KBONUS_REPO/volume-odd/data/kbonus/lc2/shard-0049",
         "shard": 49
       },
       "opened_cohort": "shallow_planet_extra",
@@ -4210,12 +4210,12 @@
         ],
         "component_ids": [],
         "original_manifest": {
-          "path": "/Users/adam/Other/spacelab/dump/shallow-pixel-feasibility-20260924/pixels-development/input-manifest.json",
+          "path": "$KBONUS_REPO/dump/shallow-pixel-feasibility-20260924/pixels-development/input-manifest.json",
           "bytes": 428844,
           "sha256": "f5bf85b6c3923f86167062880463ba1b74066f634770432a1d92969143028f37"
         },
         "truth_reference": {
-          "path": "/Users/adam/Other/spacelab/dump/shallow-pixel-feasibility-20260924/pixels-development/truth.jsonl",
+          "path": "$KBONUS_REPO/dump/shallow-pixel-feasibility-20260924/pixels-development/truth.jsonl",
           "bytes": 15951,
           "sha256": "783a5618bfb3fd95dc2ecec7177ceba22e293873d5071ffdb3697f077c528215"
         },
@@ -4531,7 +4531,7 @@
         "finite_psf_flat_kbonus": 51743,
         "quality_zero_rows": 45609,
         "flatten_mask_zero_rows": 51445,
-        "shard_path": "/Users/adam/Other/spacelab/discSSD/data/kbonus/lc2/shard-0504",
+        "shard_path": "$KBONUS_REPO/volume-even/data/kbonus/lc2/shard-0504",
         "shard": 504
       },
       "opened_cohort": "shallow_planet_extra",
@@ -4780,12 +4780,12 @@
         ],
         "component_ids": [],
         "original_manifest": {
-          "path": "/Users/adam/Other/spacelab/dump/shallow-pixel-feasibility-20260924/pixels-development/input-manifest.json",
+          "path": "$KBONUS_REPO/dump/shallow-pixel-feasibility-20260924/pixels-development/input-manifest.json",
           "bytes": 428844,
           "sha256": "f5bf85b6c3923f86167062880463ba1b74066f634770432a1d92969143028f37"
         },
         "truth_reference": {
-          "path": "/Users/adam/Other/spacelab/dump/shallow-pixel-feasibility-20260924/pixels-development/truth.jsonl",
+          "path": "$KBONUS_REPO/dump/shallow-pixel-feasibility-20260924/pixels-development/truth.jsonl",
           "bytes": 15951,
           "sha256": "783a5618bfb3fd95dc2ecec7177ceba22e293873d5071ffdb3697f077c528215"
         },
@@ -5112,29 +5112,29 @@
     "exclusions": {
       "inputs": [
         {
-          "path": "/Users/adam/Other/spacelab/dump/cloud-20260930/current-sealed-raw-exclusion-source-ids.json",
+          "path": "$KBONUS_REPO/dump/cloud-20260930/current-sealed-raw-exclusion-source-ids.json",
           "bytes": 120178,
           "sha256": "67b8dec624481af546de49c6f0e342d23bdf083b4746b97b6d99f49b08b6ca84"
         },
         {
-          "path": "/Users/adam/Other/spacelab/dump/cloud-20260930/sealed-raw-exclusion-source-ids.json",
+          "path": "$KBONUS_REPO/dump/cloud-20260930/sealed-raw-exclusion-source-ids.json",
           "bytes": 649078,
           "sha256": "eb0db96332bbefdf380994bcbd877f9db3c08964ced66ec285c83323cccf2bfa"
         },
         {
-          "path": "/Users/adam/Other/spacelab/dump/cloud-20260930/pack/cloud-inputs/origin-metadata/dump/parent-index-20260925/parents.sqlite",
+          "path": "$KBONUS_REPO/dump/cloud-20260930/pack/cloud-inputs/origin-metadata/dump/parent-index-20260925/parents.sqlite",
           "bytes": 32038912,
           "sha256": "9d5ca5f4e7dc34ed60312991d9bcb02f96bbeb255e775c0fdece9e9d276b483e"
         },
         {
-          "path": "/Users/adam/Other/spacelab/dump/overnight-20261001/joint-scope-audit/cloud-projection/metadata.json.gz",
+          "path": "$KBONUS_REPO/dump/overnight-20261001/joint-scope-audit/cloud-projection/metadata.json.gz",
           "bytes": 3265901,
           "sha256": "f09dd75405e16e2cec9dd714050338b6a8344d3781ef99b5f05f355630a98160"
         },
         {
-          "path": "/Users/adam/Other/spacelab/pipeline/deterministic/cloud-public-inputs.json",
-          "bytes": 28816,
-          "sha256": "cd40d53ccb94b4bffa83e2d327e0dcae0d0f0029708f1fe8c8188b1ec96e5a77"
+          "path": "$KBONUS_REPO/pipeline/deterministic/cloud-public-inputs.json",
+          "bytes": 28638,
+          "sha256": "6eb2cc0cccb00951e0d32211992d1adc5885a74aabda3f9dce5f32b770bb89f8"
         }
       ],
       "counts": {

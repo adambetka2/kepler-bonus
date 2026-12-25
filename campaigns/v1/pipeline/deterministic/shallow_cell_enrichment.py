@@ -59,7 +59,7 @@ def validate_plan(plan, screen_root, exclusions):
 
 
 def verified_source_metadata(shard, summary):
-    volume = "discSSD" if shard % 2 == 0 else "discPCIe"
+    volume = "volume-even" if shard % 2 == 0 else "volume-odd"
     folder = ROOT / volume / f"data/kbonus/lc2/shard-{shard:04d}"
     manifest_path = folder / "manifest.json"
     if digest(manifest_path) != summary["identity"]["shard_manifest_sha256"]:

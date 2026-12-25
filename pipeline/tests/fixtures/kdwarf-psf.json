@@ -16,7 +16,7 @@
  ],
  "cadences": 16586,
  "columns": "LC2 cadence table: time_bkjd, cadenceno, quarter, psf_flat_kbonus_flux and error, sap_quality, flatten_mask, psf_stitched_flux (raw)",
- "lc2_shard": "/Volumes/discPCIe/data/kbonus/lc2/shard-0603",
+ "lc2_shard": "$KBONUS_DATA/kbonus/lc2/shard-0603",
  "sha256": "40e3e6e57d37d63fcb9888b1b8907a2b065b6d8a35a438b4907d0621b103e51b",
  "scope": "A quiet K-dwarf PSF Flat lane host (3-hour noise 106 ppm), four quarters with the raw stitched flux, for calibration end-to-end tests; not a sample or population calibration",
  "license": "CC BY 4.0 (KBonus, doi:10.17909/7jbr-w430)"

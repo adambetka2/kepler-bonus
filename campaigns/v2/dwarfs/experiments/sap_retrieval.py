@@ -6,6 +6,7 @@ import base64
 import hashlib
 import inspect
 import json
+import os
 import subprocess
 import sys
 import tarfile
@@ -44,7 +45,7 @@ def probe(curve, crowding):
 
 def native_source(root, item):
     sid, shard = item["source_id"], int(item["shard"])
-    volume = "discSSD" if shard % 2 == 0 else "discPCIe"
+    volume = "volume-even" if shard % 2 == 0 else "volume-odd"
     folder = root / volume / f"data/kbonus/lc2/shard-{shard:04d}"
     columns = [
         "source_id",
@@ -90,19 +91,24 @@ def store_source(out, curve, metadata):
 def server_stream(items, out):
     imports = """import io,json,hashlib,sys,tarfile
 from pathlib import Path
-sys.path.insert(0,'/home/adam/spacelab')
+sys.path.insert(0,'@REMOTE_REPO@')
 import numpy as np
 from types import SimpleNamespace
 from pipeline.photometry.lc2 import photometry,curve_digest,read_source_rows,source_row
 from pipeline.deterministic.run import prepare_curve_records,InsufficientCadences
 from dwarfs.harness.survey import quarter_crowding,source_curve
+
+# The kbonus server: its repository checkout, KBonus data and dwarf runtime.
+REMOTE_REPO = os.environ.get("KBONUS_REMOTE_REPO", "")
+REMOTE_DATA = os.environ.get("KBONUS_REMOTE_DATA", "")
+REMOTE_DWARFS = os.environ.get("KBONUS_REMOTE_DWARFS", "")
 pilot=SimpleNamespace(photometry=photometry,curve_digest=curve_digest,prepare_curve_records=prepare_curve_records,InsufficientCadences=InsufficientCadences)
 """
     stream = """
 items=json.load(sys.stdin)
 with tarfile.open(fileobj=sys.stdout.buffer,mode='w|') as archive:
  for item in items:
-  curve,meta=native_source(Path('/srv/kbonus/data'),item)
+  curve,meta=native_source(Path('@REMOTE_DATA@'),item)
   buffer=io.BytesIO();np.savez_compressed(buffer,**curve)
   for suffix,payload in (('npz',buffer.getvalue()),('json',json.dumps(meta).encode())):
    entry=tarfile.TarInfo(f"{item['source_id']}.{suffix}");entry.size=len(payload)
@@ -112,7 +118,7 @@ with tarfile.open(fileobj=sys.stdout.buffer,mode='w|') as archive:
     checks = {
         path: digest
         for path, digest in server["source_bindings"].items()
-        if path.startswith("/home/adam/spacelab/")
+        if path.startswith(REMOTE_REPO + "/")
     }
     verify = f"""
 for name,expected in {checks!r}.items():
@@ -120,6 +126,8 @@ for name,expected in {checks!r}.items():
   if hashlib.file_digest(handle,'sha256').hexdigest()!=expected:
    raise ValueError('Server preparation source differs: '+name)
 """
+    imports = imports.replace("@REMOTE_REPO@", REMOTE_REPO)
+    stream = stream.replace("@REMOTE_DATA@", REMOTE_DATA)
     code = (
         imports
         + verify
@@ -128,7 +136,7 @@ for name,expected in {checks!r}.items():
         + stream
     )
     encoded = base64.b64encode(code.encode()).decode()
-    command = f"PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 nice -n 19 /srv/kbonus/dwarfs/runtime/bin/python -B -c 'import base64;exec(base64.b64decode(\"{encoded}\"))'"
+    command = f"PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 nice -n 19 {REMOTE_DWARFS}/runtime/bin/python -B -c 'import base64;exec(base64.b64decode(\"{encoded}\"))'"
     process = subprocess.Popen(
         ["ssh", "-o", "BatchMode=yes", "kbonus", command],
         stdin=subprocess.PIPE,
@@ -204,8 +212,8 @@ def source_equivalence(flat, server):
         if "/source/" in old:
             bindings[str(pilot.ROOT / old.split("/source/", 1)[1])] = digest
     for old, digest in server["source_bindings"].items():
-        if "/home/adam/spacelab/" in old:
-            name = old.split("/home/adam/spacelab/", 1)[1]
+        if REMOTE_REPO + "/" in old:
+            name = old.split(REMOTE_REPO + "/", 1)[1]
             path = pilot.ROOT / name
             if name == "dwarfs/harness/survey.py":
                 digest = verified_survey(path, digest)
@@ -302,7 +310,7 @@ def acquire(args):
                 {str(receipt.with_suffix(".npz")): API.read(receipt)["sha256"]}
             )
             continue
-        volume = "discSSD" if int(item["shard"]) % 2 == 0 else "discPCIe"
+        volume = "volume-even" if int(item["shard"]) % 2 == 0 else "volume-odd"
         local = (
             pilot.ROOT
             / volume

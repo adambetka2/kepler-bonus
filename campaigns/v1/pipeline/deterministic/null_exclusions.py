@@ -663,7 +663,7 @@ def main():
     parser.add_argument(
         "--catalogue-directory",
         type=Path,
-        default=ROOT / "discPCIe/data/reference-catalogues",
+        default=ROOT / "volume-odd/data/reference-catalogues",
     )
     parser.add_argument("--internal-adjudications", type=Path)
     parser.add_argument("--internal-adjudications-sha256")

@@ -15,6 +15,8 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 ORIGIN = "dwarfs_physical_shallow_v1"
+# The campaign folder, with the two light-curve volumes linked as volume-even and volume-odd.
+VOLUMES = Path(__file__).resolve().parents[2]
 
 
 def read(path):
@@ -130,16 +132,16 @@ def snapshot(args, preview):
     shutil.copy2(__file__, source / "adapter.py")
     (out / "work").mkdir()
     (source / "dump").symlink_to(out / "work", target_is_directory=True)
-    data = source / "discSSD/data"
+    data = source / "volume-even/data"
     data.mkdir(parents=True)
     resources = args.resources.resolve()
     (data / "index.sqlite").symlink_to(resources / "available-corpus-index.sqlite")
     for collection in ("kbonus", "pixels"):
         (data / collection).symlink_to(
-            Path("/Volumes/discSSD/data") / collection, target_is_directory=True
+            VOLUMES / "volume-even/data" / collection, target_is_directory=True
         )
-    (source / "discPCIe").symlink_to(
-        Path("/Volumes/discPCIe"), target_is_directory=True
+    (source / "volume-odd").symlink_to(
+        VOLUMES / "volume-odd", target_is_directory=True
     )
     policy = read(args.detector_policy)
     plan = {

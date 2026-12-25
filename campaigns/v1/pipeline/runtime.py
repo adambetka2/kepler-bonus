@@ -11,8 +11,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DUMP = (ROOT / "dump").resolve()
 EXTERNAL_DUMPS = (
-    Path("/Volumes/discSSD/forgotten-stars-workspace/dump"),
-    Path("/Volumes/discPCIe/forgotten-stars-workspace/dump"),
+    ROOT / "volume-even/forgotten-stars-workspace/dump",
+    ROOT / "volume-odd/forgotten-stars-workspace/dump",
 )
 
 # Set BLAS threads before importing NumPy to avoid oversubscription and keep sums reproducible.
@@ -117,7 +117,7 @@ def artifact_path(path, root):
 
 
 def reference_catalogue_paths(config):
-    directory = ROOT / "discPCIe/data/reference-catalogues"
+    directory = ROOT / "volume-odd/data/reference-catalogues"
     primary = [
         directory / f"{name}-rows.json"
         for name in ("cumulative", "q1_q17_dr25_koi", "ps", "toi")

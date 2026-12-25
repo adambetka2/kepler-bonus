@@ -2,7 +2,7 @@
   "schema": 1,
   "protocol": "fsc-kepler-release-controls-v2",
   "selection_seed": "forgotten-stars-release-controls-v2-2026-09",
-  "source_index": "discSSD/data/index.sqlite",
+  "source_index": "volume-even/data/index.sqlite",
   "excluded_source_manifests": [
     {
       "path": "dump/detector-benchmark-20260921/confirmed-signals.csv",
@@ -47,7 +47,7 @@
       "pool": 5000
     }
   },
-  "koi_catalogue": "discPCIe/data/reference-catalogues/q1_q17_dr25_koi-rows.json",
+  "koi_catalogue": "volume-odd/data/reference-catalogues/q1_q17_dr25_koi-rows.json",
   "opened_confirmed_manifest": "dump/detector-benchmark-20260921/confirmed-signals.csv",
   "opened_false_positive_manifest": "dump/detector-benchmark-20260921/false-positive-sources.csv",
   "excluded_catalogue_kics": [

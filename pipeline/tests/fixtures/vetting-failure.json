@@ -32,19 +32,19 @@
     "provenance": {
       "native": {
         "source": {
-          "path": "/Volumes/discPCIe/data/kbonus/lc2/shard-0513/source.parquet",
+          "path": "$KBONUS_DATA/kbonus/lc2/shard-0513/source.parquet",
           "bytes": 11585557,
           "mtime_ns": 1788492220730769577,
           "recorded_sha256": "276de7fa655964ebb3fbb0bdd8b593e396fe82db19f4658bfe09e88ef1dc6719"
         },
         "quarter": {
-          "path": "/Volumes/discPCIe/data/kbonus/lc2/shard-0513/quarter.parquet",
+          "path": "$KBONUS_DATA/kbonus/lc2/shard-0513/quarter.parquet",
           "bytes": 3126255,
           "mtime_ns": 1788492220745294034,
           "recorded_sha256": "a9e0f1ade3b26e2320655064b7127cf6dd8baebfcdd81972dccb0c86f7ff667e"
         },
         "cadence": {
-          "path": "/Volumes/discPCIe/data/kbonus/lc2/shard-0513/cadence.parquet",
+          "path": "$KBONUS_DATA/kbonus/lc2/shard-0513/cadence.parquet",
           "bytes": 452869784,
           "mtime_ns": 1788492220688183622,
           "recorded_sha256": "053508795fa86df77016708b9a851d821f48e92e90d073d12f4029f37d1b8524"

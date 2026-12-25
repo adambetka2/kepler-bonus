@@ -24,7 +24,7 @@ from pipeline.deterministic.control_eligibility import save
 from pipeline.deterministic.control_partitions import joint_component_index
 
 INVENTORY_SHA = "49b22dc26f095b8a2305c057bc6dd78edaf90c42daa38e5bf0dff3b19abe4817"
-CONTROL_SPEC_SHA = "7e796243c839cfd67c4981c8ffdbf086dc10138951b649ee5892b23638bb454a"
+CONTROL_SPEC_SHA = "5a50a59ea7136cf980af4d2715e2aa267815c595ed0e6bf3a8e2c632084f5ca1"
 
 
 def reviewed_scopes(inventory_path, directory):

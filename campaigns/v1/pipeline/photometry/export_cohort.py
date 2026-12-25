@@ -14,7 +14,7 @@ TABLES = ("source", "cadence", "qdiag", "quarter", "header", "aperture")
 
 
 def export_shard(root, out, shard):
-    volume = "discSSD" if shard % 2 == 0 else "discPCIe"
+    volume = "volume-even" if shard % 2 == 0 else "volume-odd"
     folder = root / volume / f"data/kbonus/lc2/shard-{shard:04d}"
     parquet = pq.ParquetFile(folder / "source.parquet")
     columns = [
@@ -38,7 +38,7 @@ def main():
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=False)
     for name in TABLES:
-        path = args.root / f"discSSD/data/kbonus/lc2/shard-0000/{name}.parquet"
+        path = args.root / f"volume-even/data/kbonus/lc2/shard-0000/{name}.parquet"
         schema = pq.ParquetFile(path).schema_arrow
         (args.out / f"{name}.arrow").write_bytes(schema.serialize().to_pybytes())
     with ThreadPoolExecutor(args.workers) as pool:

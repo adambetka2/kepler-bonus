@@ -41,7 +41,7 @@ def local_output(path):
 
 
 def require_volumes():
-    for name in ("discSSD", "discPCIe"):
+    for name in ("volume-even", "volume-odd"):
         volume = (ROOT / name).resolve()
         if not volume.is_mount() or not (volume / "data/index.json").is_file():
             raise FileNotFoundError(

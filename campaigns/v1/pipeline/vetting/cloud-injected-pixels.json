@@ -2,7 +2,7 @@
   "schema": 1,
   "status": "EXACT_ORIGINAL_OPENED_INJECTED_PIXEL_REPLAY",
   "scope": "OPENED_DEVELOPMENT_ONLY",
-  "public_controls_sha256": "7e796243c839cfd67c4981c8ffdbf086dc10138951b649ee5892b23638bb454a",
+  "public_controls_sha256": "5a50a59ea7136cf980af4d2715e2aa267815c595ed0e6bf3a8e2c632084f5ca1",
   "archive": {
     "path": "cloud-injected-pixels.tar.gz",
     "bytes": 394985,
@@ -2570,17 +2570,17 @@
       "origin_parent_kic": 4070250,
       "raw_fits_sha256": "a87a48f4d2ee9c5e58a1f26467cf05336f39ae4977457f05b567533d5b019f1b",
       "original_manifest": {
-        "path": "/Volumes/discPCIe/forgotten-stars-workspace/dump/controls-20260926/spacelab-dump/release-planet-pixels-development-v9/input-manifest.json",
-        "bytes": 1255072,
-        "sha256": "f5a42fb9a72361d14afdcaa1426d3ceacdd23db2a4c394aadae652c86f729be7"
+        "path": "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/controls-20260926/spacelab-dump/release-planet-pixels-development-v9/input-manifest.json",
+        "bytes": 1238942,
+        "sha256": "0dc077ca34f1fb90399db0f5e54034a05a3d14b62233caddb959510d7c9a9f32"
       },
       "truth_reference": {
-        "path": "/Volumes/discPCIe/forgotten-stars-workspace/dump/controls-20260926/spacelab-dump/release-planet-pixels-development-v9/truth.jsonl",
+        "path": "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/controls-20260926/spacelab-dump/release-planet-pixels-development-v9/truth.jsonl",
         "bytes": 65370,
         "sha256": "84452289a4ffd9ea1693f12e493f57246ff89f1bc3a1ba006094cd1bd37ea409"
       },
       "gaia_astrometry": {
-        "path": "/Volumes/discPCIe/forgotten-stars-workspace/dump/controls-20260926/spacelab-dump/release-planet-pixels-development-v9/gaia-astrometry.json",
+        "path": "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/controls-20260926/spacelab-dump/release-planet-pixels-development-v9/gaia-astrometry.json",
         "sha256": "2ee151e52dd134f8c18004713655e996f064fd0ff3f55212f2f503cf9c3bc887"
       },
       "generator_reference": {
@@ -2618,7 +2618,7 @@
           "original_pixel_record": {
             "path": "pixels/2052214955493700224/q01.fits.gz",
             "sha256": "dc7897ef2ec7bab53fbe330d71b903bf65f998bb2cc02ca3f661eaad02268eaf",
-            "base_path": "/Users/adam/Other/spacelab/dump/pixel-cache/kplr004070250-2009166043257_lpd-targ.fits.gz",
+            "base_path": "$KBONUS_REPO/dump/pixel-cache/kplr004070250-2009166043257_lpd-targ.fits.gz",
             "base_parent_kic": 4070250,
             "base_sha256": "24657d0802404115a21781f5fc856897642a5e9ccc5ece43a621620b0633903c",
             "prf_calibration": {
@@ -2668,7 +2668,7 @@
           "original_pixel_record": {
             "path": "pixels/2052214955493700224/q02.fits.gz",
             "sha256": "ccb31f02a6374793af1758b0053dd48d62980a670e147b32ec807596c490844b",
-            "base_path": "/Users/adam/Other/spacelab/dump/pixel-cache/kplr004070250-2009259160929_lpd-targ.fits.gz",
+            "base_path": "$KBONUS_REPO/dump/pixel-cache/kplr004070250-2009259160929_lpd-targ.fits.gz",
             "base_parent_kic": 4070250,
             "base_sha256": "505cca5d3c53bf655268ee3e8f34898354e6a2d731c7002fe7cd4cfe4edf5cd2",
             "prf_calibration": {
@@ -2718,7 +2718,7 @@
           "original_pixel_record": {
             "path": "pixels/2052214955493700224/q03.fits.gz",
             "sha256": "17e90d28bc21c813cd7b853058260bf925f6ee15b7c90b797ad8f026de7faa63",
-            "base_path": "/Users/adam/Other/spacelab/dump/pixel-cache/kplr004070250-2009350155506_lpd-targ.fits.gz",
+            "base_path": "$KBONUS_REPO/dump/pixel-cache/kplr004070250-2009350155506_lpd-targ.fits.gz",
             "base_parent_kic": 4070250,
             "base_sha256": "52631e0c4f27255b5bae3c522e56959abebe434d2b25c24230fbe4ea44b4cda7",
             "prf_calibration": {
@@ -2768,7 +2768,7 @@
           "original_pixel_record": {
             "path": "pixels/2052214955493700224/q04.fits.gz",
             "sha256": "76089a5f307030679c743453eb7450cf86df3917afae2571414750fefd041536",
-            "base_path": "/Users/adam/Other/spacelab/dump/pixel-cache/kplr004070250-2010078095331_lpd-targ.fits.gz",
+            "base_path": "$KBONUS_REPO/dump/pixel-cache/kplr004070250-2010078095331_lpd-targ.fits.gz",
             "base_parent_kic": 4070250,
             "base_sha256": "3d5acda57d26d34d991a1bb5fdbde2dc408e3f33b8ef5bb08081db47adec2e6b",
             "prf_calibration": {
@@ -2818,7 +2818,7 @@
           "original_pixel_record": {
             "path": "pixels/2052214955493700224/q05.fits.gz",
             "sha256": "e8b7d3c79d33b86052dd3cfc99040dec53ace8094c408b4c3b8ca47cf145572b",
-            "base_path": "/Users/adam/Other/spacelab/dump/pixel-cache/kplr004070250-2010174085026_lpd-targ.fits.gz",
+            "base_path": "$KBONUS_REPO/dump/pixel-cache/kplr004070250-2010174085026_lpd-targ.fits.gz",
             "base_parent_kic": 4070250,
             "base_sha256": "3a0a09e58d5cfaeb8f677f32651bb86f4aaceaa480f108904cf9ae52ad4007ef",
             "prf_calibration": {
@@ -2868,7 +2868,7 @@
           "original_pixel_record": {
             "path": "pixels/2052214955493700224/q07.fits.gz",
             "sha256": "6d3d5038aa1786515b5aff85f035732b9ddaf44f49a87ac65a55208eaff4bc64",
-            "base_path": "/Users/adam/Other/spacelab/dump/pixel-cache/kplr004070250-2010355172524_lpd-targ.fits.gz",
+            "base_path": "$KBONUS_REPO/dump/pixel-cache/kplr004070250-2010355172524_lpd-targ.fits.gz",
             "base_parent_kic": 4070250,
             "base_sha256": "76db9e20df954c18f9597df847ed873c01707f19f0aa3832dc5ef31331277c86",
             "prf_calibration": {
@@ -2918,7 +2918,7 @@
           "original_pixel_record": {
             "path": "pixels/2052214955493700224/q08.fits.gz",
             "sha256": "c75eebcbcd189b5e0d80b7584e61652694590939ed7254db9c464a926214040f",
-            "base_path": "/Users/adam/Other/spacelab/dump/pixel-cache/kplr004070250-2011073133259_lpd-targ.fits.gz",
+            "base_path": "$KBONUS_REPO/dump/pixel-cache/kplr004070250-2011073133259_lpd-targ.fits.gz",
             "base_parent_kic": 4070250,
             "base_sha256": "c616561ec633d0dad196a4c79cd39637f15ffc24a0f2b8018b6c93a48e8d2380",
             "prf_calibration": {
@@ -2968,7 +2968,7 @@
           "original_pixel_record": {
             "path": "pixels/2052214955493700224/q09.fits.gz",
             "sha256": "d0b6747e1d4278e6d367a9aee6c0e9f371b365b3e4fce9f2b9936361cf552cc6",
-            "base_path": "/Users/adam/Other/spacelab/dump/pixel-cache/kplr004070250-2011177032512_lpd-targ.fits.gz",
+            "base_path": "$KBONUS_REPO/dump/pixel-cache/kplr004070250-2011177032512_lpd-targ.fits.gz",
             "base_parent_kic": 4070250,
             "base_sha256": "93b5d080584a1d300f0e95d7a1fa58cac4866acb547fa020e6d443cab37cff0e",
             "prf_calibration": {
@@ -3018,7 +3018,7 @@
           "original_pixel_record": {
             "path": "pixels/2052214955493700224/q11.fits.gz",
             "sha256": "357c74ffb56d8f2f25efde0da81c024e776461685288298c0dd06a4f3373f748",
-            "base_path": "/Users/adam/Other/spacelab/dump/pixel-cache/kplr004070250-2012004120508_lpd-targ.fits.gz",
+            "base_path": "$KBONUS_REPO/dump/pixel-cache/kplr004070250-2012004120508_lpd-targ.fits.gz",
             "base_parent_kic": 4070250,
             "base_sha256": "ea775cf8b7ea84436316e6c4d64b19968f627427bd6861a381cc6427479da6b2",
             "prf_calibration": {
@@ -3068,7 +3068,7 @@
           "original_pixel_record": {
             "path": "pixels/2052214955493700224/q12.fits.gz",
             "sha256": "bdcef1aaf47a35716f84f7cce71dcfd48e0e0ac280c692569dbb27ea0b60ab5f",
-            "base_path": "/Users/adam/Other/spacelab/dump/pixel-cache/kplr004070250-2012088054726_lpd-targ.fits.gz",
+            "base_path": "$KBONUS_REPO/dump/pixel-cache/kplr004070250-2012088054726_lpd-targ.fits.gz",
             "base_parent_kic": 4070250,
             "base_sha256": "c33abdeeeab2751da4a08f26f2970e1c59fd689ec026fac04cdebdd4fa52d9eb",
             "prf_calibration": {
@@ -3118,7 +3118,7 @@
           "original_pixel_record": {
             "path": "pixels/2052214955493700224/q13.fits.gz",
             "sha256": "8f84733e2b1f13b815bf49012e3c935742e640ba1adc5ebc4a02fd85cd2599a6",
-            "base_path": "/Users/adam/Other/spacelab/dump/pixel-cache/kplr004070250-2012179063303_lpd-targ.fits.gz",
+            "base_path": "$KBONUS_REPO/dump/pixel-cache/kplr004070250-2012179063303_lpd-targ.fits.gz",
             "base_parent_kic": 4070250,
             "base_sha256": "33db8ff04b05f24c32077327b77e8c5e80cb1e7567a8f4c0080d7f1b89bbc552",
             "prf_calibration": {
@@ -3168,7 +3168,7 @@
           "original_pixel_record": {
             "path": "pixels/2052214955493700224/q15.fits.gz",
             "sha256": "ed6d59416bd53d000bb600e0e118ba5e9e80af24e191dc14fddf1f9aa1a34cd4",
-            "base_path": "/Users/adam/Other/spacelab/dump/pixel-cache/kplr004070250-2013011073258_lpd-targ.fits.gz",
+            "base_path": "$KBONUS_REPO/dump/pixel-cache/kplr004070250-2013011073258_lpd-targ.fits.gz",
             "base_parent_kic": 4070250,
             "base_sha256": "d904dad277af108b01a2fa7edf9326f20af4a4e03e9881abe7fab31483a6d9ac",
             "prf_calibration": {
@@ -3218,7 +3218,7 @@
           "original_pixel_record": {
             "path": "pixels/2052214955493700224/q16.fits.gz",
             "sha256": "b8ec6cc9daf66bb04ebd615769761f846c7fc358d8d6862ce3d345ea1aab600f",
-            "base_path": "/Users/adam/Other/spacelab/dump/pixel-cache/kplr004070250-2013098041711_lpd-targ.fits.gz",
+            "base_path": "$KBONUS_REPO/dump/pixel-cache/kplr004070250-2013098041711_lpd-targ.fits.gz",
             "base_parent_kic": 4070250,
             "base_sha256": "c8ee9d83cf5d390d841b61cc8633d0c37d8b4233583fe51bfc812a714ca6cb4e",
             "prf_calibration": {
@@ -3268,7 +3268,7 @@
           "original_pixel_record": {
             "path": "pixels/2052214955493700224/q17.fits.gz",
             "sha256": "574b038714ab8fa42428d2bbbe88c21f8ef7bec6a4909e5bd055a392bac5017d",
-            "base_path": "/Users/adam/Other/spacelab/dump/pixel-cache/kplr004070250-2013131215648_lpd-targ.fits.gz",
+            "base_path": "$KBONUS_REPO/dump/pixel-cache/kplr004070250-2013131215648_lpd-targ.fits.gz",
             "base_parent_kic": 4070250,
             "base_sha256": "234a82e62d832c900b720502b568fb2ac95afffe8967f26fb85645e1e8b7ba16",
             "prf_calibration": {
@@ -3299,17 +3299,17 @@
       "origin_parent_kic": 3850233,
       "raw_fits_sha256": "f4eb60e3f0fd0f8251ad66cf4aece9a4dea6c0eec8d8e5a1b08662c6b733c2c0",
       "original_manifest": {
-        "path": "/Volumes/discPCIe/forgotten-stars-workspace/dump/controls-20260926/spacelab-dump/release-planet-pixels-development-v9/input-manifest.json",
-        "bytes": 1255072,
-        "sha256": "f5a42fb9a72361d14afdcaa1426d3ceacdd23db2a4c394aadae652c86f729be7"
+        "path": "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/controls-20260926/spacelab-dump/release-planet-pixels-development-v9/input-manifest.json",
+        "bytes": 1238942,
+        "sha256": "0dc077ca34f1fb90399db0f5e54034a05a3d14b62233caddb959510d7c9a9f32"
       },
       "truth_reference": {
-        "path": "/Volumes/discPCIe/forgotten-stars-workspace/dump/controls-20260926/spacelab-dump/release-planet-pixels-development-v9/truth.jsonl",
+        "path": "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/controls-20260926/spacelab-dump/release-planet-pixels-development-v9/truth.jsonl",
         "bytes": 65370,
         "sha256": "84452289a4ffd9ea1693f12e493f57246ff89f1bc3a1ba006094cd1bd37ea409"
       },
       "gaia_astrometry": {
-        "path": "/Volumes/discPCIe/forgotten-stars-workspace/dump/controls-20260926/spacelab-dump/release-planet-pixels-development-v9/gaia-astrometry.json",
+        "path": "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/controls-20260926/spacelab-dump/release-planet-pixels-development-v9/gaia-astrometry.json",
         "sha256": "2ee151e52dd134f8c18004713655e996f064fd0ff3f55212f2f503cf9c3bc887"
       },
       "generator_reference": {
@@ -3347,7 +3347,7 @@
           "original_pixel_record": {
             "path": "pixels/2052761344047469312/q01.fits.gz",
             "sha256": "9d97d5a1bc855719d0db68021034a8809e953c7eaac064faa4305c884ca18c1d",
-            "base_path": "/Users/adam/Other/spacelab/dump/pixel-cache/kplr003850233-2009166043257_lpd-targ.fits.gz",
+            "base_path": "$KBONUS_REPO/dump/pixel-cache/kplr003850233-2009166043257_lpd-targ.fits.gz",
             "base_parent_kic": 3850233,
             "base_sha256": "7fd46fe1e799ca499261b12267f31445ada346078cf63610c930746c510185e2",
             "prf_calibration": {
@@ -3397,7 +3397,7 @@
           "original_pixel_record": {
             "path": "pixels/2052761344047469312/q02.fits.gz",
             "sha256": "c3da030ac1c24766a1e6b8f75fd7fdfd918f743e8c746a0283aa86d05d7a511e",
-            "base_path": "/Users/adam/Other/spacelab/dump/pixel-cache/kplr003850233-2009259160929_lpd-targ.fits.gz",
+            "base_path": "$KBONUS_REPO/dump/pixel-cache/kplr003850233-2009259160929_lpd-targ.fits.gz",
             "base_parent_kic": 3850233,
             "base_sha256": "c5bd1d24894f148048ab9d69fb6edd285101a58f3b746180d70ab3ef10ad4fce",
             "prf_calibration": {
@@ -3447,7 +3447,7 @@
           "original_pixel_record": {
             "path": "pixels/2052761344047469312/q03.fits.gz",
             "sha256": "c2790fba07df12f1b0d50e659bdec38faa3cfb8617bd0c2ecd660ea9955dd1b8",
-            "base_path": "/Users/adam/Other/spacelab/dump/pixel-cache/kplr003850233-2009350155506_lpd-targ.fits.gz",
+            "base_path": "$KBONUS_REPO/dump/pixel-cache/kplr003850233-2009350155506_lpd-targ.fits.gz",
             "base_parent_kic": 3850233,
             "base_sha256": "3c42090e4cbc864cd724a45f9a9ddad6d6421450e6589dfeea05927d7f19cff2",
             "prf_calibration": {
@@ -3497,7 +3497,7 @@
           "original_pixel_record": {
             "path": "pixels/2052761344047469312/q05.fits.gz",
             "sha256": "320770817310155b7b94682b2ac3f24cb9b946f178526a7ef20e32cac1cfe9b7",
-            "base_path": "/Users/adam/Other/spacelab/dump/pixel-cache/kplr003850233-2010174085026_lpd-targ.fits.gz",
+            "base_path": "$KBONUS_REPO/dump/pixel-cache/kplr003850233-2010174085026_lpd-targ.fits.gz",
             "base_parent_kic": 3850233,
             "base_sha256": "ddc56d5a1f1ec60549531e75707c269c3ee1ae2377455f1ae1c169327f1a6db1",
             "prf_calibration": {
@@ -3547,7 +3547,7 @@
           "original_pixel_record": {
             "path": "pixels/2052761344047469312/q06.fits.gz",
             "sha256": "011fb517cf400852b56a176f9f1f5b90ea8e23bf0d3320d2b2406986174a5868",
-            "base_path": "/Users/adam/Other/spacelab/dump/pixel-cache/kplr003850233-2010265121752_lpd-targ.fits.gz",
+            "base_path": "$KBONUS_REPO/dump/pixel-cache/kplr003850233-2010265121752_lpd-targ.fits.gz",
             "base_parent_kic": 3850233,
             "base_sha256": "b60dd2027cff42cbad1cb51b73a7c9094e647965989d3b9c794ccdad59c10cd0",
             "prf_calibration": {
@@ -3597,7 +3597,7 @@
           "original_pixel_record": {
             "path": "pixels/2052761344047469312/q07.fits.gz",
             "sha256": "466eb323bbd518cf5ca209b6e1c6ff6e24cc20109efed4c7cc5bf927dfb64889",
-            "base_path": "/Users/adam/Other/spacelab/dump/pixel-cache/kplr003850233-2010355172524_lpd-targ.fits.gz",
+            "base_path": "$KBONUS_REPO/dump/pixel-cache/kplr003850233-2010355172524_lpd-targ.fits.gz",
             "base_parent_kic": 3850233,
             "base_sha256": "e9a6e214d67e700237279877284bed08df6787b97fe972e3d6c6602301e898cd",
             "prf_calibration": {
@@ -3647,7 +3647,7 @@
           "original_pixel_record": {
             "path": "pixels/2052761344047469312/q09.fits.gz",
             "sha256": "d836faa1e032056533c360dc6539dbb2f964db004062c45ecaf2cfd19aeb3a12",
-            "base_path": "/Users/adam/Other/spacelab/dump/pixel-cache/kplr003850233-2011177032512_lpd-targ.fits.gz",
+            "base_path": "$KBONUS_REPO/dump/pixel-cache/kplr003850233-2011177032512_lpd-targ.fits.gz",
             "base_parent_kic": 3850233,
             "base_sha256": "e2240dddbd2502abecc06e99ead7de2e3790543d188087e6dd898fb68edff10f",
             "prf_calibration": {
@@ -3697,7 +3697,7 @@
           "original_pixel_record": {
             "path": "pixels/2052761344047469312/q10.fits.gz",
             "sha256": "501d6910382950191b9581e89bfe9faf005d9565b8e1d928da8bb5802cc1e675",
-            "base_path": "/Users/adam/Other/spacelab/dump/pixel-cache/kplr003850233-2011271113734_lpd-targ.fits.gz",
+            "base_path": "$KBONUS_REPO/dump/pixel-cache/kplr003850233-2011271113734_lpd-targ.fits.gz",
             "base_parent_kic": 3850233,
             "base_sha256": "41b5b79b492c7338bba5c235bbbd051d52b28ebc66ed72b22652314effa9096f",
             "prf_calibration": {
@@ -3747,7 +3747,7 @@
           "original_pixel_record": {
             "path": "pixels/2052761344047469312/q11.fits.gz",
             "sha256": "6677958ce4050bad872d5fb575c9bf8fe047f7df899c1d8f9185b262de2887b3",
-            "base_path": "/Users/adam/Other/spacelab/dump/pixel-cache/kplr003850233-2012004120508_lpd-targ.fits.gz",
+            "base_path": "$KBONUS_REPO/dump/pixel-cache/kplr003850233-2012004120508_lpd-targ.fits.gz",
             "base_parent_kic": 3850233,
             "base_sha256": "712c47a9bf5b37845bdcb12eb02001549397ae73e75ef47f60d4f483e12ce9eb",
             "prf_calibration": {
@@ -3797,7 +3797,7 @@
           "original_pixel_record": {
             "path": "pixels/2052761344047469312/q13.fits.gz",
             "sha256": "0a0739e49c9db6e1d46d1303161dd622f62cc23b44fae87f43b64a846ef6c7c9",
-            "base_path": "/Users/adam/Other/spacelab/dump/pixel-cache/kplr003850233-2012179063303_lpd-targ.fits.gz",
+            "base_path": "$KBONUS_REPO/dump/pixel-cache/kplr003850233-2012179063303_lpd-targ.fits.gz",
             "base_parent_kic": 3850233,
             "base_sha256": "15e6bc6748eb8a6231bec5b76113a4cf4a0f5051e1bb40f8cf8b0b19ebcca891",
             "prf_calibration": {
@@ -3847,7 +3847,7 @@
           "original_pixel_record": {
             "path": "pixels/2052761344047469312/q14.fits.gz",
             "sha256": "d782370e1ed96b2bf3ff3bb0ba43e91d1528101a69ee73b2c7fc12ffda895e21",
-            "base_path": "/Users/adam/Other/spacelab/dump/pixel-cache/kplr003850233-2012277125453_lpd-targ.fits.gz",
+            "base_path": "$KBONUS_REPO/dump/pixel-cache/kplr003850233-2012277125453_lpd-targ.fits.gz",
             "base_parent_kic": 3850233,
             "base_sha256": "6c1aa6a8da8dba6228d76bfb1976647d4241715ae7fa2c8dd1fd1c03f74bccf7",
             "prf_calibration": {
@@ -3897,7 +3897,7 @@
           "original_pixel_record": {
             "path": "pixels/2052761344047469312/q15.fits.gz",
             "sha256": "a9fe0822e64209b250bc547c596f85a7a7736d4c7acad73d243e3228e9df2580",
-            "base_path": "/Users/adam/Other/spacelab/dump/pixel-cache/kplr003850233-2013011073258_lpd-targ.fits.gz",
+            "base_path": "$KBONUS_REPO/dump/pixel-cache/kplr003850233-2013011073258_lpd-targ.fits.gz",
             "base_parent_kic": 3850233,
             "base_sha256": "5e47a9856fbe0d0be328b4b9d035577e1c08ca3cd45e0463d8610b616b9d8298",
             "prf_calibration": {
@@ -3947,7 +3947,7 @@
           "original_pixel_record": {
             "path": "pixels/2052761344047469312/q17.fits.gz",
             "sha256": "e67485fb1a9a4badb0f06e909a64e7d5863e54fd900286d091c2b323afc5adb2",
-            "base_path": "/Users/adam/Other/spacelab/dump/pixel-cache/kplr003850233-2013131215648_lpd-targ.fits.gz",
+            "base_path": "$KBONUS_REPO/dump/pixel-cache/kplr003850233-2013131215648_lpd-targ.fits.gz",
             "base_parent_kic": 3850233,
             "base_sha256": "3a9f555ed6a4177148ac83e9f7f34a565e6cb951490fa5244f982a2af686c387",
             "prf_calibration": {
@@ -3978,17 +3978,17 @@
       "origin_parent_kic": 3445822,
       "raw_fits_sha256": "3f5f10be23c9c54d0582d347e83afe75153b45316ad4fbf468b56e1ea6c9ea7d",
       "original_manifest": {
-        "path": "/Volumes/discPCIe/forgotten-stars-workspace/dump/controls-20260926/spacelab-dump/release-planet-pixels-development-v9/input-manifest.json",
-        "bytes": 1255072,
-        "sha256": "f5a42fb9a72361d14afdcaa1426d3ceacdd23db2a4c394aadae652c86f729be7"
+        "path": "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/controls-20260926/spacelab-dump/release-planet-pixels-development-v9/input-manifest.json",
+        "bytes": 1238942,
+        "sha256": "0dc077ca34f1fb90399db0f5e54034a05a3d14b62233caddb959510d7c9a9f32"
       },
       "truth_reference": {
-        "path": "/Volumes/discPCIe/forgotten-stars-workspace/dump/controls-20260926/spacelab-dump/release-planet-pixels-development-v9/truth.jsonl",
+        "path": "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/controls-20260926/spacelab-dump/release-planet-pixels-development-v9/truth.jsonl",
         "bytes": 65370,
         "sha256": "84452289a4ffd9ea1693f12e493f57246ff89f1bc3a1ba006094cd1bd37ea409"
       },
       "gaia_astrometry": {
-        "path": "/Volumes/discPCIe/forgotten-stars-workspace/dump/controls-20260926/spacelab-dump/release-planet-pixels-development-v9/gaia-astrometry.json",
+        "path": "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/controls-20260926/spacelab-dump/release-planet-pixels-development-v9/gaia-astrometry.json",
         "sha256": "2ee151e52dd134f8c18004713655e996f064fd0ff3f55212f2f503cf9c3bc887"
       },
       "generator_reference": {
@@ -4026,7 +4026,7 @@
           "original_pixel_record": {
             "path": "pixels/2052697327552095744/q00.fits.gz",
             "sha256": "d45d3a81274368c6239bfc79e906df3ba545629c2e4e2c6513afd33a8b7de658",
-            "base_path": "/Users/adam/Other/spacelab/dump/pixel-cache/kplr003445822-2009131105131_lpd-targ.fits.gz",
+            "base_path": "$KBONUS_REPO/dump/pixel-cache/kplr003445822-2009131105131_lpd-targ.fits.gz",
             "base_parent_kic": 3445822,
             "base_sha256": "1d83eb5ef85525c2142f89442dc6b02bb19212934d8bcce4a4769554dedd8d02",
             "prf_calibration": {
@@ -4076,7 +4076,7 @@
           "original_pixel_record": {
             "path": "pixels/2052697327552095744/q01.fits.gz",
             "sha256": "8ab8496b62403fd7139650061f5c73ef2edb6d9c17fe6a68c4f14a3eb6b61ade",
-            "base_path": "/Users/adam/Other/spacelab/dump/pixel-cache/kplr003445822-2009166043257_lpd-targ.fits.gz",
+            "base_path": "$KBONUS_REPO/dump/pixel-cache/kplr003445822-2009166043257_lpd-targ.fits.gz",
             "base_parent_kic": 3445822,
             "base_sha256": "4c42d5939765319bf65bf795e49f23cc5e5d23427e27f0d67ddc095727aff914",
             "prf_calibration": {
@@ -4126,7 +4126,7 @@
           "original_pixel_record": {
             "path": "pixels/2052697327552095744/q02.fits.gz",
             "sha256": "4dd048a977c551d51b3217210c38fe956fa1a2b0837bff479a6d014c9b59ba6d",
-            "base_path": "/Users/adam/Other/spacelab/dump/pixel-cache/kplr003445822-2009259160929_lpd-targ.fits.gz",
+            "base_path": "$KBONUS_REPO/dump/pixel-cache/kplr003445822-2009259160929_lpd-targ.fits.gz",
             "base_parent_kic": 3445822,
             "base_sha256": "b9a38a50ef768b368e78b08bb5a47ab6014d314369a143d08362159764e11f72",
             "prf_calibration": {
@@ -4176,7 +4176,7 @@
           "original_pixel_record": {
             "path": "pixels/2052697327552095744/q03.fits.gz",
             "sha256": "32fce317ac6b9402c89608ff266eca1baf8e0348f00d8eaa0bb0e8ddff17a192",
-            "base_path": "/Users/adam/Other/spacelab/dump/pixel-cache/kplr003445822-2009350155506_lpd-targ.fits.gz",
+            "base_path": "$KBONUS_REPO/dump/pixel-cache/kplr003445822-2009350155506_lpd-targ.fits.gz",
             "base_parent_kic": 3445822,
             "base_sha256": "4f5054321f51c8f7f51d89827a5a36dc617443bc6176712e06fee5a89bdc4662",
             "prf_calibration": {
@@ -4226,7 +4226,7 @@
           "original_pixel_record": {
             "path": "pixels/2052697327552095744/q05.fits.gz",
             "sha256": "aa8f6eef679d0a9e3ac9f614fb44b01dc98a4dffc3c9cb06d1ff1b281dd19c08",
-            "base_path": "/Users/adam/Other/spacelab/dump/pixel-cache/kplr003445822-2010174085026_lpd-targ.fits.gz",
+            "base_path": "$KBONUS_REPO/dump/pixel-cache/kplr003445822-2010174085026_lpd-targ.fits.gz",
             "base_parent_kic": 3445822,
             "base_sha256": "75161c9da9c63890a5a8c272f8f34f5cbfc801d30a5091ea51ee6cef10a671df",
             "prf_calibration": {
@@ -4276,7 +4276,7 @@
           "original_pixel_record": {
             "path": "pixels/2052697327552095744/q06.fits.gz",
             "sha256": "1b4e3bf582451f7d62fb5a7d4ff5db4a52981dfefa5b9319616987a764bcbacb",
-            "base_path": "/Users/adam/Other/spacelab/dump/pixel-cache/kplr003445822-2010265121752_lpd-targ.fits.gz",
+            "base_path": "$KBONUS_REPO/dump/pixel-cache/kplr003445822-2010265121752_lpd-targ.fits.gz",
             "base_parent_kic": 3445822,
             "base_sha256": "bc967fc6c17e285f752df731893d9daf10557ec3718576dc6e5c8304af940db9",
             "prf_calibration": {
@@ -4326,7 +4326,7 @@
           "original_pixel_record": {
             "path": "pixels/2052697327552095744/q07.fits.gz",
             "sha256": "31fee88361e572fde8fdb1a9cddbfaf4550cfa99518d96dedad4596510fe1a47",
-            "base_path": "/Users/adam/Other/spacelab/dump/pixel-cache/kplr003445822-2010355172524_lpd-targ.fits.gz",
+            "base_path": "$KBONUS_REPO/dump/pixel-cache/kplr003445822-2010355172524_lpd-targ.fits.gz",
             "base_parent_kic": 3445822,
             "base_sha256": "b35b97eeb31c0359da70bf229257137ed492db2af9afd40ddb91a6b3f3474983",
             "prf_calibration": {
@@ -4376,7 +4376,7 @@
           "original_pixel_record": {
             "path": "pixels/2052697327552095744/q08.fits.gz",
             "sha256": "88bf332e533d77bd05d7318b7691673e40e30f2966e867b37c661fbb955dd936",
-            "base_path": "/Users/adam/Other/spacelab/dump/pixel-cache/kplr003445822-2011073133259_lpd-targ.fits.gz",
+            "base_path": "$KBONUS_REPO/dump/pixel-cache/kplr003445822-2011073133259_lpd-targ.fits.gz",
             "base_parent_kic": 3445822,
             "base_sha256": "595dd563814b8dfd257b9be9c2091911ad76569e0651dbbaf519dd9b857f3d8f",
             "prf_calibration": {
@@ -4426,7 +4426,7 @@
           "original_pixel_record": {
             "path": "pixels/2052697327552095744/q09.fits.gz",
             "sha256": "9eabac197f5b11cdc841d259f7fb8d3db90c19ab4f5bf415306ae851c911186f",
-            "base_path": "/Users/adam/Other/spacelab/dump/pixel-cache/kplr003445822-2011177032512_lpd-targ.fits.gz",
+            "base_path": "$KBONUS_REPO/dump/pixel-cache/kplr003445822-2011177032512_lpd-targ.fits.gz",
             "base_parent_kic": 3445822,
             "base_sha256": "b972d709e1ac3239fc226871265c54916b838e481bc65e6001f99a3806ebc4d9",
             "prf_calibration": {
@@ -4476,7 +4476,7 @@
           "original_pixel_record": {
             "path": "pixels/2052697327552095744/q10.fits.gz",
             "sha256": "ac235753b2e6b405124583532056bb3c9647df526dcf2bb167f914b0dae798f4",
-            "base_path": "/Users/adam/Other/spacelab/dump/pixel-cache/kplr003445822-2011271113734_lpd-targ.fits.gz",
+            "base_path": "$KBONUS_REPO/dump/pixel-cache/kplr003445822-2011271113734_lpd-targ.fits.gz",
             "base_parent_kic": 3445822,
             "base_sha256": "5698d53668c31794477843bad16e3868db43f7696095463125f9ebcfff49ea39",
             "prf_calibration": {
@@ -4526,7 +4526,7 @@
           "original_pixel_record": {
             "path": "pixels/2052697327552095744/q11.fits.gz",
             "sha256": "52fcecf266b65e327ae32cfb036605965f70d9e9559baf67b6f474127ac5edf6",
-            "base_path": "/Users/adam/Other/spacelab/dump/pixel-cache/kplr003445822-2012004120508_lpd-targ.fits.gz",
+            "base_path": "$KBONUS_REPO/dump/pixel-cache/kplr003445822-2012004120508_lpd-targ.fits.gz",
             "base_parent_kic": 3445822,
             "base_sha256": "4210a042318e08952a1bb180230853795a7d2aa62b35a68c2d32786a224a86bd",
             "prf_calibration": {
@@ -4576,7 +4576,7 @@
           "original_pixel_record": {
             "path": "pixels/2052697327552095744/q12.fits.gz",
             "sha256": "6af63748ed3428379b85ff5c2381875d1ab7c6056033b66f24cdc5826d5cbb9f",
-            "base_path": "/Users/adam/Other/spacelab/dump/pixel-cache/kplr003445822-2012088054726_lpd-targ.fits.gz",
+            "base_path": "$KBONUS_REPO/dump/pixel-cache/kplr003445822-2012088054726_lpd-targ.fits.gz",
             "base_parent_kic": 3445822,
             "base_sha256": "2ff511e84a0a6c0e7c53b3a58f73d6036da7d16e17e60d4d36829a538fefd512",
             "prf_calibration": {
@@ -4626,7 +4626,7 @@
           "original_pixel_record": {
             "path": "pixels/2052697327552095744/q13.fits.gz",
             "sha256": "ea3604b4abb68c9266453078993f420070745439c3103c51346bcd1d88bf0449",
-            "base_path": "/Users/adam/Other/spacelab/dump/pixel-cache/kplr003445822-2012179063303_lpd-targ.fits.gz",
+            "base_path": "$KBONUS_REPO/dump/pixel-cache/kplr003445822-2012179063303_lpd-targ.fits.gz",
             "base_parent_kic": 3445822,
             "base_sha256": "32ba1add478c7a03c476f58fcb6943b95da431d26d7f63c69ee407dde5a2ab81",
             "prf_calibration": {
@@ -4676,7 +4676,7 @@
           "original_pixel_record": {
             "path": "pixels/2052697327552095744/q14.fits.gz",
             "sha256": "2a61438e37b75445dfba69a0b4e4a53d377776f31e4537507e3c94e5c9d93104",
-            "base_path": "/Users/adam/Other/spacelab/dump/pixel-cache/kplr003445822-2012277125453_lpd-targ.fits.gz",
+            "base_path": "$KBONUS_REPO/dump/pixel-cache/kplr003445822-2012277125453_lpd-targ.fits.gz",
             "base_parent_kic": 3445822,
             "base_sha256": "4c1676a47814e70bf85cd5b12a62540c471dc5c9ca6fdf39a5dc8fe8b965d0e7",
             "prf_calibration": {
@@ -4726,7 +4726,7 @@
           "original_pixel_record": {
             "path": "pixels/2052697327552095744/q15.fits.gz",
             "sha256": "4ac7cc3498cefdc61126970ad2f219d3faf08eb2c66bb15cdeb59b31ee8b1568",
-            "base_path": "/Users/adam/Other/spacelab/dump/pixel-cache/kplr003445822-2013011073258_lpd-targ.fits.gz",
+            "base_path": "$KBONUS_REPO/dump/pixel-cache/kplr003445822-2013011073258_lpd-targ.fits.gz",
             "base_parent_kic": 3445822,
             "base_sha256": "820a0ebfbedb7463903ee95a55fbea6e01443d266a71509d87ef4a21a4c3adb9",
             "prf_calibration": {
@@ -4757,17 +4757,17 @@
       "origin_parent_kic": 3750423,
       "raw_fits_sha256": "79b012d0e4e4ee78a8b72dfb28577ebd96c820a8e2986f8b03e592b1bbd15aca",
       "original_manifest": {
-        "path": "/Volumes/discPCIe/forgotten-stars-workspace/dump/controls-20260926/spacelab-dump/release-planet-pixels-development-v9/input-manifest.json",
-        "bytes": 1255072,
-        "sha256": "f5a42fb9a72361d14afdcaa1426d3ceacdd23db2a4c394aadae652c86f729be7"
+        "path": "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/controls-20260926/spacelab-dump/release-planet-pixels-development-v9/input-manifest.json",
+        "bytes": 1238942,
+        "sha256": "0dc077ca34f1fb90399db0f5e54034a05a3d14b62233caddb959510d7c9a9f32"
       },
       "truth_reference": {
-        "path": "/Volumes/discPCIe/forgotten-stars-workspace/dump/controls-20260926/spacelab-dump/release-planet-pixels-development-v9/truth.jsonl",
+        "path": "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/controls-20260926/spacelab-dump/release-planet-pixels-development-v9/truth.jsonl",
         "bytes": 65370,
         "sha256": "84452289a4ffd9ea1693f12e493f57246ff89f1bc3a1ba006094cd1bd37ea409"
       },
       "gaia_astrometry": {
-        "path": "/Volumes/discPCIe/forgotten-stars-workspace/dump/controls-20260926/spacelab-dump/release-planet-pixels-development-v9/gaia-astrometry.json",
+        "path": "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/controls-20260926/spacelab-dump/release-planet-pixels-development-v9/gaia-astrometry.json",
         "sha256": "2ee151e52dd134f8c18004713655e996f064fd0ff3f55212f2f503cf9c3bc887"
       },
       "generator_reference": {
@@ -4805,7 +4805,7 @@
           "original_pixel_record": {
             "path": "pixels/2053084085069214464/q01.fits.gz",
             "sha256": "2fff4f691f2fb6f7358a309c84c3bb0b1a8eaa5f23d30b6f3c3fc05c1f682ef7",
-            "base_path": "/Users/adam/Other/spacelab/dump/pixel-cache/kplr003750423-2009166043257_lpd-targ.fits.gz",
+            "base_path": "$KBONUS_REPO/dump/pixel-cache/kplr003750423-2009166043257_lpd-targ.fits.gz",
             "base_parent_kic": 3750423,
             "base_sha256": "3cb99a502da72a5316099d8f7f5a941502fd7f634ae63cc1b640aaf71c8a2c43",
             "prf_calibration": {
@@ -4855,7 +4855,7 @@
           "original_pixel_record": {
             "path": "pixels/2053084085069214464/q02.fits.gz",
             "sha256": "955d8fdd227a14c80e021a9282ca114f41b00f7e6123cb31e2c2df4ceb307e4f",
-            "base_path": "/Users/adam/Other/spacelab/dump/pixel-cache/kplr003750423-2009259160929_lpd-targ.fits.gz",
+            "base_path": "$KBONUS_REPO/dump/pixel-cache/kplr003750423-2009259160929_lpd-targ.fits.gz",
             "base_parent_kic": 3750423,
             "base_sha256": "267862f68eb3a3fb15d2b14d24d8518ca75051c9691b7503eff20031af77be30",
             "prf_calibration": {
@@ -4905,7 +4905,7 @@
           "original_pixel_record": {
             "path": "pixels/2053084085069214464/q03.fits.gz",
             "sha256": "05a9b28226bc7c9ea3a640885767695b61ee30da7d619ed60875932fbec69b01",
-            "base_path": "/Users/adam/Other/spacelab/dump/pixel-cache/kplr003750423-2009350155506_lpd-targ.fits.gz",
+            "base_path": "$KBONUS_REPO/dump/pixel-cache/kplr003750423-2009350155506_lpd-targ.fits.gz",
             "base_parent_kic": 3750423,
             "base_sha256": "6b5ad241db55386d62811e0038897143aeed948038c294371f27ff56111581ce",
             "prf_calibration": {
@@ -4955,7 +4955,7 @@
           "original_pixel_record": {
             "path": "pixels/2053084085069214464/q04.fits.gz",
             "sha256": "09555db85f686540d93ce317a17af4bfdafc654550e210fda4fe28bf72f25838",
-            "base_path": "/Users/adam/Other/spacelab/dump/pixel-cache/kplr003750423-2010078095331_lpd-targ.fits.gz",
+            "base_path": "$KBONUS_REPO/dump/pixel-cache/kplr003750423-2010078095331_lpd-targ.fits.gz",
             "base_parent_kic": 3750423,
             "base_sha256": "f7b8a837cd8e10140a3dc6f827317bdf8beba50adaaade0ec50f25ac1a0d53f9",
             "prf_calibration": {
@@ -5005,7 +5005,7 @@
           "original_pixel_record": {
             "path": "pixels/2053084085069214464/q05.fits.gz",
             "sha256": "fc1354fdd03d83632c61d2d060cc94399d5a1d00d42c72f8d72eba9071b5b561",
-            "base_path": "/Users/adam/Other/spacelab/dump/pixel-cache/kplr003750423-2010174085026_lpd-targ.fits.gz",
+            "base_path": "$KBONUS_REPO/dump/pixel-cache/kplr003750423-2010174085026_lpd-targ.fits.gz",
             "base_parent_kic": 3750423,
             "base_sha256": "192f82052266fd5057304eac4f4e326ce59a07df5d100a189d19878bc12e2297",
             "prf_calibration": {
@@ -5055,7 +5055,7 @@
           "original_pixel_record": {
             "path": "pixels/2053084085069214464/q06.fits.gz",
             "sha256": "34fc277044494994f1dd57f2e2c6c43437bf3996d6a25ad2b5529709afd5f96e",
-            "base_path": "/Users/adam/Other/spacelab/dump/pixel-cache/kplr003750423-2010265121752_lpd-targ.fits.gz",
+            "base_path": "$KBONUS_REPO/dump/pixel-cache/kplr003750423-2010265121752_lpd-targ.fits.gz",
             "base_parent_kic": 3750423,
             "base_sha256": "fa52a9228aed5756ceb0c24ab77b0ce5ef4b84442ce53a421bee2140a2f38b4b",
             "prf_calibration": {
@@ -5105,7 +5105,7 @@
           "original_pixel_record": {
             "path": "pixels/2053084085069214464/q07.fits.gz",
             "sha256": "bcac62da54e5ca614e828773721bff8d88ec140b592dd31442ae77c6d1578c80",
-            "base_path": "/Users/adam/Other/spacelab/dump/pixel-cache/kplr003750423-2010355172524_lpd-targ.fits.gz",
+            "base_path": "$KBONUS_REPO/dump/pixel-cache/kplr003750423-2010355172524_lpd-targ.fits.gz",
             "base_parent_kic": 3750423,
             "base_sha256": "ad569be8a055ee0c9b167239ff4858e903ae499f78b48dfeccfa36bab5994c9e",
             "prf_calibration": {
@@ -5155,7 +5155,7 @@
           "original_pixel_record": {
             "path": "pixels/2053084085069214464/q08.fits.gz",
             "sha256": "55e89ef2bf42b4b4e19835057dbb978a91a07af96d1203edfd4247be711cd873",
-            "base_path": "/Users/adam/Other/spacelab/dump/pixel-cache/kplr003750423-2011073133259_lpd-targ.fits.gz",
+            "base_path": "$KBONUS_REPO/dump/pixel-cache/kplr003750423-2011073133259_lpd-targ.fits.gz",
             "base_parent_kic": 3750423,
             "base_sha256": "253b2fe6ccf4381a1344951a51fc3c9eff8f97a5c8f54c7d94b221a1380b5ada",
             "prf_calibration": {
@@ -5205,7 +5205,7 @@
           "original_pixel_record": {
             "path": "pixels/2053084085069214464/q09.fits.gz",
             "sha256": "f4e569c06c9b0b12d2d75a757b9dacb0b85b4f6c49b149a79131865038ae5f10",
-            "base_path": "/Users/adam/Other/spacelab/dump/pixel-cache/kplr003750423-2011177032512_lpd-targ.fits.gz",
+            "base_path": "$KBONUS_REPO/dump/pixel-cache/kplr003750423-2011177032512_lpd-targ.fits.gz",
             "base_parent_kic": 3750423,
             "base_sha256": "2411954b894cbb58bb7d95e6219775461539f04e42557ddd7679f04662ce4a01",
             "prf_calibration": {
@@ -5255,7 +5255,7 @@
           "original_pixel_record": {
             "path": "pixels/2053084085069214464/q10.fits.gz",
             "sha256": "c65277acdc4e967b771492e4f4c0740839672900b67765da4eb4dc8a17435a73",
-            "base_path": "/Users/adam/Other/spacelab/dump/pixel-cache/kplr003750423-2011271113734_lpd-targ.fits.gz",
+            "base_path": "$KBONUS_REPO/dump/pixel-cache/kplr003750423-2011271113734_lpd-targ.fits.gz",
             "base_parent_kic": 3750423,
             "base_sha256": "ce52e005e0692aa846e96d40f77056a977869b6c76dc690a89dfc5c7bf55633c",
             "prf_calibration": {
@@ -5305,7 +5305,7 @@
           "original_pixel_record": {
             "path": "pixels/2053084085069214464/q11.fits.gz",
             "sha256": "6d662cec163cca87cc01c26a76dcc625a4de0f99024d106fa9a70681dfd497f8",
-            "base_path": "/Users/adam/Other/spacelab/dump/pixel-cache/kplr003750423-2012004120508_lpd-targ.fits.gz",
+            "base_path": "$KBONUS_REPO/dump/pixel-cache/kplr003750423-2012004120508_lpd-targ.fits.gz",
             "base_parent_kic": 3750423,
             "base_sha256": "c84fc5bdb2fdedb980714a2e5f003f41d0f76f066dda1a1c1665954c9b83d3bc",
             "prf_calibration": {
@@ -5355,7 +5355,7 @@
           "original_pixel_record": {
             "path": "pixels/2053084085069214464/q12.fits.gz",
             "sha256": "00f43f2db54ab6a13a545f5a10d058d01ee85adbb21fd9e9d9e6cf3e86c1aed3",
-            "base_path": "/Users/adam/Other/spacelab/dump/pixel-cache/kplr003750423-2012088054726_lpd-targ.fits.gz",
+            "base_path": "$KBONUS_REPO/dump/pixel-cache/kplr003750423-2012088054726_lpd-targ.fits.gz",
             "base_parent_kic": 3750423,
             "base_sha256": "7be4be2934d0103208bf0c080ea62b1edaec9c003a2de1dec041f4ab4da2cd4a",
             "prf_calibration": {
@@ -5405,7 +5405,7 @@
           "original_pixel_record": {
             "path": "pixels/2053084085069214464/q13.fits.gz",
             "sha256": "f81a5c9fde3a08da9dd87eb569e95500c66346a5da61616a030201fa801199c8",
-            "base_path": "/Users/adam/Other/spacelab/dump/pixel-cache/kplr003750423-2012179063303_lpd-targ.fits.gz",
+            "base_path": "$KBONUS_REPO/dump/pixel-cache/kplr003750423-2012179063303_lpd-targ.fits.gz",
             "base_parent_kic": 3750423,
             "base_sha256": "fb51edd55ac4a259e2410a4f2631d1e09332cd8d374da377593b28d6cf84b3f9",
             "prf_calibration": {
@@ -5455,7 +5455,7 @@
           "original_pixel_record": {
             "path": "pixels/2053084085069214464/q14.fits.gz",
             "sha256": "d8de99e8a6908e2cc7db30db77d46bf1cd3e22ba473db09475ec2007c76e137a",
-            "base_path": "/Users/adam/Other/spacelab/dump/pixel-cache/kplr003750423-2012277125453_lpd-targ.fits.gz",
+            "base_path": "$KBONUS_REPO/dump/pixel-cache/kplr003750423-2012277125453_lpd-targ.fits.gz",
             "base_parent_kic": 3750423,
             "base_sha256": "772c2cf3e9ab79069ac2296bee0276b7c7940da20de8e4a4b847198d343f17ff",
             "prf_calibration": {
@@ -5505,7 +5505,7 @@
           "original_pixel_record": {
             "path": "pixels/2053084085069214464/q15.fits.gz",
             "sha256": "9c7d7dfa52422a812a4af2831418f75f786e011e830d4bb0a0f80564d6728cb2",
-            "base_path": "/Users/adam/Other/spacelab/dump/pixel-cache/kplr003750423-2013011073258_lpd-targ.fits.gz",
+            "base_path": "$KBONUS_REPO/dump/pixel-cache/kplr003750423-2013011073258_lpd-targ.fits.gz",
             "base_parent_kic": 3750423,
             "base_sha256": "2cd6178c79f5df163f5311186774456a87062cfa6cf493784a1ec5db10ac3347",
             "prf_calibration": {
@@ -5555,7 +5555,7 @@
           "original_pixel_record": {
             "path": "pixels/2053084085069214464/q16.fits.gz",
             "sha256": "5f3d3ce5d51117b5478fe74f4214303ed0d809f0b6374d8ce52aab9df7df8a50",
-            "base_path": "/Users/adam/Other/spacelab/dump/pixel-cache/kplr003750423-2013098041711_lpd-targ.fits.gz",
+            "base_path": "$KBONUS_REPO/dump/pixel-cache/kplr003750423-2013098041711_lpd-targ.fits.gz",
             "base_parent_kic": 3750423,
             "base_sha256": "f5323e1733463f326934e9df034406076deca22756efb8a054c4b2de56dad46c",
             "prf_calibration": {
@@ -5605,7 +5605,7 @@
           "original_pixel_record": {
             "path": "pixels/2053084085069214464/q17.fits.gz",
             "sha256": "17bef1052b35ae9dfab9d2d597e0b3c456808635209f94507b4b58c9f889a598",
-            "base_path": "/Users/adam/Other/spacelab/dump/pixel-cache/kplr003750423-2013131215648_lpd-targ.fits.gz",
+            "base_path": "$KBONUS_REPO/dump/pixel-cache/kplr003750423-2013131215648_lpd-targ.fits.gz",
             "base_parent_kic": 3750423,
             "base_sha256": "0799d30afcb1abcc29de4c1a2bec0610e0c32edc2c5bcdb5e237d9e87af3439b",
             "prf_calibration": {
@@ -5636,17 +5636,17 @@
       "origin_parent_kic": 3457557,
       "raw_fits_sha256": "343a22be3938dc84c6edca87cfb7584a813a834282b32117d93303d4da4046e0",
       "original_manifest": {
-        "path": "/Users/adam/Other/spacelab/dump/shallow-pixel-feasibility-20260924/pixels-development/input-manifest.json",
+        "path": "$KBONUS_REPO/dump/shallow-pixel-feasibility-20260924/pixels-development/input-manifest.json",
         "bytes": 428844,
         "sha256": "f5bf85b6c3923f86167062880463ba1b74066f634770432a1d92969143028f37"
       },
       "truth_reference": {
-        "path": "/Users/adam/Other/spacelab/dump/shallow-pixel-feasibility-20260924/pixels-development/truth.jsonl",
+        "path": "$KBONUS_REPO/dump/shallow-pixel-feasibility-20260924/pixels-development/truth.jsonl",
         "bytes": 15951,
         "sha256": "783a5618bfb3fd95dc2ecec7177ceba22e293873d5071ffdb3697f077c528215"
       },
       "gaia_astrometry": {
-        "path": "/Users/adam/Other/spacelab/dump/shallow-pixel-feasibility-20260924/pixels-development/gaia-astrometry.json",
+        "path": "$KBONUS_REPO/dump/shallow-pixel-feasibility-20260924/pixels-development/gaia-astrometry.json",
         "sha256": "cf49167d49c75c6607583506b6fe0da75c3b6110990b7fe2bff99035fe0965b4"
       },
       "generator_reference": {
@@ -5684,7 +5684,7 @@
           "original_pixel_record": {
             "path": "pixels/2052146785773639040/q00.fits.gz",
             "sha256": "f0140acc336279df96243ed6010f3549eaa78ddff1c46e79a721bae2a507b01d",
-            "base_path": "/Volumes/discPCIe/forgotten-stars-workspace/dump/shallow-pixel-feasibility-20260924/pixel-cache/kplr003457557-2009131105131_lpd-targ.fits.gz",
+            "base_path": "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/shallow-pixel-feasibility-20260924/pixel-cache/kplr003457557-2009131105131_lpd-targ.fits.gz",
             "base_parent_kic": 3457557,
             "base_sha256": "7069a1530fd5e1ba21e7fd30d98eaf504bf8dd37539873283609992c1223c0f2",
             "prf_calibration": {
@@ -5734,7 +5734,7 @@
           "original_pixel_record": {
             "path": "pixels/2052146785773639040/q01.fits.gz",
             "sha256": "83b7b3b73f15498e89d8293bc5b346888d74f86a98b000116ef021be6cff79d1",
-            "base_path": "/Volumes/discPCIe/forgotten-stars-workspace/dump/shallow-pixel-feasibility-20260924/pixel-cache/kplr003457557-2009166043257_lpd-targ.fits.gz",
+            "base_path": "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/shallow-pixel-feasibility-20260924/pixel-cache/kplr003457557-2009166043257_lpd-targ.fits.gz",
             "base_parent_kic": 3457557,
             "base_sha256": "8b407ccdae5d4f883350acc0404a2058dbe3ba9707b4ccab408f84abe1d20369",
             "prf_calibration": {
@@ -5784,7 +5784,7 @@
           "original_pixel_record": {
             "path": "pixels/2052146785773639040/q02.fits.gz",
             "sha256": "d9e120d1d8251174cdc70829e15271484229cc1a401062a42e9cc102ee5f4942",
-            "base_path": "/Volumes/discPCIe/forgotten-stars-workspace/dump/shallow-pixel-feasibility-20260924/pixel-cache/kplr003457557-2009259160929_lpd-targ.fits.gz",
+            "base_path": "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/shallow-pixel-feasibility-20260924/pixel-cache/kplr003457557-2009259160929_lpd-targ.fits.gz",
             "base_parent_kic": 3457557,
             "base_sha256": "43a6e8553a69ac29914a93506785c97d8bd8789e7af3119e920feb609445ca78",
             "prf_calibration": {
@@ -5834,7 +5834,7 @@
           "original_pixel_record": {
             "path": "pixels/2052146785773639040/q03.fits.gz",
             "sha256": "ceecf4a9c766fdd810fa254c8aad5df1fa754f118c6447b5125f91c5dee0d797",
-            "base_path": "/Volumes/discPCIe/forgotten-stars-workspace/dump/shallow-pixel-feasibility-20260924/pixel-cache/kplr003457557-2009350155506_lpd-targ.fits.gz",
+            "base_path": "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/shallow-pixel-feasibility-20260924/pixel-cache/kplr003457557-2009350155506_lpd-targ.fits.gz",
             "base_parent_kic": 3457557,
             "base_sha256": "9b9385ca35b70d213cd3eaa2654dcce4227d15671863d6456959a46edc46030f",
             "prf_calibration": {
@@ -5884,7 +5884,7 @@
           "original_pixel_record": {
             "path": "pixels/2052146785773639040/q04.fits.gz",
             "sha256": "fc17d1075c97520098110bfe7999c3d74ead8a1e6d3a286630d836842c13b580",
-            "base_path": "/Volumes/discPCIe/forgotten-stars-workspace/dump/shallow-pixel-feasibility-20260924/pixel-cache/kplr003457557-2010078095331_lpd-targ.fits.gz",
+            "base_path": "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/shallow-pixel-feasibility-20260924/pixel-cache/kplr003457557-2010078095331_lpd-targ.fits.gz",
             "base_parent_kic": 3457557,
             "base_sha256": "91828c0dba76a5e8a0a250ec6583a01717345f2e002d5599db2978ca96dcd5e7",
             "prf_calibration": {
@@ -5934,7 +5934,7 @@
           "original_pixel_record": {
             "path": "pixels/2052146785773639040/q05.fits.gz",
             "sha256": "18d164fc53108d5cfc68638527653b9ff1dd460b1ffc5332d1eccecc8e9009ea",
-            "base_path": "/Volumes/discPCIe/forgotten-stars-workspace/dump/shallow-pixel-feasibility-20260924/pixel-cache/kplr003457557-2010174085026_lpd-targ.fits.gz",
+            "base_path": "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/shallow-pixel-feasibility-20260924/pixel-cache/kplr003457557-2010174085026_lpd-targ.fits.gz",
             "base_parent_kic": 3457557,
             "base_sha256": "b882ea788f7223bf95133561a7b2d83d091478db0a75def6278561b0d78bf3c6",
             "prf_calibration": {
@@ -5984,7 +5984,7 @@
           "original_pixel_record": {
             "path": "pixels/2052146785773639040/q07.fits.gz",
             "sha256": "ce692af4f01bb8d3cb8956c9b3a1251da195264b9a3a00dc6a839a8e3526fa50",
-            "base_path": "/Volumes/discPCIe/forgotten-stars-workspace/dump/shallow-pixel-feasibility-20260924/pixel-cache/kplr003457557-2010355172524_lpd-targ.fits.gz",
+            "base_path": "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/shallow-pixel-feasibility-20260924/pixel-cache/kplr003457557-2010355172524_lpd-targ.fits.gz",
             "base_parent_kic": 3457557,
             "base_sha256": "d12761e8ce7e43d32d26038bd4b1efd2321ce6342955970cd5b82423497c8c51",
             "prf_calibration": {
@@ -6034,7 +6034,7 @@
           "original_pixel_record": {
             "path": "pixels/2052146785773639040/q08.fits.gz",
             "sha256": "48961076972844a33546c7049e7a2586a0e07da4ab59f3700e7f1599d6f320a8",
-            "base_path": "/Volumes/discPCIe/forgotten-stars-workspace/dump/shallow-pixel-feasibility-20260924/pixel-cache/kplr003457557-2011073133259_lpd-targ.fits.gz",
+            "base_path": "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/shallow-pixel-feasibility-20260924/pixel-cache/kplr003457557-2011073133259_lpd-targ.fits.gz",
             "base_parent_kic": 3457557,
             "base_sha256": "e79c0b2cc7892d9c74e7301e66905ba8b86c52c0b5f06a0fc3f0e8e85fa6c53f",
             "prf_calibration": {
@@ -6084,7 +6084,7 @@
           "original_pixel_record": {
             "path": "pixels/2052146785773639040/q09.fits.gz",
             "sha256": "b40db7c6cad0bfb4cdc108938c43e0e81ddc55049802499e7e023849e03e2933",
-            "base_path": "/Volumes/discPCIe/forgotten-stars-workspace/dump/shallow-pixel-feasibility-20260924/pixel-cache/kplr003457557-2011177032512_lpd-targ.fits.gz",
+            "base_path": "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/shallow-pixel-feasibility-20260924/pixel-cache/kplr003457557-2011177032512_lpd-targ.fits.gz",
             "base_parent_kic": 3457557,
             "base_sha256": "a3b5549ee75b697c84c35fe30bc4a6e5863fac1d8fc3c6db93d5bfc3abae4335",
             "prf_calibration": {
@@ -6134,7 +6134,7 @@
           "original_pixel_record": {
             "path": "pixels/2052146785773639040/q11.fits.gz",
             "sha256": "70b72423dcd9f70e960d942574014659cee6e62f4c3fcfd835bcd1a572714f3c",
-            "base_path": "/Volumes/discPCIe/forgotten-stars-workspace/dump/shallow-pixel-feasibility-20260924/pixel-cache/kplr003457557-2012004120508_lpd-targ.fits.gz",
+            "base_path": "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/shallow-pixel-feasibility-20260924/pixel-cache/kplr003457557-2012004120508_lpd-targ.fits.gz",
             "base_parent_kic": 3457557,
             "base_sha256": "d1a7d5f3fce1b5ee626308d76c5af90eadeda0c30ae5f09763e31e31ea5c8fa8",
             "prf_calibration": {
@@ -6184,7 +6184,7 @@
           "original_pixel_record": {
             "path": "pixels/2052146785773639040/q12.fits.gz",
             "sha256": "61570e1671570c28bef22156c127210ddc6d7caa3f50ee94c28ff387ce2c2506",
-            "base_path": "/Volumes/discPCIe/forgotten-stars-workspace/dump/shallow-pixel-feasibility-20260924/pixel-cache/kplr003457557-2012088054726_lpd-targ.fits.gz",
+            "base_path": "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/shallow-pixel-feasibility-20260924/pixel-cache/kplr003457557-2012088054726_lpd-targ.fits.gz",
             "base_parent_kic": 3457557,
             "base_sha256": "21c9b3e67baa1bcaaae0aa514470e07e3876e83419eae5a7193dbd7c195ecdc4",
             "prf_calibration": {
@@ -6234,7 +6234,7 @@
           "original_pixel_record": {
             "path": "pixels/2052146785773639040/q13.fits.gz",
             "sha256": "6330fccb9f1a083fb215a344e3102b53c19897e3f212eb160b7d932aa8d9e719",
-            "base_path": "/Volumes/discPCIe/forgotten-stars-workspace/dump/shallow-pixel-feasibility-20260924/pixel-cache/kplr003457557-2012179063303_lpd-targ.fits.gz",
+            "base_path": "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/shallow-pixel-feasibility-20260924/pixel-cache/kplr003457557-2012179063303_lpd-targ.fits.gz",
             "base_parent_kic": 3457557,
             "base_sha256": "dcbfa6f01aeaf9a75d823e810d70a34af62592c06865eaf4930f4b73ac298271",
             "prf_calibration": {
@@ -6284,7 +6284,7 @@
           "original_pixel_record": {
             "path": "pixels/2052146785773639040/q15.fits.gz",
             "sha256": "ecdac72efedf63267a85a88a4c7ea5bf7ad628d5a6511ec22cb5a77b3d295066",
-            "base_path": "/Volumes/discPCIe/forgotten-stars-workspace/dump/shallow-pixel-feasibility-20260924/pixel-cache/kplr003457557-2013011073258_lpd-targ.fits.gz",
+            "base_path": "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/shallow-pixel-feasibility-20260924/pixel-cache/kplr003457557-2013011073258_lpd-targ.fits.gz",
             "base_parent_kic": 3457557,
             "base_sha256": "aa5899fd94e56514289a3e33ba94190ce4a04148dc2edea6abd952f89016cded",
             "prf_calibration": {
@@ -6334,7 +6334,7 @@
           "original_pixel_record": {
             "path": "pixels/2052146785773639040/q16.fits.gz",
             "sha256": "d168a4d4eabe2647eee7813eb4a33d811f6750e3b1e46a23970956eaee481663",
-            "base_path": "/Volumes/discPCIe/forgotten-stars-workspace/dump/shallow-pixel-feasibility-20260924/pixel-cache/kplr003457557-2013098041711_lpd-targ.fits.gz",
+            "base_path": "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/shallow-pixel-feasibility-20260924/pixel-cache/kplr003457557-2013098041711_lpd-targ.fits.gz",
             "base_parent_kic": 3457557,
             "base_sha256": "0a29528c7fa556ddef0db1560f1a87191f56d50e017e3565118cf01bd566ff17",
             "prf_calibration": {
@@ -6384,7 +6384,7 @@
           "original_pixel_record": {
             "path": "pixels/2052146785773639040/q17.fits.gz",
             "sha256": "b514bc6217ecdad5836ddcf5d3a0aa92ee5e76597114371e940794d26963617d",
-            "base_path": "/Volumes/discPCIe/forgotten-stars-workspace/dump/shallow-pixel-feasibility-20260924/pixel-cache/kplr003457557-2013131215648_lpd-targ.fits.gz",
+            "base_path": "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/shallow-pixel-feasibility-20260924/pixel-cache/kplr003457557-2013131215648_lpd-targ.fits.gz",
             "base_parent_kic": 3457557,
             "base_sha256": "1c9d62b8b5ed41bb15d2e603a8521aa084857b6e44210d63dcd5e574a1aafb75",
             "prf_calibration": {
@@ -6415,17 +6415,17 @@
       "origin_parent_kic": 11043583,
       "raw_fits_sha256": "2ebe894474362de7ae0fdd62e978e72ec2be2536ec7b8c2b5a475adb9bcf92de",
       "original_manifest": {
-        "path": "/Users/adam/Other/spacelab/dump/shallow-pixel-feasibility-20260924/pixels-development/input-manifest.json",
+        "path": "$KBONUS_REPO/dump/shallow-pixel-feasibility-20260924/pixels-development/input-manifest.json",
         "bytes": 428844,
         "sha256": "f5bf85b6c3923f86167062880463ba1b74066f634770432a1d92969143028f37"
       },
       "truth_reference": {
-        "path": "/Users/adam/Other/spacelab/dump/shallow-pixel-feasibility-20260924/pixels-development/truth.jsonl",
+        "path": "$KBONUS_REPO/dump/shallow-pixel-feasibility-20260924/pixels-development/truth.jsonl",
         "bytes": 15951,
         "sha256": "783a5618bfb3fd95dc2ecec7177ceba22e293873d5071ffdb3697f077c528215"
       },
       "gaia_astrometry": {
-        "path": "/Users/adam/Other/spacelab/dump/shallow-pixel-feasibility-20260924/pixels-development/gaia-astrometry.json",
+        "path": "$KBONUS_REPO/dump/shallow-pixel-feasibility-20260924/pixels-development/gaia-astrometry.json",
         "sha256": "cf49167d49c75c6607583506b6fe0da75c3b6110990b7fe2bff99035fe0965b4"
       },
       "generator_reference": {
@@ -6463,7 +6463,7 @@
           "original_pixel_record": {
             "path": "pixels/2086750237755948288/q01.fits.gz",
             "sha256": "33ad58a706f4b25d7ea4c8325214526119a783623f1f6cd864cf0b597d5e07cc",
-            "base_path": "/Volumes/discPCIe/forgotten-stars-workspace/dump/shallow-pixel-feasibility-20260924/pixel-cache/kplr011043583-2009166043257_lpd-targ.fits.gz",
+            "base_path": "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/shallow-pixel-feasibility-20260924/pixel-cache/kplr011043583-2009166043257_lpd-targ.fits.gz",
             "base_parent_kic": 11043583,
             "base_sha256": "b05cda4effa26249944e8ef847c64bba70c0ac1afb9dd450d9af295447c3f561",
             "prf_calibration": {
@@ -6513,7 +6513,7 @@
           "original_pixel_record": {
             "path": "pixels/2086750237755948288/q02.fits.gz",
             "sha256": "8e1039f5855fbc621a1f054f446b70a0697bdb84f0ab439c82e9fe9639f241b6",
-            "base_path": "/Volumes/discPCIe/forgotten-stars-workspace/dump/shallow-pixel-feasibility-20260924/pixel-cache/kplr011043583-2009259160929_lpd-targ.fits.gz",
+            "base_path": "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/shallow-pixel-feasibility-20260924/pixel-cache/kplr011043583-2009259160929_lpd-targ.fits.gz",
             "base_parent_kic": 11043583,
             "base_sha256": "fa289d330e13c21ab9cb12012ecaae91afa7e6c4a1a413bb0a068c82b7c28191",
             "prf_calibration": {
@@ -6563,7 +6563,7 @@
           "original_pixel_record": {
             "path": "pixels/2086750237755948288/q03.fits.gz",
             "sha256": "92753f2f879171114581891453c4705613685a9e02ec2e823a6ca2c80dfb20d0",
-            "base_path": "/Volumes/discPCIe/forgotten-stars-workspace/dump/shallow-pixel-feasibility-20260924/pixel-cache/kplr011043583-2009350155506_lpd-targ.fits.gz",
+            "base_path": "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/shallow-pixel-feasibility-20260924/pixel-cache/kplr011043583-2009350155506_lpd-targ.fits.gz",
             "base_parent_kic": 11043583,
             "base_sha256": "08550f1e472af7819726c6efcb6c8d6174bfaf93d4b0ad56fa30cb3fa3d6ee3d",
             "prf_calibration": {
@@ -6613,7 +6613,7 @@
           "original_pixel_record": {
             "path": "pixels/2086750237755948288/q04.fits.gz",
             "sha256": "614c61d4244808ac75d11dc898a59f0fc2dee167a92c2671d18bae93e1eed362",
-            "base_path": "/Volumes/discPCIe/forgotten-stars-workspace/dump/shallow-pixel-feasibility-20260924/pixel-cache/kplr011043583-2010078095331_lpd-targ.fits.gz",
+            "base_path": "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/shallow-pixel-feasibility-20260924/pixel-cache/kplr011043583-2010078095331_lpd-targ.fits.gz",
             "base_parent_kic": 11043583,
             "base_sha256": "b08799f81b8777bc106741e66a640b1fb13d71d33f43e3e1f3814bde1d2e2b76",
             "prf_calibration": {
@@ -6663,7 +6663,7 @@
           "original_pixel_record": {
             "path": "pixels/2086750237755948288/q05.fits.gz",
             "sha256": "c30962c5de841af4daf15f59c2779104701a60e973d28e5bd813cfdd78443d66",
-            "base_path": "/Volumes/discPCIe/forgotten-stars-workspace/dump/shallow-pixel-feasibility-20260924/pixel-cache/kplr011043583-2010174085026_lpd-targ.fits.gz",
+            "base_path": "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/shallow-pixel-feasibility-20260924/pixel-cache/kplr011043583-2010174085026_lpd-targ.fits.gz",
             "base_parent_kic": 11043583,
             "base_sha256": "06d82d1e6cee31ce69e80a37b1966ea7036107c800939257aa832d576f15c311",
             "prf_calibration": {
@@ -6713,7 +6713,7 @@
           "original_pixel_record": {
             "path": "pixels/2086750237755948288/q06.fits.gz",
             "sha256": "23b0d487e2c30e58fc41801d0f97be09e54de86d174d922f2bc4e2da6db0305c",
-            "base_path": "/Volumes/discPCIe/forgotten-stars-workspace/dump/shallow-pixel-feasibility-20260924/pixel-cache/kplr011043583-2010265121752_lpd-targ.fits.gz",
+            "base_path": "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/shallow-pixel-feasibility-20260924/pixel-cache/kplr011043583-2010265121752_lpd-targ.fits.gz",
             "base_parent_kic": 11043583,
             "base_sha256": "703664de57edc49a3d7d32dd8f0816ae141e0d83818cf523d6e69301d1ee6a20",
             "prf_calibration": {
@@ -6763,7 +6763,7 @@
           "original_pixel_record": {
             "path": "pixels/2086750237755948288/q08.fits.gz",
             "sha256": "3d8e409c2d0749b598bbb1cd1cde68c5cc42644f6bb8ad5cd64d449033d055a9",
-            "base_path": "/Volumes/discPCIe/forgotten-stars-workspace/dump/shallow-pixel-feasibility-20260924/pixel-cache/kplr011043583-2011073133259_lpd-targ.fits.gz",
+            "base_path": "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/shallow-pixel-feasibility-20260924/pixel-cache/kplr011043583-2011073133259_lpd-targ.fits.gz",
             "base_parent_kic": 11043583,
             "base_sha256": "cca108257362419f9eb980bbb23c18b53036503ee9a517953ffe9d9e9674adb1",
             "prf_calibration": {
@@ -6813,7 +6813,7 @@
           "original_pixel_record": {
             "path": "pixels/2086750237755948288/q09.fits.gz",
             "sha256": "d0f5abadf45b33833f934a47877cd97600a46ecd6f510d4c70ce4b1b1ef90834",
-            "base_path": "/Volumes/discPCIe/forgotten-stars-workspace/dump/shallow-pixel-feasibility-20260924/pixel-cache/kplr011043583-2011177032512_lpd-targ.fits.gz",
+            "base_path": "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/shallow-pixel-feasibility-20260924/pixel-cache/kplr011043583-2011177032512_lpd-targ.fits.gz",
             "base_parent_kic": 11043583,
             "base_sha256": "55bc1810b7c23d617e80b0a5d4bb44cfe5a807bdc14459e9ae9bff07d8cc4bb4",
             "prf_calibration": {
@@ -6863,7 +6863,7 @@
           "original_pixel_record": {
             "path": "pixels/2086750237755948288/q10.fits.gz",
             "sha256": "fd93bbe77c7d3b79a8481eb7808eb7614d44c978c4a65896627b1355e0d4f2cf",
-            "base_path": "/Volumes/discPCIe/forgotten-stars-workspace/dump/shallow-pixel-feasibility-20260924/pixel-cache/kplr011043583-2011271113734_lpd-targ.fits.gz",
+            "base_path": "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/shallow-pixel-feasibility-20260924/pixel-cache/kplr011043583-2011271113734_lpd-targ.fits.gz",
             "base_parent_kic": 11043583,
             "base_sha256": "f4a627661a7ec933ff11eb38844fe90b15c0142331edb0a241a3c41869999ad2",
             "prf_calibration": {
@@ -6913,7 +6913,7 @@
           "original_pixel_record": {
             "path": "pixels/2086750237755948288/q12.fits.gz",
             "sha256": "68b133f62944aa03a143965d824c526aff50bc00313769dea1bf77f27d30b124",
-            "base_path": "/Volumes/discPCIe/forgotten-stars-workspace/dump/shallow-pixel-feasibility-20260924/pixel-cache/kplr011043583-2012088054726_lpd-targ.fits.gz",
+            "base_path": "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/shallow-pixel-feasibility-20260924/pixel-cache/kplr011043583-2012088054726_lpd-targ.fits.gz",
             "base_parent_kic": 11043583,
             "base_sha256": "ad86d4e00747d015efcac752248121679775fe4537fe2b9b3ae41085112b9df8",
             "prf_calibration": {
@@ -6963,7 +6963,7 @@
           "original_pixel_record": {
             "path": "pixels/2086750237755948288/q13.fits.gz",
             "sha256": "647a09bfa835982acb05bd5696148537525486f044ac8889d43fe19d02c6707d",
-            "base_path": "/Volumes/discPCIe/forgotten-stars-workspace/dump/shallow-pixel-feasibility-20260924/pixel-cache/kplr011043583-2012179063303_lpd-targ.fits.gz",
+            "base_path": "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/shallow-pixel-feasibility-20260924/pixel-cache/kplr011043583-2012179063303_lpd-targ.fits.gz",
             "base_parent_kic": 11043583,
             "base_sha256": "ba6b18d00dafe7ba0b959d7fa87163cbd650d7ad1172c7e0bfe4b42f7e54269f",
             "prf_calibration": {
@@ -7013,7 +7013,7 @@
           "original_pixel_record": {
             "path": "pixels/2086750237755948288/q14.fits.gz",
             "sha256": "a687e30b06bb013ebabf7d530805011df918eaa4f2b2e8c2dadc167caefa4726",
-            "base_path": "/Volumes/discPCIe/forgotten-stars-workspace/dump/shallow-pixel-feasibility-20260924/pixel-cache/kplr011043583-2012277125453_lpd-targ.fits.gz",
+            "base_path": "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/shallow-pixel-feasibility-20260924/pixel-cache/kplr011043583-2012277125453_lpd-targ.fits.gz",
             "base_parent_kic": 11043583,
             "base_sha256": "72d536a725d4f0964c398c743017cfb36402febd196da4704ef507f1858c49b8",
             "prf_calibration": {
@@ -7063,7 +7063,7 @@
           "original_pixel_record": {
             "path": "pixels/2086750237755948288/q16.fits.gz",
             "sha256": "584f16e149576b41a315e3a2a8f5d9a3ef8040d783f3ca896a92601507a87c90",
-            "base_path": "/Volumes/discPCIe/forgotten-stars-workspace/dump/shallow-pixel-feasibility-20260924/pixel-cache/kplr011043583-2013098041711_lpd-targ.fits.gz",
+            "base_path": "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/shallow-pixel-feasibility-20260924/pixel-cache/kplr011043583-2013098041711_lpd-targ.fits.gz",
             "base_parent_kic": 11043583,
             "base_sha256": "2cc81e9b4aab8b693569c466db20a5518d3f47464d59f0432109b1d1e3301b89",
             "prf_calibration": {
@@ -7113,7 +7113,7 @@
           "original_pixel_record": {
             "path": "pixels/2086750237755948288/q17.fits.gz",
             "sha256": "c43f8630aa87e7bfa4531f92d8660be2217973a7ea4c5b04f34be596b732c5ba",
-            "base_path": "/Volumes/discPCIe/forgotten-stars-workspace/dump/shallow-pixel-feasibility-20260924/pixel-cache/kplr011043583-2013131215648_lpd-targ.fits.gz",
+            "base_path": "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/shallow-pixel-feasibility-20260924/pixel-cache/kplr011043583-2013131215648_lpd-targ.fits.gz",
             "base_parent_kic": 11043583,
             "base_sha256": "faa985817da832fa3390e893fcbb06041bb6db8a364a4f03fdb4985f24fd71d6",
             "prf_calibration": {
@@ -7223,12 +7223,12 @@
   },
   "origin": {
     "proof": {
-      "path": "/Users/adam/Other/spacelab/dump/overnight-20261001/opened-public-control-expansion/pixel-recipes/proof.json",
+      "path": "$KBONUS_REPO/dump/overnight-20261001/opened-public-control-expansion/pixel-recipes/proof.json",
       "bytes": 145373,
       "sha256": "6b0340ba11b31b0d014897c0b3cd1d614a8ff2e29b96a458480ce19b2de923fe"
     },
     "program": {
-      "path": "/Users/adam/Other/spacelab/dump/overnight-20261001/opened-public-control-expansion/package_pixel_recipes.py",
+      "path": "$KBONUS_REPO/dump/overnight-20261001/opened-public-control-expansion/package_pixel_recipes.py",
       "bytes": 6908,
       "sha256": "160787dffbced44b15349a4146e7aa8b1eff458ad1e4b09631597adaa120b247"
     },

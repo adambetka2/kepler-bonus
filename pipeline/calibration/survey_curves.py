@@ -8,11 +8,11 @@ import pyarrow.parquet as pq
 
 from calibration.sample_builder import LC2_COLUMNS, config
 from calibration.sap_sample import VIEW, view_columns
-from common import require
+from common import DATA, require
 from photometry import program
 from photometry.star_share import lc2_quarters
 
-INDEX = "/Volumes/discPCIe/data/index.sqlite"
+INDEX = str(DATA / "index.sqlite")
 
 
 @lru_cache(maxsize=12)

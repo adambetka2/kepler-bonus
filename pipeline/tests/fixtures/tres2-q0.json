@@ -1,7 +1,7 @@
 {
   "source_id": "2131314401800665344",
   "target": "TrES-2 b / KIC11446443",
-  "raw_path": "/Volumes/discPCIe/data/kepler-planets/kbonus-fits/hlsp_kbonus-bkg_kepler_kepler_kic-011446443_kepler_v1.0_lc.fits",
+  "raw_path": "$KBONUS_DATA/kepler-planets/kbonus-fits/hlsp_kbonus-bkg_kepler_kepler_kic-011446443_kepler_v1.0_lc.fits",
   "raw_sha256": "d8fd35ebf263b6bffd131384df33e63b3af89a7976547cdd57d3d20e0563f839",
   "view": "PSF_FLAT_FLUX",
   "quarter": 0,

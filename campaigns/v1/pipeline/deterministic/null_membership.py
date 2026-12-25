@@ -20,12 +20,12 @@ STAGE = ROOT / "pipeline/deterministic"
 PACKET_COMMIT = "c9cb77fa353c0518af6ce74d8a3c5dadc78e0ca8"
 PACKET_PATH = "dump/cloud-return-holdout-complete-20261002"
 MANIFEST_SHA = "defcf42a328c91ad1ee9f12193ad9397cab2f81aeeeade0485b87efb50827314"
-GRAPH_SHA = "aff2e0baea45bd89dd4e9b36eb93e4e441a3310ad96c15f2f7cbe6cd7ce1049f"
+GRAPH_SHA = "fe100a9a3e53ce518412bb16784644ad97a7edc7e148f0d011cf0fac901b223e"
 ORIGINALS = {
-    "cloud-null-pool.json": "83ac6c839f75d7fbdc50bc3027c9cffdf23c3cd804f5a57029f3ed7c57030064",
+    "cloud-null-pool.json": "c2da379f32c1cb882383233f37a46c2037f6f897694f3926fb42489ed45bae61",
     "cloud-null-pool.csv.gz": "2b580f42c3fa2093f35639342186c62eee50b21b1ef7b512284a9a046570fa16",
-    "cloud-joint-scope.json": "c305e1ffefdbd8d815c702b9543792d00660bbd362cdc5af781e9b18de988b4c",
-    "cloud-joint-scope.json.gz": "04a51858ddd4b6d891bc97bed3749e8aaaebb2c8729e599814ba41cf913b8df0",
+    "cloud-joint-scope.json": "8de5c7ccc384c4bbe41718812821b7eba54843ca2edbcd994d10212b2eb355db",
+    "cloud-joint-scope.json.gz": "c12166d8dc824ce74085e0a1430d87efe79f116ecf7ab7944926b6b249d931d2",
     "cloud-control-metadata.json": "ce675727ec3dc9f0aa92b2ea924534be98ec843a06cf2d53a749a5e367dc0119",
 }
 SET_FIELDS = {

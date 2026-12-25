@@ -73,7 +73,7 @@ def validate_screen(path, summary, exclusions):
     shard = int(path.parent.name.split("-")[1])
     if identity["shard"] != shard:
         raise ValueError(f"Screen shard identity changed: {path}")
-    volume = "discSSD" if shard % 2 == 0 else "discPCIe"
+    volume = "volume-even" if shard % 2 == 0 else "volume-odd"
     manifest = ROOT / volume / f"data/kbonus/lc2/shard-{shard:04d}/manifest.json"
     if digest(manifest) != identity["shard_manifest_sha256"]:
         raise ValueError(f"LC2 shard manifest changed: {manifest}")
@@ -322,7 +322,7 @@ def extra_candidates(path, exclusions, base_summaries, enrichment_summaries):
 def verified_lc2_metadata(truth, cache):
     shard = truth["source_shard"]
     if shard not in cache:
-        volume = "discSSD" if shard % 2 == 0 else "discPCIe"
+        volume = "volume-even" if shard % 2 == 0 else "volume-odd"
         folder = ROOT / volume / f"data/kbonus/lc2/shard-{shard:04d}"
         manifest = read(folder / "manifest.json")
         for key in ("source", "cadence"):

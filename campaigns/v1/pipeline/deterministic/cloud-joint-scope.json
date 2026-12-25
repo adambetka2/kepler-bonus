@@ -3,10 +3,10 @@
   "status": "CLOUD_METADATA_PROJECTION_ONLY",
   "artifact": {
     "path": "cloud-joint-scope.json.gz",
-    "bytes": 3271755,
-    "sha256": "04a51858ddd4b6d891bc97bed3749e8aaaebb2c8729e599814ba41cf913b8df0",
-    "canonical_json_bytes": 19229056,
-    "canonical_json_sha256": "aff2e0baea45bd89dd4e9b36eb93e4e441a3310ad96c15f2f7cbe6cd7ce1049f"
+    "bytes": 3271758,
+    "sha256": "c12166d8dc824ce74085e0a1430d87efe79f116ecf7ab7944926b6b249d931d2",
+    "canonical_json_bytes": 19228996,
+    "canonical_json_sha256": "fe100a9a3e53ce518412bb16784644ad97a7edc7e148f0d011cf0fac901b223e"
   },
   "program": {
     "sha256": "44efd581f7726ee2e700ba3ce70cedd32d6e018a8917122096a63f78fdb1537a",
@@ -202,7 +202,7 @@
             "original_reader_parent": "8587078",
             "raw_file": {
               "bytes": 2134080,
-              "path": "/Volumes/discPCIe/forgotten-stars-workspace/dump/controls-20260926/local-storage-migration-20260927/deadline-controls-20260925/catalogue-eb-independent-v1-inputs/downloads/catalogue_eclipsing_binary/kic-008587078.fits",
+              "path": "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/controls-20260926/local-storage-migration-20260927/deadline-controls-20260925/catalogue-eb-independent-v1-inputs/downloads/catalogue_eclipsing_binary/kic-008587078.fits",
               "sha256": "c8bf9a6815ae31b2ab6fb18ace748a81590f087f5ef019042ffd0cfd88000293"
             },
             "raw_fits_sha256": "c8bf9a6815ae31b2ab6fb18ace748a81590f087f5ef019042ffd0cfd88000293",
@@ -255,7 +255,7 @@
             "original_reader_parent": "12023089",
             "raw_file": {
               "bytes": 11514240,
-              "path": "/Volumes/discPCIe/forgotten-stars-workspace/dump/controls-20260926/local-storage-migration-20260927/deadline-controls-20260925/catalogue-eb-independent-v1-inputs/downloads/catalogue_eclipsing_binary/kic-012023089.fits",
+              "path": "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/controls-20260926/local-storage-migration-20260927/deadline-controls-20260925/catalogue-eb-independent-v1-inputs/downloads/catalogue_eclipsing_binary/kic-012023089.fits",
               "sha256": "60c6be15750b75c877a3564e9fc05f93b99adf79f7ae30b844791064bc075931"
             },
             "raw_fits_sha256": "60c6be15750b75c877a3564e9fc05f93b99adf79f7ae30b844791064bc075931",
@@ -617,7 +617,7 @@
             "original_reader_parent": "3353233",
             "raw_file": {
               "bytes": 4302720,
-              "path": "/Volumes/discPCIe/forgotten-stars-workspace/dump/controls-20260926/local-storage-migration-20260927/deadline-controls-20260925/catalogue-eb-independent-v1-inputs/downloads/catalogue_eclipsing_binary/kic-003353233.fits",
+              "path": "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/controls-20260926/local-storage-migration-20260927/deadline-controls-20260925/catalogue-eb-independent-v1-inputs/downloads/catalogue_eclipsing_binary/kic-003353233.fits",
               "sha256": "e07dc07af911ea564d521b123354eca935a956aaa18a83b1f19f42da1d412479"
             },
             "raw_fits_sha256": "e07dc07af911ea564d521b123354eca935a956aaa18a83b1f19f42da1d412479",
@@ -674,7 +674,7 @@
             "original_reader_parent": "12418274",
             "raw_file": {
               "bytes": 11514240,
-              "path": "/Volumes/discPCIe/forgotten-stars-workspace/dump/controls-20260926/local-storage-migration-20260927/deadline-controls-20260925/catalogue-eb-independent-v1-inputs/downloads/catalogue_eclipsing_binary/kic-012418274.fits",
+              "path": "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/controls-20260926/local-storage-migration-20260927/deadline-controls-20260925/catalogue-eb-independent-v1-inputs/downloads/catalogue_eclipsing_binary/kic-012418274.fits",
               "sha256": "601e7a06809a44d86856bc55297b49880f8f5d99f1e756cc707576d4801de57b"
             },
             "raw_fits_sha256": "601e7a06809a44d86856bc55297b49880f8f5d99f1e756cc707576d4801de57b",
@@ -812,7 +812,7 @@
             "original_reader_parent": "8394040",
             "raw_file": {
               "bytes": 11514240,
-              "path": "/Volumes/discPCIe/forgotten-stars-workspace/dump/controls-20260926/local-storage-migration-20260927/deadline-controls-20260925/catalogue-eb-independent-v1-inputs/downloads/catalogue_eclipsing_binary/kic-008394040.fits",
+              "path": "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/controls-20260926/local-storage-migration-20260927/deadline-controls-20260925/catalogue-eb-independent-v1-inputs/downloads/catalogue_eclipsing_binary/kic-008394040.fits",
               "sha256": "5bcf00748b96ceac7c032d16561b2c7429022a91a6f2c7e4e2e8723c8b47ce51"
             },
             "raw_fits_sha256": "5bcf00748b96ceac7c032d16561b2c7429022a91a6f2c7e4e2e8723c8b47ce51",
@@ -901,7 +901,7 @@
             "original_reader_parent": "5041843",
             "raw_file": {
               "bytes": 4881600,
-              "path": "/Volumes/discPCIe/forgotten-stars-workspace/dump/controls-20260926/local-storage-migration-20260927/deadline-controls-20260925/catalogue-eb-independent-v1-inputs/downloads/catalogue_eclipsing_binary/kic-005041843.fits",
+              "path": "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/controls-20260926/local-storage-migration-20260927/deadline-controls-20260925/catalogue-eb-independent-v1-inputs/downloads/catalogue_eclipsing_binary/kic-005041843.fits",
               "sha256": "25e28b0c4e03df5e42aca0707a9a96b6c9bc15ca54a2508c34e04f61710b58d3"
             },
             "raw_fits_sha256": "25e28b0c4e03df5e42aca0707a9a96b6c9bc15ca54a2508c34e04f61710b58d3",
@@ -947,47 +947,47 @@
         "inputs": [
           {
             "bytes": 538713,
-            "path": "/Volumes/discPCIe/forgotten-stars-workspace/dump/controls-20260926/spacelab-dump/overnight-20261001/opened-cloud-expansion-feasibility/proof.json",
+            "path": "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/controls-20260926/spacelab-dump/overnight-20261001/opened-cloud-expansion-feasibility/proof.json",
             "sha256": "3b0cf734b30a985bd2827956fee71f1dd943c81c41db28e4c96a41ae4be281bc"
           },
           {
             "bytes": 23889,
-            "path": "/Volumes/discPCIe/forgotten-stars-workspace/dump/controls-20260926/spacelab-dump/overnight-20261001/opened-cloud-expansion-feasibility/header-parent-review.json",
+            "path": "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/controls-20260926/spacelab-dump/overnight-20261001/opened-cloud-expansion-feasibility/header-parent-review.json",
             "sha256": "52947bc1f3d7390e37a5fac4f5e1db79c97f1fd938cec7913cdb29c38dff435b"
           },
           {
             "bytes": 34388,
-            "path": "/Volumes/discPCIe/forgotten-stars-workspace/dump/controls-20260926/spacelab-dump/overnight-20261001/opened-cloud-expansion-feasibility/verification.json",
+            "path": "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/controls-20260926/spacelab-dump/overnight-20261001/opened-cloud-expansion-feasibility/verification.json",
             "sha256": "bf4b1f480485e3537e251fe1ad2ffb10df155ae14af5bfc45dd7a9dc7b5593a9"
           },
           {
             "bytes": 10279,
-            "path": "/Users/adam/Other/spacelab/dump/overnight-20261001/opened-cloud-expansion-feasibility/finish_parent_qualified.py",
+            "path": "$KBONUS_REPO/dump/overnight-20261001/opened-cloud-expansion-feasibility/finish_parent_qualified.py",
             "sha256": "88ab043efabe49ccf5036070105853a38d8717d31d67fd937ae4816ae63c13fe"
           },
           {
             "bytes": 18924,
-            "path": "/Volumes/discPCIe/forgotten-stars-workspace/dump/controls-20260926/spacelab-dump/overnight-20261001/opened-cloud-expansion-feasibility/prove_retained.py",
+            "path": "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/controls-20260926/spacelab-dump/overnight-20261001/opened-cloud-expansion-feasibility/prove_retained.py",
             "sha256": "e23c4a393747a5af6c2f143874425f2ff0d91c4fdf918386a04f5b51a05f3c89"
           },
           {
             "bytes": 18416,
-            "path": "/Users/adam/Other/spacelab/pipeline/deterministic/cloud_public.py",
+            "path": "$KBONUS_REPO/pipeline/deterministic/cloud_public.py",
             "sha256": "2bcb30e7c656e254cfb9ff1b386fac38adeb15264d26a896b1ff293239a14467"
           },
           {
             "bytes": 21364,
-            "path": "/Users/adam/Other/spacelab/pipeline/deterministic/catalogue_controls.py",
+            "path": "$KBONUS_REPO/pipeline/deterministic/catalogue_controls.py",
             "sha256": "49af71dd5ce7efb9d664d13c7f555c1584a4daa154fc9c62bbb1810b5aa500a0"
           },
           {
             "bytes": 73979,
-            "path": "/Users/adam/Other/spacelab/pipeline/deterministic/run.py",
+            "path": "$KBONUS_REPO/pipeline/deterministic/run.py",
             "sha256": "3ffa249a51a277fdc9884960b48209ef691e7f20d5948478e978d66f4e113d3b"
           },
           {
             "bytes": 13524,
-            "path": "/Users/adam/Other/spacelab/pipeline/photometry/lc2.py",
+            "path": "$KBONUS_REPO/pipeline/photometry/lc2.py",
             "sha256": "5a391ba00e145c52e523cf99ae9f4d3159496c292c7b1a1b8dddcbb589632de8"
           }
         ],

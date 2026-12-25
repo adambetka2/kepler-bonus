@@ -26,10 +26,15 @@ COUNTS = (
 REMOTE = """import hashlib,json,sys
 from pathlib import Path
 import numpy as np
-root=Path("/home/adam/spacelab")
+root=Path("@REMOTE_REPO@")
 sys.path.insert(0,str(root))
 from pipeline.photometry.lc2 import curve_digest,photometry,read_source_rows,source_row
 from pipeline.deterministic.run import InsufficientCadences,prepare_curve_records
+
+# The kbonus server: its repository checkout, KBonus data and dwarf runtime.
+REMOTE_REPO = os.environ.get("KBONUS_REMOTE_REPO", "")
+REMOTE_DATA = os.environ.get("KBONUS_REMOTE_DATA", "")
+REMOTE_DWARFS = os.environ.get("KBONUS_REMOTE_DWARFS", "")
 request=json.load(sys.stdin)
 for name,expected in request["bindings"].items():
  with (root/name).open("rb") as stream:
@@ -40,8 +45,8 @@ columns=["source_id","time_bkjd","cadenceno","quarter",
 items=sorted(request["items"],key=lambda row:(int(row["shard"]),row["source_id"]))
 for item in items:
  sid=int(item["source_id"]); shard=int(item["shard"])
- volume="discSSD" if shard%2==0 else "discPCIe"
- folder=Path("/srv/kbonus/data")/volume/"data/kbonus/lc2"/f"shard-{shard:04d}"
+ volume="volume-even" if shard%2==0 else "volume-odd"
+ folder=Path("@REMOTE_DATA@")/volume/"data/kbonus/lc2"/f"shard-{shard:04d}"
  table=read_source_rows(folder/"cadence.parquet",sid,columns)
  curve=photometry({name:table[name].to_numpy() for name in columns},"psf_flat")
  metadata=source_row(folder,sid)
@@ -83,10 +88,11 @@ def write_csv(path, rows):
 
 
 def validate(items, bindings, out, batch):
-    encoded = base64.b64encode(REMOTE.encode()).decode()
+    remote = REMOTE.replace("@REMOTE_REPO@", REMOTE_REPO).replace("@REMOTE_DATA@", REMOTE_DATA)
+    encoded = base64.b64encode(remote.encode()).decode()
     command = (
         "PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 "
-        "nice -n 19 /srv/kbonus/dwarfs/runtime/bin/python -B -c "
+        f"nice -n 19 {REMOTE_DWARFS}/runtime/bin/python -B -c "
         f"'import base64;exec(base64.b64decode(\"{encoded}\"))'"
     )
     allowed = {row["source_id"] for row in items}

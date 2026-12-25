@@ -360,7 +360,7 @@ def build_shard(shard, args):
     source_path = cohort / f"shard-{shard:04d}.json.gz"
     with gzip.open(source_path, "rt") as stream:
         rows = json.load(stream)
-    volume = "discSSD" if shard % 2 == 0 else "discPCIe"
+    volume = "volume-even" if shard % 2 == 0 else "volume-odd"
     parent = Path(args.data) / volume / "data/kbonus/lc2"
     parent.mkdir(parents=True, exist_ok=True)
     final = parent / f"shard-{shard:04d}"
@@ -469,7 +469,7 @@ def database(path):
 
 def publish_index(connection, result):
     shard, rows, manifest = result
-    volume = "discSSD" if shard % 2 == 0 else "discPCIe"
+    volume = "volume-even" if shard % 2 == 0 else "volume-odd"
     with connection:
         connection.executemany(
             "INSERT OR REPLACE INTO sources VALUES(?,?,?,?)",
@@ -517,21 +517,21 @@ def status(connection, args, cohort, started, errors):
         errors=errors,
     )
     save(Path(args.metadata).parent / "status.json", state)
-    for volume in ("discSSD", "discPCIe"):
+    for volume in ("volume-even", "volume-odd"):
         save(
             Path(args.data) / volume / "data/index.json",
             dict(
                 schema=1,
                 lookup="index.sqlite",
                 paths_relative_to="data/",
-                lookup_sha256=digest(Path(args.data) / "discSSD/data/index.sqlite"),
+                lookup_sha256=digest(Path(args.data) / "volume-even/data/index.sqlite"),
                 primary_collections=dict(
                     kbonus=dict(
                         preferred_format="lc2",
                         sources=count,
                         shards=shards,
                         target_sources=cohort["sources"],
-                        shard_assignment="even:discSSD; odd:discPCIe",
+                        shard_assignment="even:volume-even; odd:volume-odd",
                     )
                 ),
                 ingestion_state=state["state"],
@@ -588,9 +588,9 @@ def main():
     with (Path(args.metadata).parent / "ingest.lock").open("w") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         cohort = validate_metadata(args)
-        index = Path(args.data) / "discSSD/data/index.sqlite"
+        index = Path(args.data) / "volume-even/data/index.sqlite"
         index.parent.mkdir(parents=True, exist_ok=True)
-        other = Path(args.data) / "discPCIe/data/index.sqlite"
+        other = Path(args.data) / "volume-odd/data/index.sqlite"
         other.parent.mkdir(parents=True, exist_ok=True)
         if not other.exists():
             other.symlink_to(index)

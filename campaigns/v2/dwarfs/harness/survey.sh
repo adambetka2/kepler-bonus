@@ -8,8 +8,8 @@
 #        survey.sh stop      NAME                    (workers finish their current source)
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
-DWARFS=${DWARFS:-/srv/kbonus/dwarfs}
-DATA=${DATA:-/srv/kbonus/data}
+DWARFS=${DWARFS:?set DWARFS to the dwarfs folder on the server}
+DATA=${DATA:?set DATA to the KBonus data folder on the server}
 PY=${PY:-$DWARFS/runtime/bin/python}
 NICE=${NICE:-5}
 export PYTHONDONTWRITEBYTECODE=1 MALLOC_ARENA_MAX=1

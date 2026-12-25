@@ -25,7 +25,7 @@ from deterministic.run import InsufficientCadences, prepare_curve_records
 from runtime import worker_count
 
 POOLS = ROOT / "dump/release-controls-v2/catalogue-pools.csv"
-CATALOGUE = ROOT / "discPCIe/data/reference-catalogues/q1_q17_dr25_koi-rows.json"
+CATALOGUE = ROOT / "volume-odd/data/reference-catalogues/q1_q17_dr25_koi-rows.json"
 CONFIG = Path(__file__).with_name("config.json")
 MINIMUM_FREE_BYTES = 20 * 1024**3
 CATEGORIES = {

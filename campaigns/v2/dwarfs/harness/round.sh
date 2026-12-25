@@ -6,7 +6,7 @@
 #        round.sh score   NAME INCUMBENT_SCORED_CASES...
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
-DWARFS=${DWARFS:-/srv/kbonus/dwarfs}
+DWARFS=${DWARFS:?set DWARFS to the dwarfs folder on the server}
 COHORT=${COHORT:-$DWARFS/cohorts/development200-sap-source-flux-paired-20261012-v1}
 PY=${PY:-$DWARFS/runtime/bin/python}
 RESERVE_GIB=${RESERVE_GIB:-160}

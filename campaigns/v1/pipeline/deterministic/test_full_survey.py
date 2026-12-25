@@ -106,14 +106,14 @@ def test_frozen_release_revalidates_scientific_contract(tmp_path):
 
 def test_frozen_sources_reconcile_with_read_only_index(tmp_path, monkeypatch):
     monkeypatch.setattr(full_survey, "ROOT", tmp_path)
-    index = tmp_path / "discSSD/data/index.sqlite"
+    index = tmp_path / "volume-even/data/index.sqlite"
     index.parent.mkdir(parents=True)
     with sqlite3.connect(index) as connection:
         connection.execute("CREATE TABLE sources (gaia_source_id TEXT, shard INTEGER)")
         connection.executemany(
             "INSERT INTO sources VALUES (?, ?)", [("100", 1), ("200", 0)]
         )
-    other = tmp_path / "discPCIe/data/index.json"
+    other = tmp_path / "volume-odd/data/index.json"
     other.parent.mkdir(parents=True)
     other.write_text("{}")
     identities = tmp_path / "source-ids.json"

@@ -33,7 +33,7 @@ from runtime import EXTERNAL_DUMPS, dump_path
 
 SPECIFICATION = Path(__file__).with_name("cloud-opened-inputs.json")
 TRUTH_SPECIFICATION = Path(__file__).with_name("cloud-opened-truths.json")
-TRUTH_SPECIFICATION_SHA256 = "c71702a1a0d938e9bffd6647aaa0f0b0be93ac691d47d759d31d36ece36a264e"
+TRUTH_SPECIFICATION_SHA256 = "b04fb70fe66af26f96de19907244e80485479b200696608a6ea1bbd82f64e2be"
 TRUTH_COHORTS = {"periodic_planet": ("planets", "periodic_injection", 100),
                  "sparse_injection": ("sparse", "sparse_injection", 40),
                  "ttv_injection": ("ttv", "ttv_injection", 40)}
@@ -79,11 +79,11 @@ PREPARATION_PROFILES = [
 ]
 SCOPE_METADATA = [
     {"path": "pipeline/deterministic/cloud-joint-scope.json", "bytes": 50483,
-     "sha256": "c305e1ffefdbd8d815c702b9543792d00660bbd362cdc5af781e9b18de988b4c"},
+     "sha256": "8de5c7ccc384c4bbe41718812821b7eba54843ca2edbcd994d10212b2eb355db"},
     {"path": "pipeline/deterministic/cloud-joint-scope.json.gz", "bytes": 3271755,
-     "sha256": "04a51858ddd4b6d891bc97bed3749e8aaaebb2c8729e599814ba41cf913b8df0"},
+     "sha256": "c12166d8dc824ce74085e0a1430d87efe79f116ecf7ab7944926b6b249d931d2"},
 ]
-JOINT_SCOPE_DECODED_SHA256 = "aff2e0baea45bd89dd4e9b36eb93e4e441a3310ad96c15f2f7cbe6cd7ce1049f"
+JOINT_SCOPE_DECODED_SHA256 = "fe100a9a3e53ce518412bb16784644ad97a7edc7e148f0d011cf0fac901b223e"
 OUTPUT_NAMES = ("receipt.json", "input-manifest.json", "source-ids.json")
 
 

@@ -129,7 +129,7 @@ def finite(value):
 
 
 def storage_check(out, anticipated_bytes=0):
-    volumes = {name: Path("/Volumes") / name for name in ("discSSD", "discPCIe")}
+    volumes = {name: ROOT / name for name in ("volume-even", "volume-odd")}
     for name, volume in volumes.items():
         if not volume.is_mount() or (ROOT / name).resolve() != volume:
             raise ValueError(f"Original corpus volume is unavailable: {name}")
@@ -404,9 +404,9 @@ def freeze(args):
             ),
             "reader_sha256": digest(ROOT / "pipeline/photometry/lc2.py"),
             "native_index": {
-                "path": str((ROOT / "discSSD/data/index.sqlite").resolve()),
-                "sha256": digest(ROOT / "discSSD/data/index.sqlite"),
-                "stamp": file_stamp(ROOT / "discSSD/data/index.sqlite"),
+                "path": str((ROOT / "volume-even/data/index.sqlite").resolve()),
+                "sha256": digest(ROOT / "volume-even/data/index.sqlite"),
+                "stamp": file_stamp(ROOT / "volume-even/data/index.sqlite"),
             },
             "environment": {
                 package: importlib.metadata.version(package)

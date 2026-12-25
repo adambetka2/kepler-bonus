@@ -59,7 +59,7 @@ def pixel_job_active(job, active_ids):
 
 def indexed_pixels():
     database = sqlite3.connect(
-        f"file:{ROOT}/discSSD/data/index.sqlite?mode=ro", uri=True
+        f"file:{ROOT}/volume-even/data/index.sqlite?mode=ro", uri=True
     )
     rows = database.execute(
         "select volume,path,kic from files where collection='pixels'"

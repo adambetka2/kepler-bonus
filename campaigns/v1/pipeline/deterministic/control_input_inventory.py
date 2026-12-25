@@ -200,17 +200,17 @@ def inventory_sources(root, selected, manifests, output):
 
 def run_inventory(args):
     root, output, graph = args.root.resolve(), args.output, args.graph.resolve()
-    for volume in ("discSSD", "discPCIe"):
+    for volume in ("volume-even", "volume-odd"):
         if not (root / volume).resolve().is_mount():
             raise OSError(f"The original corpus volume is not mounted: {volume}")
     if shutil.disk_usage(output.parent).free < RESERVE + 1024**3:
         raise OSError("Insufficient output allowance above the disk reserve")
     selected = declared_sources(graph)
-    index = (root / "discSSD/data/index.sqlite").resolve()
+    index = (root / "volume-even/data/index.sqlite").resolve()
     inputs = {str(path.resolve()): digest(path) for path in (
         Path(__file__), Path(lc2.__file__), graph / "audit.json",
-        graph / "trials.csv", index, root / "discSSD/data/index.json",
-        root / "discPCIe/data/index.json",
+        graph / "trials.csv", index, root / "volume-even/data/index.json",
+        root / "volume-odd/data/index.json",
     )}
     manifests = {
         "native_eb": args.native_manifest.resolve(),

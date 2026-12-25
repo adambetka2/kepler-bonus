@@ -37,10 +37,10 @@ def digest(path):
 
 
 def storage(root, out):
-    for name in ("discSSD", "discPCIe"):
-        volume = Path("/Volumes") / name
-        if not volume.is_mount() or (root / name).resolve() != volume:
-            raise ValueError(f"Missing mounted volume or incorrect symlink: {name}")
+    for name in ("volume-even", "volume-odd"):
+        volume = (root / name).resolve()
+        if not volume.is_dir():
+            raise ValueError(f"Missing data folder: {name}")
         required = 2 * 1024**3 + 32 * 1024**2
         if shutil.disk_usage(volume).free < required:
             raise ValueError(f"Insufficient free space on {name}")
@@ -95,9 +95,9 @@ def build(root, catalogue, out):
     if digest(catalogue) != CATALOGUE_SHA256:
         raise ValueError("Catalogue differs from the frozen published v1.0 snapshot")
     rows = published_sources(catalogue)
-    index = root / "discSSD/data/index.sqlite"
+    index = root / "volume-even/data/index.sqlite"
     targets = (
-        root / "discSSD/data/reference-catalogues/kepler_pipeline_target_ids.csv.gz"
+        root / "volume-even/data/reference-catalogues/kepler_pipeline_target_ids.csv.gz"
     )
     with sqlite3.connect(f"file:{index.resolve()}?mode=ro", uri=True) as database:
         indexed = {

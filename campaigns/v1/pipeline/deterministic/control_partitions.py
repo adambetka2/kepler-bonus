@@ -13,7 +13,7 @@ import pyarrow.parquet as pq
 
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE_IDS = ROOT / "dump/release-injections-v1/ordinary-source-ids.json"
-INDEX = ROOT / "discSSD/data/index.sqlite"
+INDEX = ROOT / "volume-even/data/index.sqlite"
 SOURCE_POOLS = ROOT / "dump/release-controls-v2/source-pools.csv"
 ELIGIBILITY = ROOT / "dump/release-injections-v1/eligibility.jsonl"
 

@@ -69,9 +69,9 @@ def locate_source(source_id, index):
             "SELECT volume,shard FROM sources WHERE gaia_source_id=?", (str(source_id),)
         ).fetchall()
     require(len(set(rows)) == 1, f"Source lookup is missing or ambiguous: {source_id}")
-    volume, shard = rows[0]
-    folder = Path("/Volumes") / volume / "data/kbonus/lc2" / f"shard-{int(shard):04d}"
-    require(folder.is_dir(), f"Source volume/shard unavailable: {folder}")
+    _, shard = rows[0]
+    folder = Path(index).parent / "kbonus/lc2" / f"shard-{int(shard):04d}"
+    require(folder.is_dir(), f"Source shard unavailable: {folder}")
     return folder
 
 

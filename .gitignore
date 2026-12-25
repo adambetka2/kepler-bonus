@@ -1,6 +1,6 @@
 /dump
-/discSSD
-/discPCIe
+volume-even
+volume-odd
 /vizier_cache/
 /campaigns/v1/pipeline/deterministic/target/
 .DS_Store

@@ -13,7 +13,7 @@ import pyarrow.parquet as pq
 
 ROOT = Path(__file__).resolve().parents[2]
 PLAN = Path(__file__).with_name("false-class-control-plan.json")
-INDEX = ROOT / "discSSD/data/index.sqlite"
+INDEX = ROOT / "volume-even/data/index.sqlite"
 
 
 def digest(path):

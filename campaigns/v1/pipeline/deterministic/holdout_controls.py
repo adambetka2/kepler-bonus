@@ -21,11 +21,11 @@ from deterministic import catalogue_controls as inputs
 PROTOCOL = "fsc-kepler-real-host-holdout-v1"
 SIGNALS = ROOT / "dump/detector-benchmark-20260921/confirmed-signals.csv"
 HOSTS = (
-    ROOT / "discPCIe/data/kepler-planets/catalogue"
+    ROOT / "volume-odd/data/kepler-planets/catalogue"
     / "kbonus-confirmed-kepler-hosts-20260904.json"
 )
 FITS = "kepler-planets/kbonus-fits"
-INDEX = ROOT / "discSSD/data/index.sqlite"
+INDEX = ROOT / "volume-even/data/index.sqlite"
 GRAPH = ROOT / "dump/todo-20260926/joint-control-components-v11/trials.csv"
 PUBLISHED = ROOT / "dump/rethink-20260929/published-candidates.csv"
 HOLDOUT_SIGNALS = 687
@@ -98,7 +98,7 @@ def index_hashes():
 
 def materialize_host(out, entry, source_id, expected_sha256):
     kic = int(entry["kic_id"])
-    path = ROOT / "discPCIe/data" / FITS / entry["filename"]
+    path = ROOT / "volume-odd/data" / FITS / entry["filename"]
     if str(fits.getval(path, "TPFORG")) != entry["originating_tpf"]:
         raise ValueError(f"The host extraction TPF differs from its catalogue: {kic}")
     metadata, arrays = inputs.read_product(path, kic)

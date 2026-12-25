@@ -871,9 +871,9 @@ def clock(entry, prepared, receipt):
 
 
 def contamination(entries):
-    koi_path = ROOT / "discPCIe/data/reference-catalogues/q1_q17_dr25_koi-rows.json"
+    koi_path = ROOT / "volume-odd/data/reference-catalogues/q1_q17_dr25_koi-rows.json"
     eb_path = (
-        ROOT / "discPCIe/data/reference-catalogues/kepler-eb-2016-0694ada5b64a.csv"
+        ROOT / "volume-odd/data/reference-catalogues/kepler-eb-2016-0694ada5b64a.csv"
     )
     koi, eb = defaultdict(list), defaultdict(list)
     for row in read(koi_path):

@@ -10,6 +10,8 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parent
+# The KBonus data: index.sqlite, kbonus/lc2, pixels/kepler, reference-catalogues and kepler-planets.
+DATA = ROOT / os.environ.get("KBONUS_DATA", "data")
 
 
 def read(path):
@@ -57,10 +59,6 @@ def require(condition, message):
 
 def output_directory(path, config):
     path = Path(path).resolve()
-    require(
-        not path.is_relative_to("/Volumes"),
-        "Campaign outputs must use the Mac internal disk",
-    )
     require(not path.exists(), f"Output already exists; use a new generation: {path}")
     parent = path.parent
     parent.mkdir(parents=True, exist_ok=True)

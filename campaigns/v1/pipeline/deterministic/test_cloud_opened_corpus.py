@@ -162,7 +162,7 @@ def case(tmp_path, monkeypatch, request):
         members[member] = bytes_table(metadata)
         sources[sid] = {
             "opened_cohort": cohort,
-            "volume": "discSSD",
+            "volume": "volume-even",
             "shard": 0,
             "metadata": {"member": member, **descriptor(members[member])},
             "schemas": schema_map.copy(),
@@ -324,7 +324,7 @@ def test_original_reader_exact29_arrays_four_views_metadata_and_order(
         receipt["unprovisioned_original_materialization_artifacts"]["periodic_planet"]
     ) == {"gaia-astrometry.json"}
     parquet = pq.ParquetFile(
-        case.destination / "discSSD/data/kbonus/lc2/shard-0000/qdiag.parquet"
+        case.destination / "volume-even/data/kbonus/lc2/shard-0000/qdiag.parquet"
     )
     assert parquet.num_row_groups == 3
     assert parquet.schema_arrow.field("source_id").type == pa.int64()
@@ -590,7 +590,7 @@ def test_rebound_metadata_cannot_change_original_contract(case, monkeypatch, cha
     elif change == "order":
         case.spec["source_order"].reverse()
     elif change == "volume":
-        case.spec["sources"][sid]["volume"] = "discPCIe"
+        case.spec["sources"][sid]["volume"] = "volume-odd"
     else:
         name = (
             "input-manifest.json"
@@ -643,11 +643,11 @@ def test_failure_withdraws_previous_success(case, target):
         ).write_bytes(b"x")
     else:
         names = {
-            "index": "discSSD/data/index.sqlite",
+            "index": "volume-even/data/index.sqlite",
             "metadata": f"metadata/source/{IDS[0]}.parquet",
             "delta": f"deltas/{IDS[0]}.npz",
             "manifest": "transport/periodic_planet/input-manifest.json",
-            "parquet": "discSSD/data/kbonus/lc2/shard-0000/cadence.parquet",
+            "parquet": "volume-even/data/kbonus/lc2/shard-0000/cadence.parquet",
         }
         path = case.destination / names[target]
         path.chmod(0o644)
@@ -681,7 +681,7 @@ def rebind_output(case, receipt, path):
 )
 def test_rehashed_outputs_do_not_replace_scientific_or_accounting_oracles(case, change):
     receipt = run(case)
-    folder = case.destination / "discSSD/data/kbonus/lc2/shard-0000"
+    folder = case.destination / "volume-even/data/kbonus/lc2/shard-0000"
     if change in {"flux", "source_groups", "extra_source"}:
         path = folder / "cadence.parquet"
         table = pq.read_table(path)
@@ -697,7 +697,7 @@ def test_rehashed_outputs_do_not_replace_scientific_or_accounting_oracles(case, 
         path.chmod(0o644)
         pq.write_table(table, path, row_group_size=200)
     elif change in {"index", "index_schema"}:
-        path = case.destination / "discSSD/data/index.sqlite"
+        path = case.destination / "volume-even/data/index.sqlite"
         with sqlite3.connect(path) as db:
             if change == "index":
                 db.execute(
@@ -737,7 +737,7 @@ def test_late_dependency_or_output_drift_never_leaves_success(case, monkeypatch,
         def altered(*args, **kwargs):
             result = original(*args, **kwargs)
             path = (
-                case.destination / "discSSD/data/kbonus/lc2/shard-0000/cadence.parquet"
+                case.destination / "volume-even/data/kbonus/lc2/shard-0000/cadence.parquet"
             )
             path.write_bytes(path.read_bytes() + b"x")
             return result
@@ -772,7 +772,7 @@ def test_late_dependency_or_output_drift_never_leaves_success(case, monkeypatch,
 
 def test_existing_corpus_is_not_overwritten_and_success_is_withdrawn(case):
     run(case)
-    path = case.destination / "discSSD/data/index.sqlite"
+    path = case.destination / "volume-even/data/index.sqlite"
     before = path.read_bytes()
     with pytest.raises(ValueError, match="fresh root"):
         run(case)
@@ -851,7 +851,7 @@ def test_cloud_bootstrap_accepts_only_exact_empty_managed_volume_links(
 ):
     root = case.destination.parent / "repo"
     destination = root / "dump/cloud-volumes"
-    for name in ("discSSD", "discPCIe"):
+    for name in ("volume-even", "volume-odd"):
         (destination / name).mkdir(parents=True)
         (root / name).symlink_to(destination / name)
     monkeypatch.setattr(corpus, "ROOT", root)
@@ -863,8 +863,8 @@ def test_cloud_bootstrap_accepts_only_exact_empty_managed_volume_links(
         ]
         is True
     )
-    assert (root / "discSSD").is_symlink()
-    assert (root / "discPCIe").is_symlink()
+    assert (root / "volume-even").is_symlink()
+    assert (root / "volume-odd").is_symlink()
 
 
 @pytest.mark.parametrize("bad", ["symlink", "unknown", "occupied_volume", "wrong_link"])
@@ -883,13 +883,13 @@ def test_destination_refuses_redirects_unknown_or_used_bootstrap(
     else:
         root = case.destination.parent / "repo"
         case.destination = root / "dump/cloud-volumes"
-        for name in ("discSSD", "discPCIe"):
+        for name in ("volume-even", "volume-odd"):
             (case.destination / name).mkdir(parents=True)
             (root / name).symlink_to(
                 case.destination / name if bad != "wrong_link" else outside
             )
         if bad == "occupied_volume":
-            (case.destination / "discSSD/data").mkdir()
+            (case.destination / "volume-even/data").mkdir()
         monkeypatch.setattr(corpus, "ROOT", root)
         monkeypatch.setenv("SPACELAB_EXECUTION_PROFILE", "cloud-development")
     with pytest.raises(ValueError):
@@ -1010,7 +1010,7 @@ def test_actual_closed180_metadata_matches_live_packet_and_original_lineage(tmp_
     assert spec["uncompressed_member_bytes"] == 6_715_422
     assert corpus.identity(archive) == {
         "bytes": 573075,
-        "sha256": "8385f2484b2e9b148043792f499ea531a5dba2b9411bc3306cd2eb91c8fe81fd",
+        "sha256": "d1f4758ef781b62250ee592ee7fce3fa4db2338f0c2efd5e837ef3edbfb62dbd",
     }
     root = tmp_path / "actual-metadata"
     root.mkdir()

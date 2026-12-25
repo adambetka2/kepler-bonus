@@ -101,7 +101,7 @@ def original_index_binding(declaration):
     bindings = [
         row
         for row in specification["provenance"]["original_inputs"]
-        if row["origin_path"] == "discSSD/data/index.sqlite"
+        if row["origin_path"] == "volume-even/data/index.sqlite"
     ]
     pool.require(len(bindings) == 1, "Original scanned-half index binding is absent or ambiguous")
     return bindings[0], bound_reference(POOL_SPECIFICATION, matches[0])
@@ -109,7 +109,7 @@ def original_index_binding(declaration):
 
 def location(volume, shard):
     pool.require(
-        volume in {"discSSD", "discPCIe"} and type(shard) is int and 0 <= shard <= 9999,
+        volume in {"volume-even", "volume-odd"} and type(shard) is int and 0 <= shard <= 9999,
         "Invalid indexed LC2 volume or shard",
     )
     return f"{volume}/data/kbonus/lc2/shard-{shard:04d}"
@@ -313,7 +313,7 @@ def main():
     parser.add_argument("--membership", required=True, type=Path)
     parser.add_argument("--role", required=True, choices=("development", "evaluation"))
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[2])
-    parser.add_argument("--index", type=Path, help="Defaults to ROOT/discSSD/data/index.sqlite")
+    parser.add_argument("--index", type=Path, help="Defaults to ROOT/volume-even/data/index.sqlite")
     parser.add_argument("--out", required=True, type=Path)
     args = parser.parse_args()
     output = dump_path(args.out)
@@ -323,7 +323,7 @@ def main():
         args.membership,
         args.role,
         args.root,
-        args.index or args.root / "discSSD/data/index.sqlite",
+        args.index or args.root / "volume-even/data/index.sqlite",
         output,
     )
     print(

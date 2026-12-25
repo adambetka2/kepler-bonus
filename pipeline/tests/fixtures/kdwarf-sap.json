@@ -8,7 +8,7 @@
   ],
   "cadences": 16586,
   "columns": "LC2 cadence table: time_bkjd, cadenceno, quarter, sap_stitched_flux and error, sap_quality, flatten_mask (the same rows as the PSF Flat fixture)",
-  "lc2_shard": "/Volumes/discPCIe/data/kbonus/lc2/shard-0603",
+  "lc2_shard": "$KBONUS_DATA/kbonus/lc2/shard-0603",
   "sha256": "19af801dd861e8b2353cd8d54cbaa5a20b0a4e5ec60666ec42c850de671a5d15",
   "star_share_inputs": {
     "source": "LC2 source, quarter and header tables of the same shard (photometry.star_share.lc2_quarters)",

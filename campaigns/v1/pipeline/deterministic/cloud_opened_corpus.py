@@ -24,7 +24,7 @@ from photometry import lc2
 
 SPECIFICATION = Path(__file__).with_name("cloud-opened-source-metadata.json")
 SPECIFICATION_SHA256 = (
-    "8633603564573d5ffa96932b59e296be8e6f2a76b3b452b191bc6324b7808f9c"
+    "613f4ccaff9f7aefaf9dd3d83b48a3a9a84fbf39ee90918be218014e8203236f"
 )
 COHORTS = {"periodic_planet": 100, "sparse_injection": 40, "ttv_injection": 40}
 RESERVE = 20 * 1024**3
@@ -195,7 +195,7 @@ def bootstrap_root(root):
         and root == opened.destination_path(ROOT / "dump/cloud-volumes"),
         "Only the declared cloud bootstrap may supply pre-existing empty volumes",
     )
-    for name in ("discSSD", "discPCIe"):
+    for name in ("volume-even", "volume-odd"):
         link, folder = ROOT / name, root / name
         require(
             link.is_symlink()
@@ -219,7 +219,7 @@ def begin(destination, cache):
         entries = list(root.iterdir())
         if entries:
             require(
-                {p.name for p in entries} == {"discSSD", "discPCIe"},
+                {p.name for p in entries} == {"volume-even", "volume-odd"},
                 "Corpus construction requires a fresh root; prior evidence is retained",
             )
             bootstrap_root(root)
@@ -294,7 +294,7 @@ def check_sources(spec, data):
             and "delta" in row
             and type(item["shard"]) is int
             and item["shard"] == row["metadata"]["shard"]
-            and item["volume"] == ("discSSD" if item["shard"] % 2 == 0 else "discPCIe"),
+            and item["volume"] == ("volume-even" if item["shard"] % 2 == 0 else "volume-odd"),
             "Original metadata source, role or location changed",
         )
         require(
@@ -728,7 +728,7 @@ def build_shard(root, cache, spec, data, ids, schema_map, minimum):
 
 
 def build_index(root, spec, ids):
-    path = root / "discSSD/data/index.sqlite"
+    path = root / "volume-even/data/index.sqlite"
     path.parent.mkdir(parents=True, exist_ok=True)
     with sqlite3.connect(path) as database:
         database.execute(
@@ -902,7 +902,7 @@ def expected_outputs(spec, ids):
     names.add(OWNER)
     names.update(f"deltas/{sid}.npz" for sid in spec["source_order"])
     names.update(f"transport/{cohort}/input-manifest.json" for cohort in COHORTS)
-    names.add("discSSD/data/index.sqlite")
+    names.add("volume-even/data/index.sqlite")
     for volume, shard in shard_groups(spec, ids):
         names.update(
             f"{volume}/data/kbonus/lc2/shard-{shard:04d}/{name}.parquet"
@@ -918,7 +918,7 @@ def check_output_tree(root, outputs, spec, ids):
     directories.update(
         parent.as_posix() for name in expected for parent in Path(name).parents
     )
-    directories.update({"discSSD", "discPCIe"})
+    directories.update({"volume-even", "volume-odd"})
     for path in root.rglob("*"):
         opened.guard_path(root, path)
         name = path.relative_to(root).as_posix()
@@ -971,7 +971,7 @@ def check_parquet(root, spec, data, ids):
 
 
 def check_index(root, spec, ids):
-    path = root / "discSSD/data/index.sqlite"
+    path = root / "volume-even/data/index.sqlite"
     require(
         path.stat().st_size <= 16 * 1024**2, "Corpus subset index exceeds its bound"
     )

@@ -56,7 +56,7 @@ def selected_sources(selection, expected):
 
 def indexes(root, expected):
     inputs = {}
-    for volume in ("discSSD", "discPCIe"):
+    for volume in ("volume-even", "volume-odd"):
         folder = root / volume / "data"
         manifest = folder / "index.json"
         index = folder / "index.sqlite"
@@ -75,7 +75,7 @@ def indexes(root, expected):
         len(
             {
                 inputs[str((root / v / "data/index.sqlite").resolve())]
-                for v in ("discSSD", "discPCIe")
+                for v in ("volume-even", "volume-odd")
             }
         )
         != 1
@@ -85,7 +85,7 @@ def indexes(root, expected):
 
 
 def inventory(root, ids):
-    index = root / "discSSD/data/index.sqlite"
+    index = root / "volume-even/data/index.sqlite"
     with sqlite3.connect(f"file:{index.resolve()}?mode=ro", uri=True) as database:
         locations = {
             sid: (volume, int(shard))
@@ -105,7 +105,7 @@ def inventory(root, ids):
     products = {}
     for volume, path, size, checksum, status, format_name in records:
         if (
-            volume not in {"discSSD", "discPCIe"}
+            volume not in {"volume-even", "volume-odd"}
             or status != "available"
             or format_name != "parquet"
             or not isinstance(size, int)

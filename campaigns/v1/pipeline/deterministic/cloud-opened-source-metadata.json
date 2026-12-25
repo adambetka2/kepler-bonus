@@ -188,7 +188,7 @@
   "sources": {
     "2052214955493700224": {
       "opened_cohort": "periodic_planet",
-      "volume": "discPCIe",
+      "volume": "volume-odd",
       "shard": 55,
       "metadata": {
         "member": "source/2052214955493700224.parquet",
@@ -200,14 +200,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discPCIe/data/kbonus/lc2/shard-0055/source.parquet",
+        "path": "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0055/source.parquet",
         "bytes": 11601504,
         "sha256": "2eadd18a6ea687db176aef815572e35cc66f00c7d9c99a754ff92dd469ac4b50"
       }
     },
     "2052761344047469312": {
       "opened_cohort": "periodic_planet",
-      "volume": "discPCIe",
+      "volume": "volume-odd",
       "shard": 93,
       "metadata": {
         "member": "source/2052761344047469312.parquet",
@@ -219,14 +219,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discPCIe/data/kbonus/lc2/shard-0093/source.parquet",
+        "path": "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0093/source.parquet",
         "bytes": 11599488,
         "sha256": "3c31c83331e279e0df7bb355806f667d11690c4c07bd1d87f8f8239d2633c3e2"
       }
     },
     "2052697327552095744": {
       "opened_cohort": "periodic_planet",
-      "volume": "discPCIe",
+      "volume": "volume-odd",
       "shard": 89,
       "metadata": {
         "member": "source/2052697327552095744.parquet",
@@ -238,14 +238,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discPCIe/data/kbonus/lc2/shard-0089/source.parquet",
+        "path": "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0089/source.parquet",
         "bytes": 11588517,
         "sha256": "33fc0a86f26884bbdf3c23a449cf53212a7d316312afa7683db48890e4fd16f9"
       }
     },
     "2053084085069214464": {
       "opened_cohort": "periodic_planet",
-      "volume": "discPCIe",
+      "volume": "volume-odd",
       "shard": 107,
       "metadata": {
         "member": "source/2053084085069214464.parquet",
@@ -257,14 +257,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discPCIe/data/kbonus/lc2/shard-0107/source.parquet",
+        "path": "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0107/source.parquet",
         "bytes": 11625695,
         "sha256": "edaa1088eb5473ce23748cd0b4548a299fcadc5a312a4761aac7eacccd25f708"
       }
     },
     "2052533264101172608": {
       "opened_cohort": "periodic_planet",
-      "volume": "discPCIe",
+      "volume": "volume-odd",
       "shard": 77,
       "metadata": {
         "member": "source/2052533264101172608.parquet",
@@ -276,14 +276,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discPCIe/data/kbonus/lc2/shard-0077/source.parquet",
+        "path": "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0077/source.parquet",
         "bytes": 11583515,
         "sha256": "d85325a35e6e7e425929d84be50db861c3f4f5da3a5f3865a5bc6fb9446777ce"
       }
     },
     "2052116446110970880": {
       "opened_cohort": "periodic_planet",
-      "volume": "discPCIe",
+      "volume": "volume-odd",
       "shard": 45,
       "metadata": {
         "member": "source/2052116446110970880.parquet",
@@ -295,14 +295,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discPCIe/data/kbonus/lc2/shard-0045/source.parquet",
+        "path": "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0045/source.parquet",
         "bytes": 11614614,
         "sha256": "254c51316427ba277724e6067d1620abfbf49676b00449434f2e286cf516cb71"
       }
     },
     "2052780757299939712": {
       "opened_cohort": "periodic_planet",
-      "volume": "discPCIe",
+      "volume": "volume-odd",
       "shard": 95,
       "metadata": {
         "member": "source/2052780757299939712.parquet",
@@ -314,14 +314,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discPCIe/data/kbonus/lc2/shard-0095/source.parquet",
+        "path": "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0095/source.parquet",
         "bytes": 11612507,
         "sha256": "078babbe8c6a6e14ae7804d7228d171b2427bae2b1f30717a3c62b217faa9b42"
       }
     },
     "2052126204276163456": {
       "opened_cohort": "periodic_planet",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 46,
       "metadata": {
         "member": "source/2052126204276163456.parquet",
@@ -333,14 +333,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0046/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0046/source.parquet",
         "bytes": 11602303,
         "sha256": "0fba009fd2301524c7344144e8844a8de236ee9ea14a6a5eb0ea0a44601f7d07"
       }
     },
     "2051874652336669312": {
       "opened_cohort": "periodic_planet",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 32,
       "metadata": {
         "member": "source/2051874652336669312.parquet",
@@ -352,14 +352,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0032/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0032/source.parquet",
         "bytes": 11584275,
         "sha256": "ea6e77ae59f8672602b54f77d7ed360a2c7d3246f1c6c73787fbb136af53cdd9"
       }
     },
     "2053245060443839488": {
       "opened_cohort": "periodic_planet",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 114,
       "metadata": {
         "member": "source/2053245060443839488.parquet",
@@ -371,14 +371,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0114/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0114/source.parquet",
         "bytes": 11601068,
         "sha256": "f49a5fde47919951ac6cce7c1b42ae3209c0257e9afba3985cf92d7c2a43c612"
       }
     },
     "2051947602364888576": {
       "opened_cohort": "periodic_planet",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 40,
       "metadata": {
         "member": "source/2051947602364888576.parquet",
@@ -390,14 +390,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0040/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0040/source.parquet",
         "bytes": 11584256,
         "sha256": "f15ad3113ca9ed100e537f2c4c964e8efcd52b4ce319cfaaa952f05d7f19a903"
       }
     },
     "2051859881951236352": {
       "opened_cohort": "periodic_planet",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 30,
       "metadata": {
         "member": "source/2051859881951236352.parquet",
@@ -409,14 +409,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0030/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0030/source.parquet",
         "bytes": 11586060,
         "sha256": "4586e6ac89619f8aff6094a10055d1964110225a86c779a4a35e5430846af895"
       }
     },
     "2052180423955954432": {
       "opened_cohort": "periodic_planet",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 52,
       "metadata": {
         "member": "source/2052180423955954432.parquet",
@@ -428,14 +428,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0052/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0052/source.parquet",
         "bytes": 11599576,
         "sha256": "8166f5dd25021882f7cc66a8f0a9a4fc9574a09c25a611177643142c64944b00"
       }
     },
     "2052817041179860736": {
       "opened_cohort": "periodic_planet",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 98,
       "metadata": {
         "member": "source/2052817041179860736.parquet",
@@ -447,14 +447,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0098/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0098/source.parquet",
         "bytes": 11586063,
         "sha256": "853f736852308fd2ad3f5c59aa4fc63b6079a1cda4b64946d0822b56d1f45b11"
       }
     },
     "2052755915208828160": {
       "opened_cohort": "periodic_planet",
-      "volume": "discPCIe",
+      "volume": "volume-odd",
       "shard": 93,
       "metadata": {
         "member": "source/2052755915208828160.parquet",
@@ -466,14 +466,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discPCIe/data/kbonus/lc2/shard-0093/source.parquet",
+        "path": "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0093/source.parquet",
         "bytes": 11599488,
         "sha256": "3c31c83331e279e0df7bb355806f667d11690c4c07bd1d87f8f8239d2633c3e2"
       }
     },
     "2051890427753788160": {
       "opened_cohort": "periodic_planet",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 34,
       "metadata": {
         "member": "source/2051890427753788160.parquet",
@@ -485,14 +485,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0034/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0034/source.parquet",
         "bytes": 11610752,
         "sha256": "d5a47e6736bd6c7eb162504366108010f5f6714d782766608bf0c9cfceca1e6a"
       }
     },
     "2052434892175456384": {
       "opened_cohort": "periodic_planet",
-      "volume": "discPCIe",
+      "volume": "volume-odd",
       "shard": 69,
       "metadata": {
         "member": "source/2052434892175456384.parquet",
@@ -504,14 +504,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discPCIe/data/kbonus/lc2/shard-0069/source.parquet",
+        "path": "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0069/source.parquet",
         "bytes": 11591774,
         "sha256": "960d492aa08c07313eab4d14618e16ae24a0488a9e4f4fcee841e36522a4a2a9"
       }
     },
     "2053157576246371968": {
       "opened_cohort": "periodic_planet",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 110,
       "metadata": {
         "member": "source/2053157576246371968.parquet",
@@ -523,14 +523,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0110/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0110/source.parquet",
         "bytes": 11601433,
         "sha256": "f64b6af78f8300fcdc1223ceac9777510e8f252054fd06367e28a4b9435c21fd"
       }
     },
     "2052232856917682176": {
       "opened_cohort": "periodic_planet",
-      "volume": "discPCIe",
+      "volume": "volume-odd",
       "shard": 57,
       "metadata": {
         "member": "source/2052232856917682176.parquet",
@@ -542,14 +542,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discPCIe/data/kbonus/lc2/shard-0057/source.parquet",
+        "path": "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0057/source.parquet",
         "bytes": 11590853,
         "sha256": "3fbcf022ca6b5995549fda13566d83c396a20ac8db33c3e3100761136132a9ee"
       }
     },
     "2053094977106508416": {
       "opened_cohort": "periodic_planet",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 108,
       "metadata": {
         "member": "source/2053094977106508416.parquet",
@@ -561,14 +561,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0108/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0108/source.parquet",
         "bytes": 11587508,
         "sha256": "c939c293c904bfa4016eb8f73489b863026c408fce4ae1dc6a07841257e09693"
       }
     },
     "2052569200090523136": {
       "opened_cohort": "periodic_planet",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 80,
       "metadata": {
         "member": "source/2052569200090523136.parquet",
@@ -580,14 +580,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0080/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0080/source.parquet",
         "bytes": 11584809,
         "sha256": "c32d8d36b33348f695a7b2e261d22f97b6090f7d5f075504c92c7c75763a4360"
       }
     },
     "2051086409880872576": {
       "opened_cohort": "periodic_planet",
-      "volume": "discPCIe",
+      "volume": "volume-odd",
       "shard": 5,
       "metadata": {
         "member": "source/2051086409880872576.parquet",
@@ -599,14 +599,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discPCIe/data/kbonus/lc2/shard-0005/source.parquet",
+        "path": "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0005/source.parquet",
         "bytes": 11584782,
         "sha256": "9c853c6ca6548539261057974383836efa3692d57b04a4882fbab2ab438f1595"
       }
     },
     "2052464368527577600": {
       "opened_cohort": "periodic_planet",
-      "volume": "discPCIe",
+      "volume": "volume-odd",
       "shard": 71,
       "metadata": {
         "member": "source/2052464368527577600.parquet",
@@ -618,14 +618,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discPCIe/data/kbonus/lc2/shard-0071/source.parquet",
+        "path": "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0071/source.parquet",
         "bytes": 11604072,
         "sha256": "869a676551b9efae4349c0e065594065ca89ed027539c16dd02e2b848c6ed0dc"
       }
     },
     "2052113349437381504": {
       "opened_cohort": "periodic_planet",
-      "volume": "discPCIe",
+      "volume": "volume-odd",
       "shard": 45,
       "metadata": {
         "member": "source/2052113349437381504.parquet",
@@ -637,14 +637,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discPCIe/data/kbonus/lc2/shard-0045/source.parquet",
+        "path": "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0045/source.parquet",
         "bytes": 11614614,
         "sha256": "254c51316427ba277724e6067d1620abfbf49676b00449434f2e286cf516cb71"
       }
     },
     "2052435643784237568": {
       "opened_cohort": "periodic_planet",
-      "volume": "discPCIe",
+      "volume": "volume-odd",
       "shard": 69,
       "metadata": {
         "member": "source/2052435643784237568.parquet",
@@ -656,14 +656,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discPCIe/data/kbonus/lc2/shard-0069/source.parquet",
+        "path": "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0069/source.parquet",
         "bytes": 11591774,
         "sha256": "960d492aa08c07313eab4d14618e16ae24a0488a9e4f4fcee841e36522a4a2a9"
       }
     },
     "2073274859465906176": {
       "opened_cohort": "periodic_planet",
-      "volume": "discPCIe",
+      "volume": "volume-odd",
       "shard": 137,
       "metadata": {
         "member": "source/2073274859465906176.parquet",
@@ -675,14 +675,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discPCIe/data/kbonus/lc2/shard-0137/source.parquet",
+        "path": "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0137/source.parquet",
         "bytes": 11592655,
         "sha256": "96f3ee25954ce72ecbda9bfa3ead70292441be2138689988f7733cd6b80c8456"
       }
     },
     "2053607830561249408": {
       "opened_cohort": "periodic_planet",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 124,
       "metadata": {
         "member": "source/2053607830561249408.parquet",
@@ -694,14 +694,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0124/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0124/source.parquet",
         "bytes": 11633563,
         "sha256": "c872d2dcb2343302801c92318771d1c167d5bbb78253932f43e2f056784222d0"
       }
     },
     "2052433513482689024": {
       "opened_cohort": "periodic_planet",
-      "volume": "discPCIe",
+      "volume": "volume-odd",
       "shard": 69,
       "metadata": {
         "member": "source/2052433513482689024.parquet",
@@ -713,14 +713,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discPCIe/data/kbonus/lc2/shard-0069/source.parquet",
+        "path": "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0069/source.parquet",
         "bytes": 11591774,
         "sha256": "960d492aa08c07313eab4d14618e16ae24a0488a9e4f4fcee841e36522a4a2a9"
       }
     },
     "2052354692244634624": {
       "opened_cohort": "periodic_planet",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 64,
       "metadata": {
         "member": "source/2052354692244634624.parquet",
@@ -732,14 +732,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0064/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0064/source.parquet",
         "bytes": 11589322,
         "sha256": "7a7f34baec683b605312333b48639c7b47bddfec1acf13756c5e87bb0fa4f899"
       }
     },
     "2053110679507084416": {
       "opened_cohort": "periodic_planet",
-      "volume": "discPCIe",
+      "volume": "volume-odd",
       "shard": 109,
       "metadata": {
         "member": "source/2053110679507084416.parquet",
@@ -751,14 +751,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discPCIe/data/kbonus/lc2/shard-0109/source.parquet",
+        "path": "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0109/source.parquet",
         "bytes": 11586842,
         "sha256": "70ba5c3c12b55aeb0bd2fb879643e5e42165e4c4d442b079550f1cb24fccc13a"
       }
     },
     "2053262270373085312": {
       "opened_cohort": "periodic_planet",
-      "volume": "discPCIe",
+      "volume": "volume-odd",
       "shard": 115,
       "metadata": {
         "member": "source/2053262270373085312.parquet",
@@ -770,14 +770,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discPCIe/data/kbonus/lc2/shard-0115/source.parquet",
+        "path": "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0115/source.parquet",
         "bytes": 11599576,
         "sha256": "9b8fd92d0070cbdff832b340626d778894e3d304950fea21f15776886aee23d4"
       }
     },
     "2052844254095080704": {
       "opened_cohort": "periodic_planet",
-      "volume": "discPCIe",
+      "volume": "volume-odd",
       "shard": 99,
       "metadata": {
         "member": "source/2052844254095080704.parquet",
@@ -789,14 +789,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discPCIe/data/kbonus/lc2/shard-0099/source.parquet",
+        "path": "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0099/source.parquet",
         "bytes": 11585365,
         "sha256": "89f86abde5a83be5421aad90fa8a22eab973d990a61bf946e6aeb22b09dc5428"
       }
     },
     "2051940760476271872": {
       "opened_cohort": "periodic_planet",
-      "volume": "discPCIe",
+      "volume": "volume-odd",
       "shard": 39,
       "metadata": {
         "member": "source/2051940760476271872.parquet",
@@ -808,14 +808,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discPCIe/data/kbonus/lc2/shard-0039/source.parquet",
+        "path": "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0039/source.parquet",
         "bytes": 11583605,
         "sha256": "4ba452ebdea4fd4d7ed4c5ef0956890d0e2f951f731a4a48bffbbab02ffc4301"
       }
     },
     "2052552436836457856": {
       "opened_cohort": "periodic_planet",
-      "volume": "discPCIe",
+      "volume": "volume-odd",
       "shard": 79,
       "metadata": {
         "member": "source/2052552436836457856.parquet",
@@ -827,14 +827,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discPCIe/data/kbonus/lc2/shard-0079/source.parquet",
+        "path": "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0079/source.parquet",
         "bytes": 11585933,
         "sha256": "a89b3d3e1b74c315a187523476adc84df853d7e0fc966eff1e6c43524be7fa1a"
       }
     },
     "2052416303556642176": {
       "opened_cohort": "periodic_planet",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 68,
       "metadata": {
         "member": "source/2052416303556642176.parquet",
@@ -846,14 +846,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0068/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0068/source.parquet",
         "bytes": 11591567,
         "sha256": "1e62e5a96cf5a8c595d5e27c984f5c34e513fe4dcb7e0cf6a8083ac9d5524c34"
       }
     },
     "2052370089710275968": {
       "opened_cohort": "periodic_planet",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 64,
       "metadata": {
         "member": "source/2052370089710275968.parquet",
@@ -865,14 +865,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0064/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0064/source.parquet",
         "bytes": 11589322,
         "sha256": "7a7f34baec683b605312333b48639c7b47bddfec1acf13756c5e87bb0fa4f899"
       }
     },
     "2052647441514252032": {
       "opened_cohort": "periodic_planet",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 86,
       "metadata": {
         "member": "source/2052647441514252032.parquet",
@@ -884,14 +884,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0086/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0086/source.parquet",
         "bytes": 11599532,
         "sha256": "388d601abade820f793a6668e41361f2798985ca4df873cf84e8a6f7c2f62b00"
       }
     },
     "2050240125224739456": {
       "opened_cohort": "periodic_planet",
-      "volume": "discPCIe",
+      "volume": "volume-odd",
       "shard": 1,
       "metadata": {
         "member": "source/2050240125224739456.parquet",
@@ -903,14 +903,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discPCIe/data/kbonus/lc2/shard-0001/source.parquet",
+        "path": "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0001/source.parquet",
         "bytes": 11589160,
         "sha256": "f5cc63cad4b023c60d7acb29570a350f7661cb64f76f685d2675141c1b4a61ab"
       }
     },
     "2052454408507621376": {
       "opened_cohort": "periodic_planet",
-      "volume": "discPCIe",
+      "volume": "volume-odd",
       "shard": 71,
       "metadata": {
         "member": "source/2052454408507621376.parquet",
@@ -922,14 +922,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discPCIe/data/kbonus/lc2/shard-0071/source.parquet",
+        "path": "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0071/source.parquet",
         "bytes": 11604072,
         "sha256": "869a676551b9efae4349c0e065594065ca89ed027539c16dd02e2b848c6ed0dc"
       }
     },
     "2052136817148218880": {
       "opened_cohort": "periodic_planet",
-      "volume": "discPCIe",
+      "volume": "volume-odd",
       "shard": 47,
       "metadata": {
         "member": "source/2052136817148218880.parquet",
@@ -941,14 +941,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discPCIe/data/kbonus/lc2/shard-0047/source.parquet",
+        "path": "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0047/source.parquet",
         "bytes": 11588085,
         "sha256": "dfb04ecd3bdbe5dfbfd673b355acab0e54380ed88a4443a9138b2ccfe639ca66"
       }
     },
     "2073483633547454208": {
       "opened_cohort": "periodic_planet",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 146,
       "metadata": {
         "member": "source/2073483633547454208.parquet",
@@ -960,14 +960,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0146/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0146/source.parquet",
         "bytes": 11592187,
         "sha256": "dc4510a047dc09a91465b43c30e07768de0c71f05728b6858627154e922765fc"
       }
     },
     "2052140119982132992": {
       "opened_cohort": "periodic_planet",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 48,
       "metadata": {
         "member": "source/2052140119982132992.parquet",
@@ -979,14 +979,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0048/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0048/source.parquet",
         "bytes": 11603076,
         "sha256": "d00fef0ffb6c3101d5dbfabc4d58b525f33601358ef84c90c08e1ca4551a9c4e"
       }
     },
     "2053065462087096960": {
       "opened_cohort": "periodic_planet",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 106,
       "metadata": {
         "member": "source/2053065462087096960.parquet",
@@ -998,14 +998,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0106/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0106/source.parquet",
         "bytes": 11588216,
         "sha256": "1f4b5739a35c9a14e9f0e0eccdd1b264207c7c8720655a6ecde22d98a8f913c0"
       }
     },
     "2073536818112796160": {
       "opened_cohort": "periodic_planet",
-      "volume": "discPCIe",
+      "volume": "volume-odd",
       "shard": 147,
       "metadata": {
         "member": "source/2073536818112796160.parquet",
@@ -1017,14 +1017,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discPCIe/data/kbonus/lc2/shard-0147/source.parquet",
+        "path": "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0147/source.parquet",
         "bytes": 11593798,
         "sha256": "bf152b5ed17bb06752d9822ee1fab98297425bba5df4d57b859991929979bb26"
       }
     },
     "2051908359243656704": {
       "opened_cohort": "periodic_planet",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 36,
       "metadata": {
         "member": "source/2051908359243656704.parquet",
@@ -1036,14 +1036,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0036/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0036/source.parquet",
         "bytes": 11598827,
         "sha256": "113d72426eba72f248710789f9bc8cc66f81a9189a8864a161c5cc493bbc7b38"
       }
     },
     "2073227924063238016": {
       "opened_cohort": "periodic_planet",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 134,
       "metadata": {
         "member": "source/2073227924063238016.parquet",
@@ -1055,14 +1055,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0134/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0134/source.parquet",
         "bytes": 11592466,
         "sha256": "a35c25ee775db35481ee24471753354361ca70456a00fc87e5bb62f2727098fd"
       }
     },
     "2052608821160164224": {
       "opened_cohort": "periodic_planet",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 82,
       "metadata": {
         "member": "source/2052608821160164224.parquet",
@@ -1074,14 +1074,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0082/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0082/source.parquet",
         "bytes": 11586393,
         "sha256": "74f3df145ed02e23d7982fcf95b024714725a45df7ea8c6415c0cb9a1867589a"
       }
     },
     "2052472069407111168": {
       "opened_cohort": "periodic_planet",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 72,
       "metadata": {
         "member": "source/2052472069407111168.parquet",
@@ -1093,14 +1093,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0072/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0072/source.parquet",
         "bytes": 11614747,
         "sha256": "6b29c9bff1adad0454ae18d845591e09f252e8789b22f6d47d216547acd12f4a"
       }
     },
     "2053174962278506624": {
       "opened_cohort": "periodic_planet",
-      "volume": "discPCIe",
+      "volume": "volume-odd",
       "shard": 111,
       "metadata": {
         "member": "source/2053174962278506624.parquet",
@@ -1112,14 +1112,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discPCIe/data/kbonus/lc2/shard-0111/source.parquet",
+        "path": "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0111/source.parquet",
         "bytes": 11589642,
         "sha256": "36fcd928d484cf3f666c5ae2236d1d491b737bcf12046cf8169dd8a21ae1b557"
       }
     },
     "2051015761956049664": {
       "opened_cohort": "periodic_planet",
-      "volume": "discPCIe",
+      "volume": "volume-odd",
       "shard": 3,
       "metadata": {
         "member": "source/2051015761956049664.parquet",
@@ -1131,14 +1131,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discPCIe/data/kbonus/lc2/shard-0003/source.parquet",
+        "path": "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0003/source.parquet",
         "bytes": 11585744,
         "sha256": "dbb2a90fb94845770ba962284748641bb0e692e3492d2bd1d9b0e0e3915f33c6"
       }
     },
     "2052766223130559872": {
       "opened_cohort": "periodic_planet",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 94,
       "metadata": {
         "member": "source/2052766223130559872.parquet",
@@ -1150,14 +1150,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0094/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0094/source.parquet",
         "bytes": 11620289,
         "sha256": "ae421e59c09f59be40b77cbbe082258d97387b5501c6c33b8079a567fd122d07"
       }
     },
     "2073479407305584000": {
       "opened_cohort": "periodic_planet",
-      "volume": "discPCIe",
+      "volume": "volume-odd",
       "shard": 145,
       "metadata": {
         "member": "source/2073479407305584000.parquet",
@@ -1169,14 +1169,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discPCIe/data/kbonus/lc2/shard-0145/source.parquet",
+        "path": "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0145/source.parquet",
         "bytes": 11588354,
         "sha256": "4d7bfee64a121927c220f35a6d45efacd79457b17bf389f50c351e6243250d7e"
       }
     },
     "2052701283218065280": {
       "opened_cohort": "periodic_planet",
-      "volume": "discPCIe",
+      "volume": "volume-odd",
       "shard": 89,
       "metadata": {
         "member": "source/2052701283218065280.parquet",
@@ -1188,14 +1188,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discPCIe/data/kbonus/lc2/shard-0089/source.parquet",
+        "path": "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0089/source.parquet",
         "bytes": 11588517,
         "sha256": "33fc0a86f26884bbdf3c23a449cf53212a7d316312afa7683db48890e4fd16f9"
       }
     },
     "2053639716398963328": {
       "opened_cohort": "periodic_planet",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 126,
       "metadata": {
         "member": "source/2053639716398963328.parquet",
@@ -1207,14 +1207,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0126/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0126/source.parquet",
         "bytes": 11602858,
         "sha256": "9fcee83e0ed86c7ca4ed7f3584d17e36b4601e71d8cefacec27e5fea33f8261a"
       }
     },
     "2051937157005239296": {
       "opened_cohort": "periodic_planet",
-      "volume": "discPCIe",
+      "volume": "volume-odd",
       "shard": 39,
       "metadata": {
         "member": "source/2051937157005239296.parquet",
@@ -1226,14 +1226,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discPCIe/data/kbonus/lc2/shard-0039/source.parquet",
+        "path": "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0039/source.parquet",
         "bytes": 11583605,
         "sha256": "4ba452ebdea4fd4d7ed4c5ef0956890d0e2f951f731a4a48bffbbab02ffc4301"
       }
     },
     "2051742302926891008": {
       "opened_cohort": "periodic_planet",
-      "volume": "discPCIe",
+      "volume": "volume-odd",
       "shard": 21,
       "metadata": {
         "member": "source/2051742302926891008.parquet",
@@ -1245,14 +1245,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discPCIe/data/kbonus/lc2/shard-0021/source.parquet",
+        "path": "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0021/source.parquet",
         "bytes": 11589624,
         "sha256": "b63445dbccf0d6c1a5086f7c1a023dfdda0d5208d5270da5f2bf02df1be8546e"
       }
     },
     "2051296485319358848": {
       "opened_cohort": "periodic_planet",
-      "volume": "discPCIe",
+      "volume": "volume-odd",
       "shard": 13,
       "metadata": {
         "member": "source/2051296485319358848.parquet",
@@ -1264,14 +1264,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discPCIe/data/kbonus/lc2/shard-0013/source.parquet",
+        "path": "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0013/source.parquet",
         "bytes": 11582571,
         "sha256": "55683f8019faee229632eecb8d36bf0cca472948d5ccecc056d1fb386450485a"
       }
     },
     "2053233996608148992": {
       "opened_cohort": "periodic_planet",
-      "volume": "discPCIe",
+      "volume": "volume-odd",
       "shard": 113,
       "metadata": {
         "member": "source/2053233996608148992.parquet",
@@ -1283,14 +1283,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discPCIe/data/kbonus/lc2/shard-0113/source.parquet",
+        "path": "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0113/source.parquet",
         "bytes": 11588275,
         "sha256": "97b15d7396de644f64a574b4038517dccf539f762d9c01516f68771a4c1d3b1b"
       }
     },
     "2052817900173284224": {
       "opened_cohort": "periodic_planet",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 98,
       "metadata": {
         "member": "source/2052817900173284224.parquet",
@@ -1302,14 +1302,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0098/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0098/source.parquet",
         "bytes": 11586063,
         "sha256": "853f736852308fd2ad3f5c59aa4fc63b6079a1cda4b64946d0822b56d1f45b11"
       }
     },
     "2051829714091256960": {
       "opened_cohort": "periodic_planet",
-      "volume": "discPCIe",
+      "volume": "volume-odd",
       "shard": 27,
       "metadata": {
         "member": "source/2051829714091256960.parquet",
@@ -1321,14 +1321,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discPCIe/data/kbonus/lc2/shard-0027/source.parquet",
+        "path": "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0027/source.parquet",
         "bytes": 11593084,
         "sha256": "ae06ed14edba24cf91adea23189a80b4e54c8b93fda264a2d9c0f361628f4ca9"
       }
     },
     "2053196956812145152": {
       "opened_cohort": "periodic_planet",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 112,
       "metadata": {
         "member": "source/2053196956812145152.parquet",
@@ -1340,14 +1340,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0112/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0112/source.parquet",
         "bytes": 11626146,
         "sha256": "8b179a411b9f3488beabbcf6706b306591626ed136784416a283cf52b9506aff"
       }
     },
     "2052735191987631872": {
       "opened_cohort": "periodic_planet",
-      "volume": "discPCIe",
+      "volume": "volume-odd",
       "shard": 91,
       "metadata": {
         "member": "source/2052735191987631872.parquet",
@@ -1359,14 +1359,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discPCIe/data/kbonus/lc2/shard-0091/source.parquet",
+        "path": "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0091/source.parquet",
         "bytes": 11612708,
         "sha256": "384dcf6fcb0e31a00ca405f4a5e73fed5c0f728734f47d2cc4bb3b5fa45919d7"
       }
     },
     "2052176369506852224": {
       "opened_cohort": "periodic_planet",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 52,
       "metadata": {
         "member": "source/2052176369506852224.parquet",
@@ -1378,14 +1378,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0052/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0052/source.parquet",
         "bytes": 11599576,
         "sha256": "8166f5dd25021882f7cc66a8f0a9a4fc9574a09c25a611177643142c64944b00"
       }
     },
     "2051850089425570816": {
       "opened_cohort": "periodic_planet",
-      "volume": "discPCIe",
+      "volume": "volume-odd",
       "shard": 29,
       "metadata": {
         "member": "source/2051850089425570816.parquet",
@@ -1397,14 +1397,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discPCIe/data/kbonus/lc2/shard-0029/source.parquet",
+        "path": "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0029/source.parquet",
         "bytes": 11600831,
         "sha256": "d3c90266026acf337da606dbceb3d2abb427f86cd06bc1887302c0070debb8cd"
       }
     },
     "2052156543936928640": {
       "opened_cohort": "periodic_planet",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 50,
       "metadata": {
         "member": "source/2052156543936928640.parquet",
@@ -1416,14 +1416,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0050/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0050/source.parquet",
         "bytes": 11602549,
         "sha256": "6f744548ccc24fd362114d29f8a3403316ca83ef07b3a25b43aa703df52bd60d"
       }
     },
     "2052979940703514624": {
       "opened_cohort": "periodic_planet",
-      "volume": "discPCIe",
+      "volume": "volume-odd",
       "shard": 105,
       "metadata": {
         "member": "source/2052979940703514624.parquet",
@@ -1435,14 +1435,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discPCIe/data/kbonus/lc2/shard-0105/source.parquet",
+        "path": "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0105/source.parquet",
         "bytes": 11600318,
         "sha256": "3c5fd504824ddc14692245b271da230ca1598f5a4d86d7e55ea549307b62bed3"
       }
     },
     "2052436197845486976": {
       "opened_cohort": "periodic_planet",
-      "volume": "discPCIe",
+      "volume": "volume-odd",
       "shard": 69,
       "metadata": {
         "member": "source/2052436197845486976.parquet",
@@ -1454,14 +1454,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discPCIe/data/kbonus/lc2/shard-0069/source.parquet",
+        "path": "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0069/source.parquet",
         "bytes": 11591774,
         "sha256": "960d492aa08c07313eab4d14618e16ae24a0488a9e4f4fcee841e36522a4a2a9"
       }
     },
     "2052159911191277824": {
       "opened_cohort": "periodic_planet",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 50,
       "metadata": {
         "member": "source/2052159911191277824.parquet",
@@ -1473,14 +1473,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0050/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0050/source.parquet",
         "bytes": 11602549,
         "sha256": "6f744548ccc24fd362114d29f8a3403316ca83ef07b3a25b43aa703df52bd60d"
       }
     },
     "2053284264902571904": {
       "opened_cohort": "periodic_planet",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 116,
       "metadata": {
         "member": "source/2053284264902571904.parquet",
@@ -1492,14 +1492,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0116/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0116/source.parquet",
         "bytes": 11590792,
         "sha256": "caf82896c47385d3af95abe375be5b1c2b8b4b051b226ef2c4f370be4d77b4b9"
       }
     },
     "2051796380859488384": {
       "opened_cohort": "periodic_planet",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 24,
       "metadata": {
         "member": "source/2051796380859488384.parquet",
@@ -1511,14 +1511,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0024/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0024/source.parquet",
         "bytes": 11598468,
         "sha256": "04d940c01a5baed4c7ea23af6ebd5d33dfca468418f94bce7cf72d8eca169e64"
       }
     },
     "2052666335073609088": {
       "opened_cohort": "periodic_planet",
-      "volume": "discPCIe",
+      "volume": "volume-odd",
       "shard": 87,
       "metadata": {
         "member": "source/2052666335073609088.parquet",
@@ -1530,14 +1530,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discPCIe/data/kbonus/lc2/shard-0087/source.parquet",
+        "path": "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0087/source.parquet",
         "bytes": 11599925,
         "sha256": "a5126b4a93bc76925753d2204b4859e1dd3c5291c79d9363d0e2585db3214d71"
       }
     },
     "2052854523360653312": {
       "opened_cohort": "periodic_planet",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 100,
       "metadata": {
         "member": "source/2052854523360653312.parquet",
@@ -1549,14 +1549,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0100/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0100/source.parquet",
         "bytes": 11621690,
         "sha256": "709a99a1a56490ce31c58d7ccabb84cb79c5f73ce9c549f3d31f8fc1d4319f3f"
       }
     },
     "2051879123404783232": {
       "opened_cohort": "periodic_planet",
-      "volume": "discPCIe",
+      "volume": "volume-odd",
       "shard": 33,
       "metadata": {
         "member": "source/2051879123404783232.parquet",
@@ -1568,14 +1568,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discPCIe/data/kbonus/lc2/shard-0033/source.parquet",
+        "path": "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0033/source.parquet",
         "bytes": 11598062,
         "sha256": "5721812f48f6c9a1babec71b7ee82f674f8479303f29394ef1b060d52987dc47"
       }
     },
     "2073446215797082240": {
       "opened_cohort": "periodic_planet",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 142,
       "metadata": {
         "member": "source/2073446215797082240.parquet",
@@ -1587,14 +1587,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0142/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0142/source.parquet",
         "bytes": 11589107,
         "sha256": "2a4bad4bb134c8261c18e708f4aef3bef8f9020ba635cb488a774057bd6234a1"
       }
     },
     "2052420323646166016": {
       "opened_cohort": "periodic_planet",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 68,
       "metadata": {
         "member": "source/2052420323646166016.parquet",
@@ -1606,14 +1606,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0068/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0068/source.parquet",
         "bytes": 11591567,
         "sha256": "1e62e5a96cf5a8c595d5e27c984f5c34e513fe4dcb7e0cf6a8083ac9d5524c34"
       }
     },
     "2052988427557465088": {
       "opened_cohort": "periodic_planet",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 106,
       "metadata": {
         "member": "source/2052988427557465088.parquet",
@@ -1625,14 +1625,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0106/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0106/source.parquet",
         "bytes": 11588216,
         "sha256": "1f4b5739a35c9a14e9f0e0eccdd1b264207c7c8720655a6ecde22d98a8f913c0"
       }
     },
     "2052788728759424000": {
       "opened_cohort": "periodic_planet",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 96,
       "metadata": {
         "member": "source/2052788728759424000.parquet",
@@ -1644,14 +1644,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0096/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0096/source.parquet",
         "bytes": 11610403,
         "sha256": "465e6e3cd568918d548d901a226e5687c54ce9218642bf37aa12dc813abc5e70"
       }
     },
     "2053152491005945600": {
       "opened_cohort": "periodic_planet",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 110,
       "metadata": {
         "member": "source/2053152491005945600.parquet",
@@ -1663,14 +1663,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0110/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0110/source.parquet",
         "bytes": 11601433,
         "sha256": "f64b6af78f8300fcdc1223ceac9777510e8f252054fd06367e28a4b9435c21fd"
       }
     },
     "2053453864573706240": {
       "opened_cohort": "periodic_planet",
-      "volume": "discPCIe",
+      "volume": "volume-odd",
       "shard": 119,
       "metadata": {
         "member": "source/2053453864573706240.parquet",
@@ -1682,14 +1682,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discPCIe/data/kbonus/lc2/shard-0119/source.parquet",
+        "path": "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0119/source.parquet",
         "bytes": 11626414,
         "sha256": "987264a22b54e13506d37efff71f4411708428a19e427eb8de45902924c6d934"
       }
     },
     "2051737041589505152": {
       "opened_cohort": "periodic_planet",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 20,
       "metadata": {
         "member": "source/2051737041589505152.parquet",
@@ -1701,14 +1701,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0020/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0020/source.parquet",
         "bytes": 11587204,
         "sha256": "f258f625bff5a0fe5f49791b69dac2e6264141474d301d71918904058361f913"
       }
     },
     "2051890702637146752": {
       "opened_cohort": "periodic_planet",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 34,
       "metadata": {
         "member": "source/2051890702637146752.parquet",
@@ -1720,14 +1720,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0034/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0034/source.parquet",
         "bytes": 11610752,
         "sha256": "d5a47e6736bd6c7eb162504366108010f5f6714d782766608bf0c9cfceca1e6a"
       }
     },
     "2052165202591466368": {
       "opened_cohort": "periodic_planet",
-      "volume": "discPCIe",
+      "volume": "volume-odd",
       "shard": 51,
       "metadata": {
         "member": "source/2052165202591466368.parquet",
@@ -1739,14 +1739,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discPCIe/data/kbonus/lc2/shard-0051/source.parquet",
+        "path": "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0051/source.parquet",
         "bytes": 11627114,
         "sha256": "d3f5082ada0b54c445d67117d0b1611c8fa306b38cd5913bff049e8142177e86"
       }
     },
     "2052801304419723520": {
       "opened_cohort": "periodic_planet",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 96,
       "metadata": {
         "member": "source/2052801304419723520.parquet",
@@ -1758,14 +1758,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0096/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0096/source.parquet",
         "bytes": 11610403,
         "sha256": "465e6e3cd568918d548d901a226e5687c54ce9218642bf37aa12dc813abc5e70"
       }
     },
     "2051102799476249856": {
       "opened_cohort": "periodic_planet",
-      "volume": "discPCIe",
+      "volume": "volume-odd",
       "shard": 5,
       "metadata": {
         "member": "source/2051102799476249856.parquet",
@@ -1777,14 +1777,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discPCIe/data/kbonus/lc2/shard-0005/source.parquet",
+        "path": "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0005/source.parquet",
         "bytes": 11584782,
         "sha256": "9c853c6ca6548539261057974383836efa3692d57b04a4882fbab2ab438f1595"
       }
     },
     "2053529108101273728": {
       "opened_cohort": "periodic_planet",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 120,
       "metadata": {
         "member": "source/2053529108101273728.parquet",
@@ -1796,14 +1796,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0120/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0120/source.parquet",
         "bytes": 11585498,
         "sha256": "0840b076febafe06354be79e8e48af47bfd428bdb388f0b95bdd8e2939fe7337"
       }
     },
     "2052865552838237696": {
       "opened_cohort": "periodic_planet",
-      "volume": "discPCIe",
+      "volume": "volume-odd",
       "shard": 101,
       "metadata": {
         "member": "source/2052865552838237696.parquet",
@@ -1815,14 +1815,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discPCIe/data/kbonus/lc2/shard-0101/source.parquet",
+        "path": "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0101/source.parquet",
         "bytes": 11598415,
         "sha256": "d210185620e41ec443682a73aede902bc4f68558b9c165c9e04916fc9bab7eda"
       }
     },
     "2052979214845639808": {
       "opened_cohort": "periodic_planet",
-      "volume": "discPCIe",
+      "volume": "volume-odd",
       "shard": 105,
       "metadata": {
         "member": "source/2052979214845639808.parquet",
@@ -1834,14 +1834,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discPCIe/data/kbonus/lc2/shard-0105/source.parquet",
+        "path": "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0105/source.parquet",
         "bytes": 11600318,
         "sha256": "3c5fd504824ddc14692245b271da230ca1598f5a4d86d7e55ea549307b62bed3"
       }
     },
     "2052654515320109312": {
       "opened_cohort": "periodic_planet",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 86,
       "metadata": {
         "member": "source/2052654515320109312.parquet",
@@ -1853,14 +1853,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0086/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0086/source.parquet",
         "bytes": 11599532,
         "sha256": "388d601abade820f793a6668e41361f2798985ca4df873cf84e8a6f7c2f62b00"
       }
     },
     "2073288057915523072": {
       "opened_cohort": "periodic_planet",
-      "volume": "discPCIe",
+      "volume": "volume-odd",
       "shard": 139,
       "metadata": {
         "member": "source/2073288057915523072.parquet",
@@ -1872,14 +1872,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discPCIe/data/kbonus/lc2/shard-0139/source.parquet",
+        "path": "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0139/source.parquet",
         "bytes": 11598284,
         "sha256": "827144139c9f10c758c1c9937a53d3153dd328aaddfd7268921e5ef946536c7a"
       }
     },
     "2052475707242912384": {
       "opened_cohort": "periodic_planet",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 72,
       "metadata": {
         "member": "source/2052475707242912384.parquet",
@@ -1891,14 +1891,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0072/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0072/source.parquet",
         "bytes": 11614747,
         "sha256": "6b29c9bff1adad0454ae18d845591e09f252e8789b22f6d47d216547acd12f4a"
       }
     },
     "2052123867824984448": {
       "opened_cohort": "periodic_planet",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 46,
       "metadata": {
         "member": "source/2052123867824984448.parquet",
@@ -1910,14 +1910,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0046/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0046/source.parquet",
         "bytes": 11602303,
         "sha256": "0fba009fd2301524c7344144e8844a8de236ee9ea14a6a5eb0ea0a44601f7d07"
       }
     },
     "2052883351180289152": {
       "opened_cohort": "periodic_planet",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 102,
       "metadata": {
         "member": "source/2052883351180289152.parquet",
@@ -1929,14 +1929,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0102/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0102/source.parquet",
         "bytes": 11583392,
         "sha256": "bafe8b2e6446439040dd6a30e62bbf4680a82dbd1299d1af67730b1cc3ea7e23"
       }
     },
     "2052402868898427008": {
       "opened_cohort": "periodic_planet",
-      "volume": "discPCIe",
+      "volume": "volume-odd",
       "shard": 67,
       "metadata": {
         "member": "source/2052402868898427008.parquet",
@@ -1948,14 +1948,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discPCIe/data/kbonus/lc2/shard-0067/source.parquet",
+        "path": "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0067/source.parquet",
         "bytes": 11614572,
         "sha256": "76725371424a0e6cbc3687c5cbee3cbb1225cd568ed65f9a172768b96cc90e03"
       }
     },
     "2052498079735541504": {
       "opened_cohort": "periodic_planet",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 74,
       "metadata": {
         "member": "source/2052498079735541504.parquet",
@@ -1967,14 +1967,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0074/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0074/source.parquet",
         "bytes": 11601720,
         "sha256": "d5b026084810c58c52a6c3265f1fd639ba01d2cba41a3e3758137a7ca8b78529"
       }
     },
     "2052460524535278592": {
       "opened_cohort": "periodic_planet",
-      "volume": "discPCIe",
+      "volume": "volume-odd",
       "shard": 71,
       "metadata": {
         "member": "source/2052460524535278592.parquet",
@@ -1986,14 +1986,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discPCIe/data/kbonus/lc2/shard-0071/source.parquet",
+        "path": "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0071/source.parquet",
         "bytes": 11604072,
         "sha256": "869a676551b9efae4349c0e065594065ca89ed027539c16dd02e2b848c6ed0dc"
       }
     },
     "2051741306488384000": {
       "opened_cohort": "periodic_planet",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 20,
       "metadata": {
         "member": "source/2051741306488384000.parquet",
@@ -2005,14 +2005,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0020/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0020/source.parquet",
         "bytes": 11587204,
         "sha256": "f258f625bff5a0fe5f49791b69dac2e6264141474d301d71918904058361f913"
       }
     },
     "2052231650021245312": {
       "opened_cohort": "periodic_planet",
-      "volume": "discPCIe",
+      "volume": "volume-odd",
       "shard": 57,
       "metadata": {
         "member": "source/2052231650021245312.parquet",
@@ -2024,14 +2024,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discPCIe/data/kbonus/lc2/shard-0057/source.parquet",
+        "path": "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0057/source.parquet",
         "bytes": 11590853,
         "sha256": "3fbcf022ca6b5995549fda13566d83c396a20ac8db33c3e3100761136132a9ee"
       }
     },
     "2053247431257276544": {
       "opened_cohort": "periodic_planet",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 114,
       "metadata": {
         "member": "source/2053247431257276544.parquet",
@@ -2043,14 +2043,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0114/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0114/source.parquet",
         "bytes": 11601068,
         "sha256": "f49a5fde47919951ac6cce7c1b42ae3209c0257e9afba3985cf92d7c2a43c612"
       }
     },
     "2052125139124205184": {
       "opened_cohort": "periodic_planet",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 46,
       "metadata": {
         "member": "source/2052125139124205184.parquet",
@@ -2062,14 +2062,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0046/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0046/source.parquet",
         "bytes": 11602303,
         "sha256": "0fba009fd2301524c7344144e8844a8de236ee9ea14a6a5eb0ea0a44601f7d07"
       }
     },
     "2052196195075956864": {
       "opened_cohort": "periodic_planet",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 54,
       "metadata": {
         "member": "source/2052196195075956864.parquet",
@@ -2081,14 +2081,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0054/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0054/source.parquet",
         "bytes": 11586845,
         "sha256": "e3e82c0c451e02d0b43d7c8629300d66b0a328ffaf87015ce8f0e96856e22dba"
       }
     },
     "2079311521898851200": {
       "opened_cohort": "sparse_injection",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 404,
       "metadata": {
         "member": "source/2079311521898851200.parquet",
@@ -2100,14 +2100,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0404/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0404/source.parquet",
         "bytes": 11586904,
         "sha256": "44a81e6a77e817dd3c7fea7d5391ef0fadf30bc9721bae69dbbbd4e6d91d687d"
       }
     },
     "2053568213779232128": {
       "opened_cohort": "sparse_injection",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 122,
       "metadata": {
         "member": "source/2053568213779232128.parquet",
@@ -2119,14 +2119,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0122/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0122/source.parquet",
         "bytes": 11625513,
         "sha256": "a1a3bdef8188472cb007a895b6229c61e90b620ad49f33b62055fb303913d2b4"
       }
     },
     "2051852185369493376": {
       "opened_cohort": "sparse_injection",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 30,
       "metadata": {
         "member": "source/2051852185369493376.parquet",
@@ -2138,14 +2138,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0030/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0030/source.parquet",
         "bytes": 11586060,
         "sha256": "4586e6ac89619f8aff6094a10055d1964110225a86c779a4a35e5430846af895"
       }
     },
     "2085549120085748224": {
       "opened_cohort": "sparse_injection",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 472,
       "metadata": {
         "member": "source/2085549120085748224.parquet",
@@ -2157,14 +2157,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0472/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0472/source.parquet",
         "bytes": 11598798,
         "sha256": "2e7c2fd8ed0836503ab365989b313dd24604c96dd1f639297efcf2aafec899d6"
       }
     },
     "2052411763764501504": {
       "opened_cohort": "sparse_injection",
-      "volume": "discPCIe",
+      "volume": "volume-odd",
       "shard": 67,
       "metadata": {
         "member": "source/2052411763764501504.parquet",
@@ -2176,14 +2176,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discPCIe/data/kbonus/lc2/shard-0067/source.parquet",
+        "path": "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0067/source.parquet",
         "bytes": 11614572,
         "sha256": "76725371424a0e6cbc3687c5cbee3cbb1225cd568ed65f9a172768b96cc90e03"
       }
     },
     "2051912241892637184": {
       "opened_cohort": "sparse_injection",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 36,
       "metadata": {
         "member": "source/2051912241892637184.parquet",
@@ -2195,14 +2195,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0036/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0036/source.parquet",
         "bytes": 11598827,
         "sha256": "113d72426eba72f248710789f9bc8cc66f81a9189a8864a161c5cc493bbc7b38"
       }
     },
     "2052584082155396480": {
       "opened_cohort": "sparse_injection",
-      "volume": "discPCIe",
+      "volume": "volume-odd",
       "shard": 81,
       "metadata": {
         "member": "source/2052584082155396480.parquet",
@@ -2214,14 +2214,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discPCIe/data/kbonus/lc2/shard-0081/source.parquet",
+        "path": "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0081/source.parquet",
         "bytes": 11588434,
         "sha256": "99ba518dc4bd8a00e4e9d59fc75976f1987dbdba8db2066180e6ac211032ad13"
       }
     },
     "2102114087387662976": {
       "opened_cohort": "sparse_injection",
-      "volume": "discPCIe",
+      "volume": "volume-odd",
       "shard": 577,
       "metadata": {
         "member": "source/2102114087387662976.parquet",
@@ -2233,14 +2233,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discPCIe/data/kbonus/lc2/shard-0577/source.parquet",
+        "path": "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0577/source.parquet",
         "bytes": 11632725,
         "sha256": "b5cab3d9d301a5b2f0bcf8534b7fbacfb6bcf995ca0e4876986c9de358e44e7c"
       }
     },
     "2052599337879796096": {
       "opened_cohort": "sparse_injection",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 82,
       "metadata": {
         "member": "source/2052599337879796096.parquet",
@@ -2252,14 +2252,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0082/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0082/source.parquet",
         "bytes": 11586393,
         "sha256": "74f3df145ed02e23d7982fcf95b024714725a45df7ea8c6415c0cb9a1867589a"
       }
     },
     "2052841470954157056": {
       "opened_cohort": "sparse_injection",
-      "volume": "discPCIe",
+      "volume": "volume-odd",
       "shard": 99,
       "metadata": {
         "member": "source/2052841470954157056.parquet",
@@ -2271,14 +2271,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discPCIe/data/kbonus/lc2/shard-0099/source.parquet",
+        "path": "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0099/source.parquet",
         "bytes": 11585365,
         "sha256": "89f86abde5a83be5421aad90fa8a22eab973d990a61bf946e6aeb22b09dc5428"
       }
     },
     "2079581795603445888": {
       "opened_cohort": "sparse_injection",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 412,
       "metadata": {
         "member": "source/2079581795603445888.parquet",
@@ -2290,14 +2290,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0412/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0412/source.parquet",
         "bytes": 11585538,
         "sha256": "03f199d78e20bbde538adad26cd58d0dfca9cd8aef2fb25abea9f860105bd4a9"
       }
     },
     "2129535701224992896": {
       "opened_cohort": "sparse_injection",
-      "volume": "discPCIe",
+      "volume": "volume-odd",
       "shard": 739,
       "metadata": {
         "member": "source/2129535701224992896.parquet",
@@ -2309,14 +2309,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discPCIe/data/kbonus/lc2/shard-0739/source.parquet",
+        "path": "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0739/source.parquet",
         "bytes": 11659518,
         "sha256": "8b664b37b10e411e1da78a826bd133837895d2dbf6fe4211644e30d228970f41"
       }
     },
     "2133649489621879808": {
       "opened_cohort": "sparse_injection",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 784,
       "metadata": {
         "member": "source/2133649489621879808.parquet",
@@ -2328,14 +2328,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0784/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0784/source.parquet",
         "bytes": 11621984,
         "sha256": "92568381769babb2c355f3c248fc25a895c1770bb30412fb695667edc4f10859"
       }
     },
     "2105283124715809408": {
       "opened_cohort": "sparse_injection",
-      "volume": "discPCIe",
+      "volume": "volume-odd",
       "shard": 615,
       "metadata": {
         "member": "source/2105283124715809408.parquet",
@@ -2347,14 +2347,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discPCIe/data/kbonus/lc2/shard-0615/source.parquet",
+        "path": "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0615/source.parquet",
         "bytes": 11608233,
         "sha256": "cf1e72709cfc549a1dff4b40750608be15b992e959d1cc94553f6c8f1fb0bc24"
       }
     },
     "2101266849253934208": {
       "opened_cohort": "sparse_injection",
-      "volume": "discPCIe",
+      "volume": "volume-odd",
       "shard": 553,
       "metadata": {
         "member": "source/2101266849253934208.parquet",
@@ -2366,14 +2366,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discPCIe/data/kbonus/lc2/shard-0553/source.parquet",
+        "path": "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0553/source.parquet",
         "bytes": 11625377,
         "sha256": "b50700117954405ee5271194435ce1956e7e21975642e981273fb7503e44aab2"
       }
     },
     "2139320981053734016": {
       "opened_cohort": "sparse_injection",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 812,
       "metadata": {
         "member": "source/2139320981053734016.parquet",
@@ -2385,14 +2385,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0812/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0812/source.parquet",
         "bytes": 11620021,
         "sha256": "22363aabe43a961c271ee8173af1a16ff5ccd7ba46051085e3966d5761a33626"
       }
     },
     "2129547800152525440": {
       "opened_cohort": "sparse_injection",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 740,
       "metadata": {
         "member": "source/2129547800152525440.parquet",
@@ -2404,14 +2404,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0740/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0740/source.parquet",
         "bytes": 11619868,
         "sha256": "58f68e734fb686b08a04ad7172c258a5ae80e81c8a7747c5860f818a7e0dd9aa"
       }
     },
     "2132718722967860992": {
       "opened_cohort": "sparse_injection",
-      "volume": "discPCIe",
+      "volume": "volume-odd",
       "shard": 773,
       "metadata": {
         "member": "source/2132718722967860992.parquet",
@@ -2423,14 +2423,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discPCIe/data/kbonus/lc2/shard-0773/source.parquet",
+        "path": "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0773/source.parquet",
         "bytes": 11621455,
         "sha256": "02cf45512e29142add3597af49c6e19131ee29a107eab8a922a1ea3b4fa43ca9"
       }
     },
     "2073617705252926592": {
       "opened_cohort": "sparse_injection",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 164,
       "metadata": {
         "member": "source/2073617705252926592.parquet",
@@ -2442,14 +2442,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0164/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0164/source.parquet",
         "bytes": 11592582,
         "sha256": "dd694855934dfc68c780bc6583c117a77a4fc8bb3b46e9c3acbb934ea52f570a"
       }
     },
     "2143769429003247232": {
       "opened_cohort": "sparse_injection",
-      "volume": "discPCIe",
+      "volume": "volume-odd",
       "shard": 813,
       "metadata": {
         "member": "source/2143769429003247232.parquet",
@@ -2461,14 +2461,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discPCIe/data/kbonus/lc2/shard-0813/source.parquet",
+        "path": "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0813/source.parquet",
         "bytes": 1101478,
         "sha256": "603d387c26f1da6eafe18b64a87919a8e7d2c5ca0eb4dfe20f872b875f2ab4bf"
       }
     },
     "2075136195215955200": {
       "opened_cohort": "sparse_injection",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 216,
       "metadata": {
         "member": "source/2075136195215955200.parquet",
@@ -2480,14 +2480,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0216/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0216/source.parquet",
         "bytes": 11584051,
         "sha256": "872f3b7221a73123b722912f3b56e3eba3c579ea6619fc10d803d046c23d3d86"
       }
     },
     "2101916179588324992": {
       "opened_cohort": "sparse_injection",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 572,
       "metadata": {
         "member": "source/2101916179588324992.parquet",
@@ -2499,14 +2499,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0572/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0572/source.parquet",
         "bytes": 11597282,
         "sha256": "f09cd739d1ea48bb5e64e8975ec4343b8c58541679ad95ed0d2b00392a06248b"
       }
     },
     "2103422609306613504": {
       "opened_cohort": "sparse_injection",
-      "volume": "discPCIe",
+      "volume": "volume-odd",
       "shard": 597,
       "metadata": {
         "member": "source/2103422609306613504.parquet",
@@ -2518,14 +2518,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discPCIe/data/kbonus/lc2/shard-0597/source.parquet",
+        "path": "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0597/source.parquet",
         "bytes": 11637139,
         "sha256": "07c411d58b501cfcd6ac92e3d4e2a645f2f022e3a5a83481518475097889e410"
       }
     },
     "2052283331369180544": {
       "opened_cohort": "sparse_injection",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 60,
       "metadata": {
         "member": "source/2052283331369180544.parquet",
@@ -2537,14 +2537,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0060/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0060/source.parquet",
         "bytes": 11615300,
         "sha256": "068b3590a9ab65e916ee836998754f93474d66ccddd4ce16d9c71134bf2b2198"
       }
     },
     "2119607081162560000": {
       "opened_cohort": "sparse_injection",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 650,
       "metadata": {
         "member": "source/2119607081162560000.parquet",
@@ -2556,14 +2556,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0650/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0650/source.parquet",
         "bytes": 11654601,
         "sha256": "29ca067321297f6e16e5e9c736ab797df526079ebc064767df662884a1ef3164"
       }
     },
     "2082162594213897600": {
       "opened_cohort": "sparse_injection",
-      "volume": "discPCIe",
+      "volume": "volume-odd",
       "shard": 457,
       "metadata": {
         "member": "source/2082162594213897600.parquet",
@@ -2575,14 +2575,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discPCIe/data/kbonus/lc2/shard-0457/source.parquet",
+        "path": "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0457/source.parquet",
         "bytes": 11586659,
         "sha256": "f113ff5ba91611337cca1f6ca0ee4bcaff1e1966fe26d4320ad0c505b671bc35"
       }
     },
     "2053247117725643136": {
       "opened_cohort": "sparse_injection",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 114,
       "metadata": {
         "member": "source/2053247117725643136.parquet",
@@ -2594,14 +2594,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0114/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0114/source.parquet",
         "bytes": 11601068,
         "sha256": "f49a5fde47919951ac6cce7c1b42ae3209c0257e9afba3985cf92d7c2a43c612"
       }
     },
     "2129796873896325888": {
       "opened_cohort": "sparse_injection",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 744,
       "metadata": {
         "member": "source/2129796873896325888.parquet",
@@ -2613,14 +2613,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0744/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0744/source.parquet",
         "bytes": 11640364,
         "sha256": "0d2df1313d20b5a454c006dc3e27db68aca915833d3f779dc9df83b581d0f12c"
       }
     },
     "2053279454544678272": {
       "opened_cohort": "sparse_injection",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 116,
       "metadata": {
         "member": "source/2053279454544678272.parquet",
@@ -2632,14 +2632,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0116/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0116/source.parquet",
         "bytes": 11590792,
         "sha256": "caf82896c47385d3af95abe375be5b1c2b8b4b051b226ef2c4f370be4d77b4b9"
       }
     },
     "2129891702476102144": {
       "opened_cohort": "sparse_injection",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 746,
       "metadata": {
         "member": "source/2129891702476102144.parquet",
@@ -2651,14 +2651,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0746/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0746/source.parquet",
         "bytes": 11604347,
         "sha256": "a7566f80d8d3c2093b73687d0e5a08d45bcc2349d4e4c891137bd6a32b3a531f"
       }
     },
     "2073186799768562432": {
       "opened_cohort": "sparse_injection",
-      "volume": "discPCIe",
+      "volume": "volume-odd",
       "shard": 131,
       "metadata": {
         "member": "source/2073186799768562432.parquet",
@@ -2670,14 +2670,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discPCIe/data/kbonus/lc2/shard-0131/source.parquet",
+        "path": "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0131/source.parquet",
         "bytes": 11594012,
         "sha256": "2b50f731bbf0dbcd2c1f5d59265b579ef47968e5b019c11de6535533987fdf75"
       }
     },
     "2125715727248608768": {
       "opened_cohort": "sparse_injection",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 652,
       "metadata": {
         "member": "source/2125715727248608768.parquet",
@@ -2689,14 +2689,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0652/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0652/source.parquet",
         "bytes": 11599018,
         "sha256": "9c4be87e30cd49ee6b5986fd56b012325b1fe9c8da5fd3672e6f7ffc98d42507"
       }
     },
     "2101716996193087104": {
       "opened_cohort": "sparse_injection",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 566,
       "metadata": {
         "member": "source/2101716996193087104.parquet",
@@ -2708,14 +2708,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0566/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0566/source.parquet",
         "bytes": 11598501,
         "sha256": "8a8121dc9df30b34d0558833b1a0018d07405632b2ec10df100159fc6711c5a9"
       }
     },
     "2075092081622654208": {
       "opened_cohort": "sparse_injection",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 210,
       "metadata": {
         "member": "source/2075092081622654208.parquet",
@@ -2727,14 +2727,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0210/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0210/source.parquet",
         "bytes": 11592835,
         "sha256": "343c44b61db21ae4febf4d6e11de227be3076d22f166b26bac8fbbd910208bcc"
       }
     },
     "2105438808685188736": {
       "opened_cohort": "sparse_injection",
-      "volume": "discPCIe",
+      "volume": "volume-odd",
       "shard": 617,
       "metadata": {
         "member": "source/2105438808685188736.parquet",
@@ -2746,14 +2746,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discPCIe/data/kbonus/lc2/shard-0617/source.parquet",
+        "path": "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0617/source.parquet",
         "bytes": 11620931,
         "sha256": "4cf369c3175cbe6d9ec250a468cae3b7ceb18dc78f574c745f1512b94e9fc0f2"
       }
     },
     "2100657616736355968": {
       "opened_cohort": "sparse_injection",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 538,
       "metadata": {
         "member": "source/2100657616736355968.parquet",
@@ -2765,14 +2765,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0538/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0538/source.parquet",
         "bytes": 11621866,
         "sha256": "fa5a546367e744bcc05c95e3cce6a22259ad5766cb23099f6faad2d1ee1a0009"
       }
     },
     "2102892301101739008": {
       "opened_cohort": "sparse_injection",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 590,
       "metadata": {
         "member": "source/2102892301101739008.parquet",
@@ -2784,14 +2784,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0590/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0590/source.parquet",
         "bytes": 11609131,
         "sha256": "c1edfb57f4553f59e31fb7a83f3f81c3c58d6fd0f092da030a6384b6653d6af4"
       }
     },
     "2134814941887627904": {
       "opened_cohort": "sparse_injection",
-      "volume": "discPCIe",
+      "volume": "volume-odd",
       "shard": 789,
       "metadata": {
         "member": "source/2134814941887627904.parquet",
@@ -2803,14 +2803,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discPCIe/data/kbonus/lc2/shard-0789/source.parquet",
+        "path": "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0789/source.parquet",
         "bytes": 11609441,
         "sha256": "dc15cd49025fdec015b8e26fb69fb093fbf7fe98ac47c07d1391cce5be776f58"
       }
     },
     "2052756258806240768": {
       "opened_cohort": "sparse_injection",
-      "volume": "discPCIe",
+      "volume": "volume-odd",
       "shard": 93,
       "metadata": {
         "member": "source/2052756258806240768.parquet",
@@ -2822,14 +2822,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discPCIe/data/kbonus/lc2/shard-0093/source.parquet",
+        "path": "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0093/source.parquet",
         "bytes": 11599488,
         "sha256": "3c31c83331e279e0df7bb355806f667d11690c4c07bd1d87f8f8239d2633c3e2"
       }
     },
     "2073673879109315456": {
       "opened_cohort": "sparse_injection",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 172,
       "metadata": {
         "member": "source/2073673879109315456.parquet",
@@ -2841,14 +2841,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0172/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0172/source.parquet",
         "bytes": 11599240,
         "sha256": "6d0cd85303535e589f44ff68bd0d7471dddedd9d7aa2ba2653f01edc0e2375d0"
       }
     },
     "2052305184163296512": {
       "opened_cohort": "ttv_injection",
-      "volume": "discPCIe",
+      "volume": "volume-odd",
       "shard": 61,
       "metadata": {
         "member": "source/2052305184163296512.parquet",
@@ -2860,14 +2860,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discPCIe/data/kbonus/lc2/shard-0061/source.parquet",
+        "path": "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0061/source.parquet",
         "bytes": 11601892,
         "sha256": "7ca39d69fa0b1b8ca843cb119006c05b990903b242062408150174ad72cd9fce"
       }
     },
     "2105620911006534144": {
       "opened_cohort": "ttv_injection",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 622,
       "metadata": {
         "member": "source/2105620911006534144.parquet",
@@ -2879,14 +2879,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0622/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0622/source.parquet",
         "bytes": 11633828,
         "sha256": "491feec9b74ea55b08b5ba8ded6ee818c92aaafb4e4e798d4671360d3439b789"
       }
     },
     "2101962840120027392": {
       "opened_cohort": "ttv_injection",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 574,
       "metadata": {
         "member": "source/2101962840120027392.parquet",
@@ -2898,14 +2898,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0574/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0574/source.parquet",
         "bytes": 11588027,
         "sha256": "6a0c7ee02454caffa3953c2bc5801c9d730f8d3601a0398c466bbf7a7d3e2879"
       }
     },
     "2053369026075224704": {
       "opened_cohort": "ttv_injection",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 118,
       "metadata": {
         "member": "source/2053369026075224704.parquet",
@@ -2917,14 +2917,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0118/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0118/source.parquet",
         "bytes": 11599443,
         "sha256": "77bfab5561842397f25cd7d4aed3629f0a97c5574422eeb28c0e3bc59639f4db"
       }
     },
     "2052404037129626112": {
       "opened_cohort": "ttv_injection",
-      "volume": "discPCIe",
+      "volume": "volume-odd",
       "shard": 67,
       "metadata": {
         "member": "source/2052404037129626112.parquet",
@@ -2936,14 +2936,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discPCIe/data/kbonus/lc2/shard-0067/source.parquet",
+        "path": "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0067/source.parquet",
         "bytes": 11614572,
         "sha256": "76725371424a0e6cbc3687c5cbee3cbb1225cd568ed65f9a172768b96cc90e03"
       }
     },
     "2119404186908642176": {
       "opened_cohort": "ttv_injection",
-      "volume": "discPCIe",
+      "volume": "volume-odd",
       "shard": 649,
       "metadata": {
         "member": "source/2119404186908642176.parquet",
@@ -2955,14 +2955,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discPCIe/data/kbonus/lc2/shard-0649/source.parquet",
+        "path": "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0649/source.parquet",
         "bytes": 11653946,
         "sha256": "16187fc5c512843c585ec9fead382f449a7a150e55a072abac311275186f8b80"
       }
     },
     "2127760990678554240": {
       "opened_cohort": "ttv_injection",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 700,
       "metadata": {
         "member": "source/2127760990678554240.parquet",
@@ -2974,14 +2974,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0700/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0700/source.parquet",
         "bytes": 11657271,
         "sha256": "a0df7d7f11381e65ace79330d57e1b4731fe4d33564d483cb94eca6dcc2fe818"
       }
     },
     "2079532150082569600": {
       "opened_cohort": "ttv_injection",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 410,
       "metadata": {
         "member": "source/2079532150082569600.parquet",
@@ -2993,14 +2993,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0410/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0410/source.parquet",
         "bytes": 11600749,
         "sha256": "49a1d536345550cc958d33b291af85e44a7768ae26913cdd591477fde738d9a4"
       }
     },
     "2075128842234445184": {
       "opened_cohort": "ttv_injection",
-      "volume": "discPCIe",
+      "volume": "volume-odd",
       "shard": 215,
       "metadata": {
         "member": "source/2075128842234445184.parquet",
@@ -3012,14 +3012,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discPCIe/data/kbonus/lc2/shard-0215/source.parquet",
+        "path": "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0215/source.parquet",
         "bytes": 11588279,
         "sha256": "fe5b11425a4c6718377d937c28fe5aec5299373770e3ec19840732a15d275fa6"
       }
     },
     "2105328818872359040": {
       "opened_cohort": "ttv_injection",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 616,
       "metadata": {
         "member": "source/2105328818872359040.parquet",
@@ -3031,14 +3031,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0616/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0616/source.parquet",
         "bytes": 11610366,
         "sha256": "dbf9a36db4ceee662f8bc67d45361f345a6d463f15b87e85f427366a970c1f7d"
       }
     },
     "2106458433925599232": {
       "opened_cohort": "ttv_injection",
-      "volume": "discPCIe",
+      "volume": "volume-odd",
       "shard": 633,
       "metadata": {
         "member": "source/2106458433925599232.parquet",
@@ -3050,14 +3050,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discPCIe/data/kbonus/lc2/shard-0633/source.parquet",
+        "path": "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0633/source.parquet",
         "bytes": 11592336,
         "sha256": "7a64bc09adedd55b40f55f379253cba9cdbbf5ff8538785087750240c69403c2"
       }
     },
     "2086389009530787712": {
       "opened_cohort": "ttv_injection",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 486,
       "metadata": {
         "member": "source/2086389009530787712.parquet",
@@ -3069,14 +3069,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0486/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0486/source.parquet",
         "bytes": 11645563,
         "sha256": "9b9c939939f6463f33d8dd55533cf31f908b5846ecd335c0a1a2a74c07e3fe30"
       }
     },
     "2052416647154073728": {
       "opened_cohort": "ttv_injection",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 68,
       "metadata": {
         "member": "source/2052416647154073728.parquet",
@@ -3088,14 +3088,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0068/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0068/source.parquet",
         "bytes": 11591567,
         "sha256": "1e62e5a96cf5a8c595d5e27c984f5c34e513fe4dcb7e0cf6a8083ac9d5524c34"
       }
     },
     "2052621529972526464": {
       "opened_cohort": "ttv_injection",
-      "volume": "discPCIe",
+      "volume": "volume-odd",
       "shard": 83,
       "metadata": {
         "member": "source/2052621529972526464.parquet",
@@ -3107,14 +3107,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discPCIe/data/kbonus/lc2/shard-0083/source.parquet",
+        "path": "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0083/source.parquet",
         "bytes": 11585248,
         "sha256": "da06923bcc00fd72ae9b5a87c34715a4c9370285d27aba673a1bf2291d91d0fb"
       }
     },
     "2052221999240087936": {
       "opened_cohort": "ttv_injection",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 56,
       "metadata": {
         "member": "source/2052221999240087936.parquet",
@@ -3126,14 +3126,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0056/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0056/source.parquet",
         "bytes": 11589090,
         "sha256": "38d94c9d45fec3c3d4e06b3b9879a80920fb2405b5ba412a32b749b3a01dd218"
       }
     },
     "2080465356273889024": {
       "opened_cohort": "ttv_injection",
-      "volume": "discPCIe",
+      "volume": "volume-odd",
       "shard": 443,
       "metadata": {
         "member": "source/2080465356273889024.parquet",
@@ -3145,14 +3145,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discPCIe/data/kbonus/lc2/shard-0443/source.parquet",
+        "path": "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0443/source.parquet",
         "bytes": 11586559,
         "sha256": "5047920fe28c7a8659d426e8ec0a649419675a7162d5ad58c5f2b3d6d2f842e5"
       }
     },
     "2052298449647057920": {
       "opened_cohort": "ttv_injection",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 60,
       "metadata": {
         "member": "source/2052298449647057920.parquet",
@@ -3164,14 +3164,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0060/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0060/source.parquet",
         "bytes": 11615300,
         "sha256": "068b3590a9ab65e916ee836998754f93474d66ccddd4ce16d9c71134bf2b2198"
       }
     },
     "2126512082908427392": {
       "opened_cohort": "ttv_injection",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 674,
       "metadata": {
         "member": "source/2126512082908427392.parquet",
@@ -3183,14 +3183,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0674/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0674/source.parquet",
         "bytes": 11599121,
         "sha256": "0e6a75d777ce61dea674ad3d5371f6ce46b22a1f742196d9bb80383a48fe7850"
       }
     },
     "2128152309441470080": {
       "opened_cohort": "ttv_injection",
-      "volume": "discPCIe",
+      "volume": "volume-odd",
       "shard": 713,
       "metadata": {
         "member": "source/2128152309441470080.parquet",
@@ -3202,14 +3202,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discPCIe/data/kbonus/lc2/shard-0713/source.parquet",
+        "path": "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0713/source.parquet",
         "bytes": 11592199,
         "sha256": "bf83fdf52d2280c1aa1830f2d21ce82238cc6797f0b9abfeaf620a802ec4727e"
       }
     },
     "2133245973153099136": {
       "opened_cohort": "ttv_injection",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 780,
       "metadata": {
         "member": "source/2133245973153099136.parquet",
@@ -3221,14 +3221,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0780/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0780/source.parquet",
         "bytes": 11596682,
         "sha256": "f80eb23dcaf594ab6a3224542b8869ba1ab4b1e3f935ea763ede11c9c36a2997"
       }
     },
     "2101334911600497280": {
       "opened_cohort": "ttv_injection",
-      "volume": "discPCIe",
+      "volume": "volume-odd",
       "shard": 555,
       "metadata": {
         "member": "source/2101334911600497280.parquet",
@@ -3240,14 +3240,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discPCIe/data/kbonus/lc2/shard-0555/source.parquet",
+        "path": "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0555/source.parquet",
         "bytes": 11600811,
         "sha256": "0f4097452ef8275d61df9105c9a7a7b475dc32bd4bbe3941d6fbe005ac42d321"
       }
     },
     "2052985949355055488": {
       "opened_cohort": "ttv_injection",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 106,
       "metadata": {
         "member": "source/2052985949355055488.parquet",
@@ -3259,14 +3259,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0106/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0106/source.parquet",
         "bytes": 11588216,
         "sha256": "1f4b5739a35c9a14e9f0e0eccdd1b264207c7c8720655a6ecde22d98a8f913c0"
       }
     },
     "2127146153220486528": {
       "opened_cohort": "ttv_injection",
-      "volume": "discPCIe",
+      "volume": "volume-odd",
       "shard": 691,
       "metadata": {
         "member": "source/2127146153220486528.parquet",
@@ -3278,14 +3278,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discPCIe/data/kbonus/lc2/shard-0691/source.parquet",
+        "path": "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0691/source.parquet",
         "bytes": 11599571,
         "sha256": "21621d96f2be636802c48c986f0d00da1962340dc60a354c6ac050186e413abd"
       }
     },
     "2126563794315243776": {
       "opened_cohort": "ttv_injection",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 676,
       "metadata": {
         "member": "source/2126563794315243776.parquet",
@@ -3297,14 +3297,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0676/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0676/source.parquet",
         "bytes": 11612148,
         "sha256": "c10c51e94471fb91166aea56b5df0cfc650d166ba236b003b74a87fbc6f43fd8"
       }
     },
     "2103568981790579328": {
       "opened_cohort": "ttv_injection",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 598,
       "metadata": {
         "member": "source/2103568981790579328.parquet",
@@ -3316,14 +3316,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0598/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0598/source.parquet",
         "bytes": 11645656,
         "sha256": "c4507f611935fab5bf1d3326241c9606cf82f2ed5ec9c5f3ca8b0499eef430ac"
       }
     },
     "2073178072395337600": {
       "opened_cohort": "ttv_injection",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 130,
       "metadata": {
         "member": "source/2073178072395337600.parquet",
@@ -3335,14 +3335,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0130/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0130/source.parquet",
         "bytes": 11592955,
         "sha256": "335c288a1b12cbc5afabae75e015716da9e91316e32041ca437fb6c231236158"
       }
     },
     "2073285687083864192": {
       "opened_cohort": "ttv_injection",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 138,
       "metadata": {
         "member": "source/2073285687083864192.parquet",
@@ -3354,14 +3354,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0138/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0138/source.parquet",
         "bytes": 11590967,
         "sha256": "068dd82b72b39b92d6c66ae5c8302e5f65d5350cbe509708abb225e5cb0dd88e"
       }
     },
     "2052046249175888128": {
       "opened_cohort": "ttv_injection",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 42,
       "metadata": {
         "member": "source/2052046249175888128.parquet",
@@ -3373,14 +3373,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0042/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0042/source.parquet",
         "bytes": 11587917,
         "sha256": "81c2b968f1e94818c626e8830a26fe24407cd117d04f73fc50650b978e39fa3c"
       }
     },
     "2107193354369719552": {
       "opened_cohort": "ttv_injection",
-      "volume": "discPCIe",
+      "volume": "volume-odd",
       "shard": 639,
       "metadata": {
         "member": "source/2107193354369719552.parquet",
@@ -3392,14 +3392,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discPCIe/data/kbonus/lc2/shard-0639/source.parquet",
+        "path": "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0639/source.parquet",
         "bytes": 11652244,
         "sha256": "fccafc16866f7f6ed016a272f1bc686f9c08d26e7c9ea3d190517d94e1d1f73d"
       }
     },
     "2073541014314000896": {
       "opened_cohort": "ttv_injection",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 148,
       "metadata": {
         "member": "source/2073541014314000896.parquet",
@@ -3411,14 +3411,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0148/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0148/source.parquet",
         "bytes": 11595131,
         "sha256": "2837fd11d211a19fd6d0756d15718fa183043dc644277092c75fbcd21b20e08d"
       }
     },
     "2079294793008272128": {
       "opened_cohort": "ttv_injection",
-      "volume": "discPCIe",
+      "volume": "volume-odd",
       "shard": 403,
       "metadata": {
         "member": "source/2079294793008272128.parquet",
@@ -3430,14 +3430,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discPCIe/data/kbonus/lc2/shard-0403/source.parquet",
+        "path": "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0403/source.parquet",
         "bytes": 11587480,
         "sha256": "6574320148a82c0a7cf59bd19f3b20ce4bc8b2e25458f94579402ac0da4ccb9d"
       }
     },
     "2101163559586977920": {
       "opened_cohort": "ttv_injection",
-      "volume": "discPCIe",
+      "volume": "volume-odd",
       "shard": 549,
       "metadata": {
         "member": "source/2101163559586977920.parquet",
@@ -3449,14 +3449,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discPCIe/data/kbonus/lc2/shard-0549/source.parquet",
+        "path": "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0549/source.parquet",
         "bytes": 11610035,
         "sha256": "9c7fefdefad87da6731a181ed8d01cfc4f8fe3ab03e437b282627c2212472ab4"
       }
     },
     "2075089710801173120": {
       "opened_cohort": "ttv_injection",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 210,
       "metadata": {
         "member": "source/2075089710801173120.parquet",
@@ -3468,14 +3468,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0210/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0210/source.parquet",
         "bytes": 11592835,
         "sha256": "343c44b61db21ae4febf4d6e11de227be3076d22f166b26bac8fbbd910208bcc"
       }
     },
     "2101565538466637312": {
       "opened_cohort": "ttv_injection",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 562,
       "metadata": {
         "member": "source/2101565538466637312.parquet",
@@ -3487,14 +3487,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0562/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0562/source.parquet",
         "bytes": 11583275,
         "sha256": "59926318efad6ebaa01ecb8f26316f7a86e420294d0aa5a35e50cbb801e77965"
       }
     },
     "2086775522224630400": {
       "opened_cohort": "ttv_injection",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 504,
       "metadata": {
         "member": "source/2086775522224630400.parquet",
@@ -3506,14 +3506,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0504/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0504/source.parquet",
         "bytes": 11633733,
         "sha256": "3dccc80be74481de2c88822d792373822151b12e89ea461e1062017489bcccec"
       }
     },
     "2051314592901554176": {
       "opened_cohort": "ttv_injection",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 14,
       "metadata": {
         "member": "source/2051314592901554176.parquet",
@@ -3525,14 +3525,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0014/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0014/source.parquet",
         "bytes": 11598495,
         "sha256": "5ad13d09015f5405dbb45d94d47185cb7b28a3079a27b54a5165d66116bffb69"
       }
     },
     "2129572607883743744": {
       "opened_cohort": "ttv_injection",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 740,
       "metadata": {
         "member": "source/2129572607883743744.parquet",
@@ -3544,14 +3544,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0740/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0740/source.parquet",
         "bytes": 11619868,
         "sha256": "58f68e734fb686b08a04ad7172c258a5ae80e81c8a7747c5860f818a7e0dd9aa"
       }
     },
     "2079931891276087424": {
       "opened_cohort": "ttv_injection",
-      "volume": "discSSD",
+      "volume": "volume-even",
       "shard": 424,
       "metadata": {
         "member": "source/2079931891276087424.parquet",
@@ -3563,14 +3563,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discSSD/data/kbonus/lc2/shard-0424/source.parquet",
+        "path": "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0424/source.parquet",
         "bytes": 11608436,
         "sha256": "e313bf02e0cb875183f03024fcde61fe4c6c0ed34c6885dca4d29e9986c67213"
       }
     },
     "2052775775133572864": {
       "opened_cohort": "ttv_injection",
-      "volume": "discPCIe",
+      "volume": "volume-odd",
       "shard": 95,
       "metadata": {
         "member": "source/2052775775133572864.parquet",
@@ -3582,14 +3582,14 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discPCIe/data/kbonus/lc2/shard-0095/source.parquet",
+        "path": "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0095/source.parquet",
         "bytes": 11612507,
         "sha256": "078babbe8c6a6e14ae7804d7228d171b2427bae2b1f30717a3c62b217faa9b42"
       }
     },
     "2099709597196013184": {
       "opened_cohort": "ttv_injection",
-      "volume": "discPCIe",
+      "volume": "volume-odd",
       "shard": 523,
       "metadata": {
         "member": "source/2099709597196013184.parquet",
@@ -3601,7 +3601,7 @@
         "qdiag": "schema/65dcc87ba3070cc5425662237012bda40c67051daccd3f0ce1c53e3e25309dc9.arrow"
       },
       "original_source_table": {
-        "path": "/Volumes/discPCIe/data/kbonus/lc2/shard-0523/source.parquet",
+        "path": "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0523/source.parquet",
         "bytes": 11611621,
         "sha256": "474c3f57f96c45a99b3ac737e68a85a715f848b4c47e195ad62a699561a7748a"
       }
@@ -3622,28 +3622,28 @@
       "input-manifest.json": {
         "member": "lineage/periodic_planet/input-manifest.json",
         "original": {
-          "bytes": 1255072,
-          "path": "/Volumes/discPCIe/forgotten-stars-workspace/dump/controls-20260926/spacelab-dump/release-planet-pixels-development-v9/input-manifest.json",
-          "sha256": "f5a42fb9a72361d14afdcaa1426d3ceacdd23db2a4c394aadae652c86f729be7"
+          "bytes": 1238942,
+          "path": "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/controls-20260926/spacelab-dump/release-planet-pixels-development-v9/input-manifest.json",
+          "sha256": "0dc077ca34f1fb90399db0f5e54034a05a3d14b62233caddb959510d7c9a9f32"
         },
-        "bytes": 1255072,
-        "sha256": "f5a42fb9a72361d14afdcaa1426d3ceacdd23db2a4c394aadae652c86f729be7"
+        "bytes": 1238942,
+        "sha256": "0dc077ca34f1fb90399db0f5e54034a05a3d14b62233caddb959510d7c9a9f32"
       },
       "materialization.json": {
         "member": "lineage/periodic_planet/materialization.json",
         "original": {
           "bytes": 4830,
-          "path": "/Volumes/discPCIe/forgotten-stars-workspace/dump/controls-20260926/spacelab-dump/release-planet-pixels-development-v9/materialization.json",
-          "sha256": "d0329d15fefb1bc760484cea1a33194bafedbd94542d5acedf3a66bb6e282ce7"
+          "path": "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/controls-20260926/spacelab-dump/release-planet-pixels-development-v9/materialization.json",
+          "sha256": "3c3849b530fb3a9c398f3d142b42f734ff168d805dbbebb4ff2161151589c7ac"
         },
         "bytes": 4830,
-        "sha256": "d0329d15fefb1bc760484cea1a33194bafedbd94542d5acedf3a66bb6e282ce7"
+        "sha256": "3c3849b530fb3a9c398f3d142b42f734ff168d805dbbebb4ff2161151589c7ac"
       },
       "source-ids.json": {
         "member": "lineage/periodic_planet/source-ids.json",
         "original": {
           "bytes": 2503,
-          "path": "/Volumes/discPCIe/forgotten-stars-workspace/dump/controls-20260926/spacelab-dump/release-planet-pixels-development-v9/source-ids.json",
+          "path": "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/controls-20260926/spacelab-dump/release-planet-pixels-development-v9/source-ids.json",
           "sha256": "60355a29fb038ba6036e0e0c512de43b95645df1a82d42c734b0e38926c6271d"
         },
         "bytes": 2503,
@@ -3653,7 +3653,7 @@
         "member": "lineage/periodic_planet/truth.jsonl",
         "original": {
           "bytes": 65370,
-          "path": "/Volumes/discPCIe/forgotten-stars-workspace/dump/controls-20260926/spacelab-dump/release-planet-pixels-development-v9/truth.jsonl",
+          "path": "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/controls-20260926/spacelab-dump/release-planet-pixels-development-v9/truth.jsonl",
           "sha256": "84452289a4ffd9ea1693f12e493f57246ff89f1bc3a1ba006094cd1bd37ea409"
         },
         "bytes": 65370,
@@ -3664,28 +3664,28 @@
       "input-manifest.json": {
         "member": "lineage/sparse_injection/input-manifest.json",
         "original": {
-          "bytes": 85932,
-          "path": "/Volumes/discPCIe/forgotten-stars-workspace/dump/controls-20260926/todo-20260926/opened-sparse-pixels-v3/input-manifest.json",
-          "sha256": "539bdef89068b9c8d4ea6fd93794e7fe4a5ba09cce33153acc252773bfe1c658"
+          "bytes": 85062,
+          "path": "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/controls-20260926/todo-20260926/opened-sparse-pixels-v3/input-manifest.json",
+          "sha256": "b5d92cf0c22340f759351fed3abccb9db99e94436c8bf3fe7231df8622d56af6"
         },
-        "bytes": 85932,
-        "sha256": "539bdef89068b9c8d4ea6fd93794e7fe4a5ba09cce33153acc252773bfe1c658"
+        "bytes": 85062,
+        "sha256": "b5d92cf0c22340f759351fed3abccb9db99e94436c8bf3fe7231df8622d56af6"
       },
       "materialization.json": {
         "member": "lineage/sparse_injection/materialization.json",
         "original": {
-          "bytes": 4534,
-          "path": "/Volumes/discPCIe/forgotten-stars-workspace/dump/controls-20260926/todo-20260926/opened-sparse-pixels-v3/materialization.json",
-          "sha256": "227ea6932447f7b965c6c00d6eeb8d794b3cb32bf33c39aefedb7e90edad5e65"
+          "bytes": 4506,
+          "path": "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/controls-20260926/todo-20260926/opened-sparse-pixels-v3/materialization.json",
+          "sha256": "28c2e50790dbdc28a8d8d3cf6ea1b039a9d7f7634efcf4655016de40dcb3772f"
         },
-        "bytes": 4534,
-        "sha256": "227ea6932447f7b965c6c00d6eeb8d794b3cb32bf33c39aefedb7e90edad5e65"
+        "bytes": 4506,
+        "sha256": "28c2e50790dbdc28a8d8d3cf6ea1b039a9d7f7634efcf4655016de40dcb3772f"
       },
       "source-ids.json": {
         "member": "lineage/sparse_injection/source-ids.json",
         "original": {
           "bytes": 1003,
-          "path": "/Volumes/discPCIe/forgotten-stars-workspace/dump/controls-20260926/todo-20260926/opened-sparse-pixels-v3/source-ids.json",
+          "path": "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/controls-20260926/todo-20260926/opened-sparse-pixels-v3/source-ids.json",
           "sha256": "b0cf864c181935ccfdceae5fd32ded2be4a77c57897329259553c320cc87b3af"
         },
         "bytes": 1003,
@@ -3695,7 +3695,7 @@
         "member": "lineage/sparse_injection/truth.jsonl",
         "original": {
           "bytes": 24364,
-          "path": "/Volumes/discPCIe/forgotten-stars-workspace/dump/controls-20260926/todo-20260926/opened-sparse-pixels-v3/truth.jsonl",
+          "path": "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/controls-20260926/todo-20260926/opened-sparse-pixels-v3/truth.jsonl",
           "sha256": "8735acd1bfc3b5eed461b0ee3d9d613e849c878c566f4fe264ef046f8abb5088"
         },
         "bytes": 24364,
@@ -3706,28 +3706,28 @@
       "input-manifest.json": {
         "member": "lineage/ttv_injection/input-manifest.json",
         "original": {
-          "bytes": 546873,
-          "path": "/Volumes/discPCIe/forgotten-stars-workspace/dump/controls-20260926/todo-20260926/opened-ttv-pixels-v3/input-manifest.json",
-          "sha256": "e317c653bdcf609cdbd822ca775324de177d86dd8059234134c1ef63143cdb9d"
+          "bytes": 547161,
+          "path": "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/controls-20260926/todo-20260926/opened-ttv-pixels-v3/input-manifest.json",
+          "sha256": "3e17d10713f9ffb706bd44b4caf7aaeba82c55aae0bcf147d10330f2e681583d"
         },
-        "bytes": 546873,
-        "sha256": "e317c653bdcf609cdbd822ca775324de177d86dd8059234134c1ef63143cdb9d"
+        "bytes": 547161,
+        "sha256": "3e17d10713f9ffb706bd44b4caf7aaeba82c55aae0bcf147d10330f2e681583d"
       },
       "materialization.json": {
         "member": "lineage/ttv_injection/materialization.json",
         "original": {
-          "bytes": 4533,
-          "path": "/Volumes/discPCIe/forgotten-stars-workspace/dump/controls-20260926/todo-20260926/opened-ttv-pixels-v3/materialization.json",
-          "sha256": "aa046dd0deb4ea99addb4965ac249ef045083c245fb1154224666519e1835258"
+          "bytes": 4505,
+          "path": "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/controls-20260926/todo-20260926/opened-ttv-pixels-v3/materialization.json",
+          "sha256": "fda650177fbbe7ca69760945df1b756bdbfc2e108b6537e3e668aedc9a7a8422"
         },
-        "bytes": 4533,
-        "sha256": "aa046dd0deb4ea99addb4965ac249ef045083c245fb1154224666519e1835258"
+        "bytes": 4505,
+        "sha256": "fda650177fbbe7ca69760945df1b756bdbfc2e108b6537e3e668aedc9a7a8422"
       },
       "source-ids.json": {
         "member": "lineage/ttv_injection/source-ids.json",
         "original": {
           "bytes": 1003,
-          "path": "/Volumes/discPCIe/forgotten-stars-workspace/dump/controls-20260926/todo-20260926/opened-ttv-pixels-v3/source-ids.json",
+          "path": "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/controls-20260926/todo-20260926/opened-ttv-pixels-v3/source-ids.json",
           "sha256": "4b68704bcc09f0b73337a3ba7b39597d73b897a85913d7e9f338ebd0616a2916"
         },
         "bytes": 1003,
@@ -3737,7 +3737,7 @@
         "member": "lineage/ttv_injection/truth.jsonl",
         "original": {
           "bytes": 31635,
-          "path": "/Volumes/discPCIe/forgotten-stars-workspace/dump/controls-20260926/todo-20260926/opened-ttv-pixels-v3/truth.jsonl",
+          "path": "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/controls-20260926/todo-20260926/opened-ttv-pixels-v3/truth.jsonl",
           "sha256": "15c7986df95ca2f7f7553fe0c1a028590b4af0381f24f9022a2d5eedf84f2776"
         },
         "bytes": 31635,
@@ -3747,12 +3747,12 @@
   },
   "files": {
     "lineage/periodic_planet/input-manifest.json": {
-      "bytes": 1255072,
-      "sha256": "f5a42fb9a72361d14afdcaa1426d3ceacdd23db2a4c394aadae652c86f729be7"
+      "bytes": 1238942,
+      "sha256": "0dc077ca34f1fb90399db0f5e54034a05a3d14b62233caddb959510d7c9a9f32"
     },
     "lineage/periodic_planet/materialization.json": {
       "bytes": 4830,
-      "sha256": "d0329d15fefb1bc760484cea1a33194bafedbd94542d5acedf3a66bb6e282ce7"
+      "sha256": "3c3849b530fb3a9c398f3d142b42f734ff168d805dbbebb4ff2161151589c7ac"
     },
     "lineage/periodic_planet/source-ids.json": {
       "bytes": 2503,
@@ -3763,12 +3763,12 @@
       "sha256": "84452289a4ffd9ea1693f12e493f57246ff89f1bc3a1ba006094cd1bd37ea409"
     },
     "lineage/sparse_injection/input-manifest.json": {
-      "bytes": 85932,
-      "sha256": "539bdef89068b9c8d4ea6fd93794e7fe4a5ba09cce33153acc252773bfe1c658"
+      "bytes": 85062,
+      "sha256": "b5d92cf0c22340f759351fed3abccb9db99e94436c8bf3fe7231df8622d56af6"
     },
     "lineage/sparse_injection/materialization.json": {
-      "bytes": 4534,
-      "sha256": "227ea6932447f7b965c6c00d6eeb8d794b3cb32bf33c39aefedb7e90edad5e65"
+      "bytes": 4506,
+      "sha256": "28c2e50790dbdc28a8d8d3cf6ea1b039a9d7f7634efcf4655016de40dcb3772f"
     },
     "lineage/sparse_injection/source-ids.json": {
       "bytes": 1003,
@@ -3779,12 +3779,12 @@
       "sha256": "8735acd1bfc3b5eed461b0ee3d9d613e849c878c566f4fe264ef046f8abb5088"
     },
     "lineage/ttv_injection/input-manifest.json": {
-      "bytes": 546873,
-      "sha256": "e317c653bdcf609cdbd822ca775324de177d86dd8059234134c1ef63143cdb9d"
+      "bytes": 547161,
+      "sha256": "3e17d10713f9ffb706bd44b4caf7aaeba82c55aae0bcf147d10330f2e681583d"
     },
     "lineage/ttv_injection/materialization.json": {
-      "bytes": 4533,
-      "sha256": "aa046dd0deb4ea99addb4965ac249ef045083c245fb1154224666519e1835258"
+      "bytes": 4505,
+      "sha256": "fda650177fbbe7ca69760945df1b756bdbfc2e108b6537e3e668aedc9a7a8422"
     },
     "lineage/ttv_injection/source-ids.json": {
       "bytes": 1003,
@@ -4525,8 +4525,8 @@
   },
   "archive": {
     "path": "cloud-opened-source-metadata.tar.gz",
-    "bytes": 573075,
-    "sha256": "8385f2484b2e9b148043792f499ea531a5dba2b9411bc3306cd2eb91c8fe81fd"
+    "bytes": 572743,
+    "sha256": "d1f4758ef781b62250ee592ee7fce3fa4db2338f0c2efd5e837ef3edbfb62dbd"
   },
   "uncompressed_member_bytes": 6715422,
   "source_rows": 180,
@@ -4539,170 +4539,170 @@
   "scientific_acceptance": false,
   "automatic_pc_enabled": false,
   "dependencies": {
-    "/Users/adam/Other/spacelab/pipeline/deterministic/cloud-opened-inputs.json": "359ce7f1625a395c526c8dd12811d9b5f97ccb10dab9f41568478c39c67f0727",
-    "/Users/adam/Other/spacelab/pipeline/deterministic/cloud-opened-inputs.json.gz": "ce6eb7c8cd2a98480d937b441d8b8bc27dec2a608753d0ab3002d213e61327d2",
-    "/Users/adam/Other/spacelab/pipeline/deterministic/cloud-opened-deltas.tar.gz": "40a6295e5ce42c8a87b53a70848185fb8fed073fc4745e1db39b2bbd4d7add99",
-    "/Users/adam/Other/spacelab/pipeline/deterministic/cloud_opened.py": "20f352ef7fb5efbc652cd9173b9acfa2dbf9a084aa943a1b6a7d7b38545891ef",
-    "/Users/adam/Other/spacelab/pipeline/deterministic/cloud_public.py": "2bcb30e7c656e254cfb9ff1b386fac38adeb15264d26a896b1ff293239a14467",
-    "/Users/adam/Other/spacelab/pipeline/deterministic/catalogue_controls.py": "49af71dd5ce7efb9d664d13c7f555c1584a4daa154fc9c62bbb1810b5aa500a0",
-    "/Users/adam/Other/spacelab/pipeline/photometry/lc2.py": "5a391ba00e145c52e523cf99ae9f4d3159496c292c7b1a1b8dddcbb589632de8",
-    "/Users/adam/Other/spacelab/pipeline/deterministic/run.py": "3ffa249a51a277fdc9884960b48209ef691e7f20d5948478e978d66f4e113d3b",
-    "/Users/adam/Other/spacelab/pipeline/deterministic/cloud-joint-scope.json": "c305e1ffefdbd8d815c702b9543792d00660bbd362cdc5af781e9b18de988b4c",
-    "/Users/adam/Other/spacelab/pipeline/deterministic/cloud-joint-scope.json.gz": "04a51858ddd4b6d891bc97bed3749e8aaaebb2c8729e599814ba41cf913b8df0",
-    "/Users/adam/Other/spacelab/pipeline/deterministic/cloud-opened-truths.json": "c71702a1a0d938e9bffd6647aaa0f0b0be93ac691d47d759d31d36ece36a264e",
-    "/Volumes/discPCIe/forgotten-stars-workspace/dump/controls-20260926/spacelab-dump/release-planet-pixels-development-v9/input-manifest.json": "f5a42fb9a72361d14afdcaa1426d3ceacdd23db2a4c394aadae652c86f729be7",
-    "/Volumes/discPCIe/forgotten-stars-workspace/dump/controls-20260926/spacelab-dump/release-planet-pixels-development-v9/materialization.json": "d0329d15fefb1bc760484cea1a33194bafedbd94542d5acedf3a66bb6e282ce7",
-    "/Volumes/discPCIe/forgotten-stars-workspace/dump/controls-20260926/spacelab-dump/release-planet-pixels-development-v9/source-ids.json": "60355a29fb038ba6036e0e0c512de43b95645df1a82d42c734b0e38926c6271d",
-    "/Volumes/discPCIe/forgotten-stars-workspace/dump/controls-20260926/spacelab-dump/release-planet-pixels-development-v9/truth.jsonl": "84452289a4ffd9ea1693f12e493f57246ff89f1bc3a1ba006094cd1bd37ea409",
-    "/Volumes/discPCIe/data/kbonus/lc2/shard-0055/source.parquet": "2eadd18a6ea687db176aef815572e35cc66f00c7d9c99a754ff92dd469ac4b50",
-    "/Volumes/discPCIe/data/kbonus/lc2/shard-0093/source.parquet": "3c31c83331e279e0df7bb355806f667d11690c4c07bd1d87f8f8239d2633c3e2",
-    "/Volumes/discPCIe/data/kbonus/lc2/shard-0089/source.parquet": "33fc0a86f26884bbdf3c23a449cf53212a7d316312afa7683db48890e4fd16f9",
-    "/Volumes/discPCIe/data/kbonus/lc2/shard-0107/source.parquet": "edaa1088eb5473ce23748cd0b4548a299fcadc5a312a4761aac7eacccd25f708",
-    "/Volumes/discPCIe/data/kbonus/lc2/shard-0077/source.parquet": "d85325a35e6e7e425929d84be50db861c3f4f5da3a5f3865a5bc6fb9446777ce",
-    "/Volumes/discPCIe/data/kbonus/lc2/shard-0045/source.parquet": "254c51316427ba277724e6067d1620abfbf49676b00449434f2e286cf516cb71",
-    "/Volumes/discPCIe/data/kbonus/lc2/shard-0095/source.parquet": "078babbe8c6a6e14ae7804d7228d171b2427bae2b1f30717a3c62b217faa9b42",
-    "/Volumes/discSSD/data/kbonus/lc2/shard-0046/source.parquet": "0fba009fd2301524c7344144e8844a8de236ee9ea14a6a5eb0ea0a44601f7d07",
-    "/Volumes/discSSD/data/kbonus/lc2/shard-0032/source.parquet": "ea6e77ae59f8672602b54f77d7ed360a2c7d3246f1c6c73787fbb136af53cdd9",
-    "/Volumes/discSSD/data/kbonus/lc2/shard-0114/source.parquet": "f49a5fde47919951ac6cce7c1b42ae3209c0257e9afba3985cf92d7c2a43c612",
-    "/Volumes/discSSD/data/kbonus/lc2/shard-0040/source.parquet": "f15ad3113ca9ed100e537f2c4c964e8efcd52b4ce319cfaaa952f05d7f19a903",
-    "/Volumes/discSSD/data/kbonus/lc2/shard-0030/source.parquet": "4586e6ac89619f8aff6094a10055d1964110225a86c779a4a35e5430846af895",
-    "/Volumes/discSSD/data/kbonus/lc2/shard-0052/source.parquet": "8166f5dd25021882f7cc66a8f0a9a4fc9574a09c25a611177643142c64944b00",
-    "/Volumes/discSSD/data/kbonus/lc2/shard-0098/source.parquet": "853f736852308fd2ad3f5c59aa4fc63b6079a1cda4b64946d0822b56d1f45b11",
-    "/Volumes/discSSD/data/kbonus/lc2/shard-0034/source.parquet": "d5a47e6736bd6c7eb162504366108010f5f6714d782766608bf0c9cfceca1e6a",
-    "/Volumes/discPCIe/data/kbonus/lc2/shard-0069/source.parquet": "960d492aa08c07313eab4d14618e16ae24a0488a9e4f4fcee841e36522a4a2a9",
-    "/Volumes/discSSD/data/kbonus/lc2/shard-0110/source.parquet": "f64b6af78f8300fcdc1223ceac9777510e8f252054fd06367e28a4b9435c21fd",
-    "/Volumes/discPCIe/data/kbonus/lc2/shard-0057/source.parquet": "3fbcf022ca6b5995549fda13566d83c396a20ac8db33c3e3100761136132a9ee",
-    "/Volumes/discSSD/data/kbonus/lc2/shard-0108/source.parquet": "c939c293c904bfa4016eb8f73489b863026c408fce4ae1dc6a07841257e09693",
-    "/Volumes/discSSD/data/kbonus/lc2/shard-0080/source.parquet": "c32d8d36b33348f695a7b2e261d22f97b6090f7d5f075504c92c7c75763a4360",
-    "/Volumes/discPCIe/data/kbonus/lc2/shard-0005/source.parquet": "9c853c6ca6548539261057974383836efa3692d57b04a4882fbab2ab438f1595",
-    "/Volumes/discPCIe/data/kbonus/lc2/shard-0071/source.parquet": "869a676551b9efae4349c0e065594065ca89ed027539c16dd02e2b848c6ed0dc",
-    "/Volumes/discPCIe/data/kbonus/lc2/shard-0137/source.parquet": "96f3ee25954ce72ecbda9bfa3ead70292441be2138689988f7733cd6b80c8456",
-    "/Volumes/discSSD/data/kbonus/lc2/shard-0124/source.parquet": "c872d2dcb2343302801c92318771d1c167d5bbb78253932f43e2f056784222d0",
-    "/Volumes/discSSD/data/kbonus/lc2/shard-0064/source.parquet": "7a7f34baec683b605312333b48639c7b47bddfec1acf13756c5e87bb0fa4f899",
-    "/Volumes/discPCIe/data/kbonus/lc2/shard-0109/source.parquet": "70ba5c3c12b55aeb0bd2fb879643e5e42165e4c4d442b079550f1cb24fccc13a",
-    "/Volumes/discPCIe/data/kbonus/lc2/shard-0115/source.parquet": "9b8fd92d0070cbdff832b340626d778894e3d304950fea21f15776886aee23d4",
-    "/Volumes/discPCIe/data/kbonus/lc2/shard-0099/source.parquet": "89f86abde5a83be5421aad90fa8a22eab973d990a61bf946e6aeb22b09dc5428",
-    "/Volumes/discPCIe/data/kbonus/lc2/shard-0039/source.parquet": "4ba452ebdea4fd4d7ed4c5ef0956890d0e2f951f731a4a48bffbbab02ffc4301",
-    "/Volumes/discPCIe/data/kbonus/lc2/shard-0079/source.parquet": "a89b3d3e1b74c315a187523476adc84df853d7e0fc966eff1e6c43524be7fa1a",
-    "/Volumes/discSSD/data/kbonus/lc2/shard-0068/source.parquet": "1e62e5a96cf5a8c595d5e27c984f5c34e513fe4dcb7e0cf6a8083ac9d5524c34",
-    "/Volumes/discSSD/data/kbonus/lc2/shard-0086/source.parquet": "388d601abade820f793a6668e41361f2798985ca4df873cf84e8a6f7c2f62b00",
-    "/Volumes/discPCIe/data/kbonus/lc2/shard-0001/source.parquet": "f5cc63cad4b023c60d7acb29570a350f7661cb64f76f685d2675141c1b4a61ab",
-    "/Volumes/discPCIe/data/kbonus/lc2/shard-0047/source.parquet": "dfb04ecd3bdbe5dfbfd673b355acab0e54380ed88a4443a9138b2ccfe639ca66",
-    "/Volumes/discSSD/data/kbonus/lc2/shard-0146/source.parquet": "dc4510a047dc09a91465b43c30e07768de0c71f05728b6858627154e922765fc",
-    "/Volumes/discSSD/data/kbonus/lc2/shard-0048/source.parquet": "d00fef0ffb6c3101d5dbfabc4d58b525f33601358ef84c90c08e1ca4551a9c4e",
-    "/Volumes/discSSD/data/kbonus/lc2/shard-0106/source.parquet": "1f4b5739a35c9a14e9f0e0eccdd1b264207c7c8720655a6ecde22d98a8f913c0",
-    "/Volumes/discPCIe/data/kbonus/lc2/shard-0147/source.parquet": "bf152b5ed17bb06752d9822ee1fab98297425bba5df4d57b859991929979bb26",
-    "/Volumes/discSSD/data/kbonus/lc2/shard-0036/source.parquet": "113d72426eba72f248710789f9bc8cc66f81a9189a8864a161c5cc493bbc7b38",
-    "/Volumes/discSSD/data/kbonus/lc2/shard-0134/source.parquet": "a35c25ee775db35481ee24471753354361ca70456a00fc87e5bb62f2727098fd",
-    "/Volumes/discSSD/data/kbonus/lc2/shard-0082/source.parquet": "74f3df145ed02e23d7982fcf95b024714725a45df7ea8c6415c0cb9a1867589a",
-    "/Volumes/discSSD/data/kbonus/lc2/shard-0072/source.parquet": "6b29c9bff1adad0454ae18d845591e09f252e8789b22f6d47d216547acd12f4a",
-    "/Volumes/discPCIe/data/kbonus/lc2/shard-0111/source.parquet": "36fcd928d484cf3f666c5ae2236d1d491b737bcf12046cf8169dd8a21ae1b557",
-    "/Volumes/discPCIe/data/kbonus/lc2/shard-0003/source.parquet": "dbb2a90fb94845770ba962284748641bb0e692e3492d2bd1d9b0e0e3915f33c6",
-    "/Volumes/discSSD/data/kbonus/lc2/shard-0094/source.parquet": "ae421e59c09f59be40b77cbbe082258d97387b5501c6c33b8079a567fd122d07",
-    "/Volumes/discPCIe/data/kbonus/lc2/shard-0145/source.parquet": "4d7bfee64a121927c220f35a6d45efacd79457b17bf389f50c351e6243250d7e",
-    "/Volumes/discSSD/data/kbonus/lc2/shard-0126/source.parquet": "9fcee83e0ed86c7ca4ed7f3584d17e36b4601e71d8cefacec27e5fea33f8261a",
-    "/Volumes/discPCIe/data/kbonus/lc2/shard-0021/source.parquet": "b63445dbccf0d6c1a5086f7c1a023dfdda0d5208d5270da5f2bf02df1be8546e",
-    "/Volumes/discPCIe/data/kbonus/lc2/shard-0013/source.parquet": "55683f8019faee229632eecb8d36bf0cca472948d5ccecc056d1fb386450485a",
-    "/Volumes/discPCIe/data/kbonus/lc2/shard-0113/source.parquet": "97b15d7396de644f64a574b4038517dccf539f762d9c01516f68771a4c1d3b1b",
-    "/Volumes/discPCIe/data/kbonus/lc2/shard-0027/source.parquet": "ae06ed14edba24cf91adea23189a80b4e54c8b93fda264a2d9c0f361628f4ca9",
-    "/Volumes/discSSD/data/kbonus/lc2/shard-0112/source.parquet": "8b179a411b9f3488beabbcf6706b306591626ed136784416a283cf52b9506aff",
-    "/Volumes/discPCIe/data/kbonus/lc2/shard-0091/source.parquet": "384dcf6fcb0e31a00ca405f4a5e73fed5c0f728734f47d2cc4bb3b5fa45919d7",
-    "/Volumes/discPCIe/data/kbonus/lc2/shard-0029/source.parquet": "d3c90266026acf337da606dbceb3d2abb427f86cd06bc1887302c0070debb8cd",
-    "/Volumes/discSSD/data/kbonus/lc2/shard-0050/source.parquet": "6f744548ccc24fd362114d29f8a3403316ca83ef07b3a25b43aa703df52bd60d",
-    "/Volumes/discPCIe/data/kbonus/lc2/shard-0105/source.parquet": "3c5fd504824ddc14692245b271da230ca1598f5a4d86d7e55ea549307b62bed3",
-    "/Volumes/discSSD/data/kbonus/lc2/shard-0116/source.parquet": "caf82896c47385d3af95abe375be5b1c2b8b4b051b226ef2c4f370be4d77b4b9",
-    "/Volumes/discSSD/data/kbonus/lc2/shard-0024/source.parquet": "04d940c01a5baed4c7ea23af6ebd5d33dfca468418f94bce7cf72d8eca169e64",
-    "/Volumes/discPCIe/data/kbonus/lc2/shard-0087/source.parquet": "a5126b4a93bc76925753d2204b4859e1dd3c5291c79d9363d0e2585db3214d71",
-    "/Volumes/discSSD/data/kbonus/lc2/shard-0100/source.parquet": "709a99a1a56490ce31c58d7ccabb84cb79c5f73ce9c549f3d31f8fc1d4319f3f",
-    "/Volumes/discPCIe/data/kbonus/lc2/shard-0033/source.parquet": "5721812f48f6c9a1babec71b7ee82f674f8479303f29394ef1b060d52987dc47",
-    "/Volumes/discSSD/data/kbonus/lc2/shard-0142/source.parquet": "2a4bad4bb134c8261c18e708f4aef3bef8f9020ba635cb488a774057bd6234a1",
-    "/Volumes/discSSD/data/kbonus/lc2/shard-0096/source.parquet": "465e6e3cd568918d548d901a226e5687c54ce9218642bf37aa12dc813abc5e70",
-    "/Volumes/discPCIe/data/kbonus/lc2/shard-0119/source.parquet": "987264a22b54e13506d37efff71f4411708428a19e427eb8de45902924c6d934",
-    "/Volumes/discSSD/data/kbonus/lc2/shard-0020/source.parquet": "f258f625bff5a0fe5f49791b69dac2e6264141474d301d71918904058361f913",
-    "/Volumes/discPCIe/data/kbonus/lc2/shard-0051/source.parquet": "d3f5082ada0b54c445d67117d0b1611c8fa306b38cd5913bff049e8142177e86",
-    "/Volumes/discSSD/data/kbonus/lc2/shard-0120/source.parquet": "0840b076febafe06354be79e8e48af47bfd428bdb388f0b95bdd8e2939fe7337",
-    "/Volumes/discPCIe/data/kbonus/lc2/shard-0101/source.parquet": "d210185620e41ec443682a73aede902bc4f68558b9c165c9e04916fc9bab7eda",
-    "/Volumes/discPCIe/data/kbonus/lc2/shard-0139/source.parquet": "827144139c9f10c758c1c9937a53d3153dd328aaddfd7268921e5ef946536c7a",
-    "/Volumes/discSSD/data/kbonus/lc2/shard-0102/source.parquet": "bafe8b2e6446439040dd6a30e62bbf4680a82dbd1299d1af67730b1cc3ea7e23",
-    "/Volumes/discPCIe/data/kbonus/lc2/shard-0067/source.parquet": "76725371424a0e6cbc3687c5cbee3cbb1225cd568ed65f9a172768b96cc90e03",
-    "/Volumes/discSSD/data/kbonus/lc2/shard-0074/source.parquet": "d5b026084810c58c52a6c3265f1fd639ba01d2cba41a3e3758137a7ca8b78529",
-    "/Volumes/discSSD/data/kbonus/lc2/shard-0054/source.parquet": "e3e82c0c451e02d0b43d7c8629300d66b0a328ffaf87015ce8f0e96856e22dba",
-    "/Volumes/discPCIe/forgotten-stars-workspace/dump/controls-20260926/todo-20260926/opened-sparse-pixels-v3/input-manifest.json": "539bdef89068b9c8d4ea6fd93794e7fe4a5ba09cce33153acc252773bfe1c658",
-    "/Volumes/discPCIe/forgotten-stars-workspace/dump/controls-20260926/todo-20260926/opened-sparse-pixels-v3/materialization.json": "227ea6932447f7b965c6c00d6eeb8d794b3cb32bf33c39aefedb7e90edad5e65",
-    "/Volumes/discPCIe/forgotten-stars-workspace/dump/controls-20260926/todo-20260926/opened-sparse-pixels-v3/source-ids.json": "b0cf864c181935ccfdceae5fd32ded2be4a77c57897329259553c320cc87b3af",
-    "/Volumes/discPCIe/forgotten-stars-workspace/dump/controls-20260926/todo-20260926/opened-sparse-pixels-v3/truth.jsonl": "8735acd1bfc3b5eed461b0ee3d9d613e849c878c566f4fe264ef046f8abb5088",
-    "/Volumes/discSSD/data/kbonus/lc2/shard-0404/source.parquet": "44a81e6a77e817dd3c7fea7d5391ef0fadf30bc9721bae69dbbbd4e6d91d687d",
-    "/Volumes/discSSD/data/kbonus/lc2/shard-0122/source.parquet": "a1a3bdef8188472cb007a895b6229c61e90b620ad49f33b62055fb303913d2b4",
-    "/Volumes/discSSD/data/kbonus/lc2/shard-0472/source.parquet": "2e7c2fd8ed0836503ab365989b313dd24604c96dd1f639297efcf2aafec899d6",
-    "/Volumes/discPCIe/data/kbonus/lc2/shard-0081/source.parquet": "99ba518dc4bd8a00e4e9d59fc75976f1987dbdba8db2066180e6ac211032ad13",
-    "/Volumes/discPCIe/data/kbonus/lc2/shard-0577/source.parquet": "b5cab3d9d301a5b2f0bcf8534b7fbacfb6bcf995ca0e4876986c9de358e44e7c",
-    "/Volumes/discSSD/data/kbonus/lc2/shard-0412/source.parquet": "03f199d78e20bbde538adad26cd58d0dfca9cd8aef2fb25abea9f860105bd4a9",
-    "/Volumes/discPCIe/data/kbonus/lc2/shard-0739/source.parquet": "8b664b37b10e411e1da78a826bd133837895d2dbf6fe4211644e30d228970f41",
-    "/Volumes/discSSD/data/kbonus/lc2/shard-0784/source.parquet": "92568381769babb2c355f3c248fc25a895c1770bb30412fb695667edc4f10859",
-    "/Volumes/discPCIe/data/kbonus/lc2/shard-0615/source.parquet": "cf1e72709cfc549a1dff4b40750608be15b992e959d1cc94553f6c8f1fb0bc24",
-    "/Volumes/discPCIe/data/kbonus/lc2/shard-0553/source.parquet": "b50700117954405ee5271194435ce1956e7e21975642e981273fb7503e44aab2",
-    "/Volumes/discSSD/data/kbonus/lc2/shard-0812/source.parquet": "22363aabe43a961c271ee8173af1a16ff5ccd7ba46051085e3966d5761a33626",
-    "/Volumes/discSSD/data/kbonus/lc2/shard-0740/source.parquet": "58f68e734fb686b08a04ad7172c258a5ae80e81c8a7747c5860f818a7e0dd9aa",
-    "/Volumes/discPCIe/data/kbonus/lc2/shard-0773/source.parquet": "02cf45512e29142add3597af49c6e19131ee29a107eab8a922a1ea3b4fa43ca9",
-    "/Volumes/discSSD/data/kbonus/lc2/shard-0164/source.parquet": "dd694855934dfc68c780bc6583c117a77a4fc8bb3b46e9c3acbb934ea52f570a",
-    "/Volumes/discPCIe/data/kbonus/lc2/shard-0813/source.parquet": "603d387c26f1da6eafe18b64a87919a8e7d2c5ca0eb4dfe20f872b875f2ab4bf",
-    "/Volumes/discSSD/data/kbonus/lc2/shard-0216/source.parquet": "872f3b7221a73123b722912f3b56e3eba3c579ea6619fc10d803d046c23d3d86",
-    "/Volumes/discSSD/data/kbonus/lc2/shard-0572/source.parquet": "f09cd739d1ea48bb5e64e8975ec4343b8c58541679ad95ed0d2b00392a06248b",
-    "/Volumes/discPCIe/data/kbonus/lc2/shard-0597/source.parquet": "07c411d58b501cfcd6ac92e3d4e2a645f2f022e3a5a83481518475097889e410",
-    "/Volumes/discSSD/data/kbonus/lc2/shard-0060/source.parquet": "068b3590a9ab65e916ee836998754f93474d66ccddd4ce16d9c71134bf2b2198",
-    "/Volumes/discSSD/data/kbonus/lc2/shard-0650/source.parquet": "29ca067321297f6e16e5e9c736ab797df526079ebc064767df662884a1ef3164",
-    "/Volumes/discPCIe/data/kbonus/lc2/shard-0457/source.parquet": "f113ff5ba91611337cca1f6ca0ee4bcaff1e1966fe26d4320ad0c505b671bc35",
-    "/Volumes/discSSD/data/kbonus/lc2/shard-0744/source.parquet": "0d2df1313d20b5a454c006dc3e27db68aca915833d3f779dc9df83b581d0f12c",
-    "/Volumes/discSSD/data/kbonus/lc2/shard-0746/source.parquet": "a7566f80d8d3c2093b73687d0e5a08d45bcc2349d4e4c891137bd6a32b3a531f",
-    "/Volumes/discPCIe/data/kbonus/lc2/shard-0131/source.parquet": "2b50f731bbf0dbcd2c1f5d59265b579ef47968e5b019c11de6535533987fdf75",
-    "/Volumes/discSSD/data/kbonus/lc2/shard-0652/source.parquet": "9c4be87e30cd49ee6b5986fd56b012325b1fe9c8da5fd3672e6f7ffc98d42507",
-    "/Volumes/discSSD/data/kbonus/lc2/shard-0566/source.parquet": "8a8121dc9df30b34d0558833b1a0018d07405632b2ec10df100159fc6711c5a9",
-    "/Volumes/discSSD/data/kbonus/lc2/shard-0210/source.parquet": "343c44b61db21ae4febf4d6e11de227be3076d22f166b26bac8fbbd910208bcc",
-    "/Volumes/discPCIe/data/kbonus/lc2/shard-0617/source.parquet": "4cf369c3175cbe6d9ec250a468cae3b7ceb18dc78f574c745f1512b94e9fc0f2",
-    "/Volumes/discSSD/data/kbonus/lc2/shard-0538/source.parquet": "fa5a546367e744bcc05c95e3cce6a22259ad5766cb23099f6faad2d1ee1a0009",
-    "/Volumes/discSSD/data/kbonus/lc2/shard-0590/source.parquet": "c1edfb57f4553f59e31fb7a83f3f81c3c58d6fd0f092da030a6384b6653d6af4",
-    "/Volumes/discPCIe/data/kbonus/lc2/shard-0789/source.parquet": "dc15cd49025fdec015b8e26fb69fb093fbf7fe98ac47c07d1391cce5be776f58",
-    "/Volumes/discSSD/data/kbonus/lc2/shard-0172/source.parquet": "6d0cd85303535e589f44ff68bd0d7471dddedd9d7aa2ba2653f01edc0e2375d0",
-    "/Volumes/discPCIe/forgotten-stars-workspace/dump/controls-20260926/todo-20260926/opened-ttv-pixels-v3/input-manifest.json": "e317c653bdcf609cdbd822ca775324de177d86dd8059234134c1ef63143cdb9d",
-    "/Volumes/discPCIe/forgotten-stars-workspace/dump/controls-20260926/todo-20260926/opened-ttv-pixels-v3/materialization.json": "aa046dd0deb4ea99addb4965ac249ef045083c245fb1154224666519e1835258",
-    "/Volumes/discPCIe/forgotten-stars-workspace/dump/controls-20260926/todo-20260926/opened-ttv-pixels-v3/source-ids.json": "4b68704bcc09f0b73337a3ba7b39597d73b897a85913d7e9f338ebd0616a2916",
-    "/Volumes/discPCIe/forgotten-stars-workspace/dump/controls-20260926/todo-20260926/opened-ttv-pixels-v3/truth.jsonl": "15c7986df95ca2f7f7553fe0c1a028590b4af0381f24f9022a2d5eedf84f2776",
-    "/Volumes/discPCIe/data/kbonus/lc2/shard-0061/source.parquet": "7ca39d69fa0b1b8ca843cb119006c05b990903b242062408150174ad72cd9fce",
-    "/Volumes/discSSD/data/kbonus/lc2/shard-0622/source.parquet": "491feec9b74ea55b08b5ba8ded6ee818c92aaafb4e4e798d4671360d3439b789",
-    "/Volumes/discSSD/data/kbonus/lc2/shard-0574/source.parquet": "6a0c7ee02454caffa3953c2bc5801c9d730f8d3601a0398c466bbf7a7d3e2879",
-    "/Volumes/discSSD/data/kbonus/lc2/shard-0118/source.parquet": "77bfab5561842397f25cd7d4aed3629f0a97c5574422eeb28c0e3bc59639f4db",
-    "/Volumes/discPCIe/data/kbonus/lc2/shard-0649/source.parquet": "16187fc5c512843c585ec9fead382f449a7a150e55a072abac311275186f8b80",
-    "/Volumes/discSSD/data/kbonus/lc2/shard-0700/source.parquet": "a0df7d7f11381e65ace79330d57e1b4731fe4d33564d483cb94eca6dcc2fe818",
-    "/Volumes/discSSD/data/kbonus/lc2/shard-0410/source.parquet": "49a1d536345550cc958d33b291af85e44a7768ae26913cdd591477fde738d9a4",
-    "/Volumes/discPCIe/data/kbonus/lc2/shard-0215/source.parquet": "fe5b11425a4c6718377d937c28fe5aec5299373770e3ec19840732a15d275fa6",
-    "/Volumes/discSSD/data/kbonus/lc2/shard-0616/source.parquet": "dbf9a36db4ceee662f8bc67d45361f345a6d463f15b87e85f427366a970c1f7d",
-    "/Volumes/discPCIe/data/kbonus/lc2/shard-0633/source.parquet": "7a64bc09adedd55b40f55f379253cba9cdbbf5ff8538785087750240c69403c2",
-    "/Volumes/discSSD/data/kbonus/lc2/shard-0486/source.parquet": "9b9c939939f6463f33d8dd55533cf31f908b5846ecd335c0a1a2a74c07e3fe30",
-    "/Volumes/discPCIe/data/kbonus/lc2/shard-0083/source.parquet": "da06923bcc00fd72ae9b5a87c34715a4c9370285d27aba673a1bf2291d91d0fb",
-    "/Volumes/discSSD/data/kbonus/lc2/shard-0056/source.parquet": "38d94c9d45fec3c3d4e06b3b9879a80920fb2405b5ba412a32b749b3a01dd218",
-    "/Volumes/discPCIe/data/kbonus/lc2/shard-0443/source.parquet": "5047920fe28c7a8659d426e8ec0a649419675a7162d5ad58c5f2b3d6d2f842e5",
-    "/Volumes/discSSD/data/kbonus/lc2/shard-0674/source.parquet": "0e6a75d777ce61dea674ad3d5371f6ce46b22a1f742196d9bb80383a48fe7850",
-    "/Volumes/discPCIe/data/kbonus/lc2/shard-0713/source.parquet": "bf83fdf52d2280c1aa1830f2d21ce82238cc6797f0b9abfeaf620a802ec4727e",
-    "/Volumes/discSSD/data/kbonus/lc2/shard-0780/source.parquet": "f80eb23dcaf594ab6a3224542b8869ba1ab4b1e3f935ea763ede11c9c36a2997",
-    "/Volumes/discPCIe/data/kbonus/lc2/shard-0555/source.parquet": "0f4097452ef8275d61df9105c9a7a7b475dc32bd4bbe3941d6fbe005ac42d321",
-    "/Volumes/discPCIe/data/kbonus/lc2/shard-0691/source.parquet": "21621d96f2be636802c48c986f0d00da1962340dc60a354c6ac050186e413abd",
-    "/Volumes/discSSD/data/kbonus/lc2/shard-0676/source.parquet": "c10c51e94471fb91166aea56b5df0cfc650d166ba236b003b74a87fbc6f43fd8",
-    "/Volumes/discSSD/data/kbonus/lc2/shard-0598/source.parquet": "c4507f611935fab5bf1d3326241c9606cf82f2ed5ec9c5f3ca8b0499eef430ac",
-    "/Volumes/discSSD/data/kbonus/lc2/shard-0130/source.parquet": "335c288a1b12cbc5afabae75e015716da9e91316e32041ca437fb6c231236158",
-    "/Volumes/discSSD/data/kbonus/lc2/shard-0138/source.parquet": "068dd82b72b39b92d6c66ae5c8302e5f65d5350cbe509708abb225e5cb0dd88e",
-    "/Volumes/discSSD/data/kbonus/lc2/shard-0042/source.parquet": "81c2b968f1e94818c626e8830a26fe24407cd117d04f73fc50650b978e39fa3c",
-    "/Volumes/discPCIe/data/kbonus/lc2/shard-0639/source.parquet": "fccafc16866f7f6ed016a272f1bc686f9c08d26e7c9ea3d190517d94e1d1f73d",
-    "/Volumes/discSSD/data/kbonus/lc2/shard-0148/source.parquet": "2837fd11d211a19fd6d0756d15718fa183043dc644277092c75fbcd21b20e08d",
-    "/Volumes/discPCIe/data/kbonus/lc2/shard-0403/source.parquet": "6574320148a82c0a7cf59bd19f3b20ce4bc8b2e25458f94579402ac0da4ccb9d",
-    "/Volumes/discPCIe/data/kbonus/lc2/shard-0549/source.parquet": "9c7fefdefad87da6731a181ed8d01cfc4f8fe3ab03e437b282627c2212472ab4",
-    "/Volumes/discSSD/data/kbonus/lc2/shard-0562/source.parquet": "59926318efad6ebaa01ecb8f26316f7a86e420294d0aa5a35e50cbb801e77965",
-    "/Volumes/discSSD/data/kbonus/lc2/shard-0504/source.parquet": "3dccc80be74481de2c88822d792373822151b12e89ea461e1062017489bcccec",
-    "/Volumes/discSSD/data/kbonus/lc2/shard-0014/source.parquet": "5ad13d09015f5405dbb45d94d47185cb7b28a3079a27b54a5165d66116bffb69",
-    "/Volumes/discSSD/data/kbonus/lc2/shard-0424/source.parquet": "e313bf02e0cb875183f03024fcde61fe4c6c0ed34c6885dca4d29e9986c67213",
-    "/Volumes/discPCIe/data/kbonus/lc2/shard-0523/source.parquet": "474c3f57f96c45a99b3ac737e68a85a715f848b4c47e195ad62a699561a7748a"
+    "$KBONUS_REPO/pipeline/deterministic/cloud-opened-inputs.json": "9aea5c04366a1ea5c397b671b141a9dfe5f7af8396c979abd94157af46d9c077",
+    "$KBONUS_REPO/pipeline/deterministic/cloud-opened-inputs.json.gz": "fe3b97adb7cda33e54d683c33e6db950f88ed7253ab6bc9cecdaec5b1274e387",
+    "$KBONUS_REPO/pipeline/deterministic/cloud-opened-deltas.tar.gz": "40a6295e5ce42c8a87b53a70848185fb8fed073fc4745e1db39b2bbd4d7add99",
+    "$KBONUS_REPO/pipeline/deterministic/cloud_opened.py": "b2f0dc90e854d4fe1b213329fb85f5316f4db66033c451a5d300ef8e4352d0e8",
+    "$KBONUS_REPO/pipeline/deterministic/cloud_public.py": "2bcb30e7c656e254cfb9ff1b386fac38adeb15264d26a896b1ff293239a14467",
+    "$KBONUS_REPO/pipeline/deterministic/catalogue_controls.py": "49af71dd5ce7efb9d664d13c7f555c1584a4daa154fc9c62bbb1810b5aa500a0",
+    "$KBONUS_REPO/pipeline/photometry/lc2.py": "5a391ba00e145c52e523cf99ae9f4d3159496c292c7b1a1b8dddcbb589632de8",
+    "$KBONUS_REPO/pipeline/deterministic/run.py": "3ffa249a51a277fdc9884960b48209ef691e7f20d5948478e978d66f4e113d3b",
+    "$KBONUS_REPO/pipeline/deterministic/cloud-joint-scope.json": "8de5c7ccc384c4bbe41718812821b7eba54843ca2edbcd994d10212b2eb355db",
+    "$KBONUS_REPO/pipeline/deterministic/cloud-joint-scope.json.gz": "c12166d8dc824ce74085e0a1430d87efe79f116ecf7ab7944926b6b249d931d2",
+    "$KBONUS_REPO/pipeline/deterministic/cloud-opened-truths.json": "b04fb70fe66af26f96de19907244e80485479b200696608a6ea1bbd82f64e2be",
+    "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/controls-20260926/spacelab-dump/release-planet-pixels-development-v9/input-manifest.json": "0dc077ca34f1fb90399db0f5e54034a05a3d14b62233caddb959510d7c9a9f32",
+    "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/controls-20260926/spacelab-dump/release-planet-pixels-development-v9/materialization.json": "3c3849b530fb3a9c398f3d142b42f734ff168d805dbbebb4ff2161151589c7ac",
+    "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/controls-20260926/spacelab-dump/release-planet-pixels-development-v9/source-ids.json": "60355a29fb038ba6036e0e0c512de43b95645df1a82d42c734b0e38926c6271d",
+    "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/controls-20260926/spacelab-dump/release-planet-pixels-development-v9/truth.jsonl": "84452289a4ffd9ea1693f12e493f57246ff89f1bc3a1ba006094cd1bd37ea409",
+    "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0055/source.parquet": "2eadd18a6ea687db176aef815572e35cc66f00c7d9c99a754ff92dd469ac4b50",
+    "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0093/source.parquet": "3c31c83331e279e0df7bb355806f667d11690c4c07bd1d87f8f8239d2633c3e2",
+    "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0089/source.parquet": "33fc0a86f26884bbdf3c23a449cf53212a7d316312afa7683db48890e4fd16f9",
+    "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0107/source.parquet": "edaa1088eb5473ce23748cd0b4548a299fcadc5a312a4761aac7eacccd25f708",
+    "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0077/source.parquet": "d85325a35e6e7e425929d84be50db861c3f4f5da3a5f3865a5bc6fb9446777ce",
+    "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0045/source.parquet": "254c51316427ba277724e6067d1620abfbf49676b00449434f2e286cf516cb71",
+    "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0095/source.parquet": "078babbe8c6a6e14ae7804d7228d171b2427bae2b1f30717a3c62b217faa9b42",
+    "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0046/source.parquet": "0fba009fd2301524c7344144e8844a8de236ee9ea14a6a5eb0ea0a44601f7d07",
+    "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0032/source.parquet": "ea6e77ae59f8672602b54f77d7ed360a2c7d3246f1c6c73787fbb136af53cdd9",
+    "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0114/source.parquet": "f49a5fde47919951ac6cce7c1b42ae3209c0257e9afba3985cf92d7c2a43c612",
+    "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0040/source.parquet": "f15ad3113ca9ed100e537f2c4c964e8efcd52b4ce319cfaaa952f05d7f19a903",
+    "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0030/source.parquet": "4586e6ac89619f8aff6094a10055d1964110225a86c779a4a35e5430846af895",
+    "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0052/source.parquet": "8166f5dd25021882f7cc66a8f0a9a4fc9574a09c25a611177643142c64944b00",
+    "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0098/source.parquet": "853f736852308fd2ad3f5c59aa4fc63b6079a1cda4b64946d0822b56d1f45b11",
+    "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0034/source.parquet": "d5a47e6736bd6c7eb162504366108010f5f6714d782766608bf0c9cfceca1e6a",
+    "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0069/source.parquet": "960d492aa08c07313eab4d14618e16ae24a0488a9e4f4fcee841e36522a4a2a9",
+    "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0110/source.parquet": "f64b6af78f8300fcdc1223ceac9777510e8f252054fd06367e28a4b9435c21fd",
+    "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0057/source.parquet": "3fbcf022ca6b5995549fda13566d83c396a20ac8db33c3e3100761136132a9ee",
+    "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0108/source.parquet": "c939c293c904bfa4016eb8f73489b863026c408fce4ae1dc6a07841257e09693",
+    "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0080/source.parquet": "c32d8d36b33348f695a7b2e261d22f97b6090f7d5f075504c92c7c75763a4360",
+    "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0005/source.parquet": "9c853c6ca6548539261057974383836efa3692d57b04a4882fbab2ab438f1595",
+    "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0071/source.parquet": "869a676551b9efae4349c0e065594065ca89ed027539c16dd02e2b848c6ed0dc",
+    "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0137/source.parquet": "96f3ee25954ce72ecbda9bfa3ead70292441be2138689988f7733cd6b80c8456",
+    "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0124/source.parquet": "c872d2dcb2343302801c92318771d1c167d5bbb78253932f43e2f056784222d0",
+    "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0064/source.parquet": "7a7f34baec683b605312333b48639c7b47bddfec1acf13756c5e87bb0fa4f899",
+    "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0109/source.parquet": "70ba5c3c12b55aeb0bd2fb879643e5e42165e4c4d442b079550f1cb24fccc13a",
+    "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0115/source.parquet": "9b8fd92d0070cbdff832b340626d778894e3d304950fea21f15776886aee23d4",
+    "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0099/source.parquet": "89f86abde5a83be5421aad90fa8a22eab973d990a61bf946e6aeb22b09dc5428",
+    "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0039/source.parquet": "4ba452ebdea4fd4d7ed4c5ef0956890d0e2f951f731a4a48bffbbab02ffc4301",
+    "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0079/source.parquet": "a89b3d3e1b74c315a187523476adc84df853d7e0fc966eff1e6c43524be7fa1a",
+    "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0068/source.parquet": "1e62e5a96cf5a8c595d5e27c984f5c34e513fe4dcb7e0cf6a8083ac9d5524c34",
+    "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0086/source.parquet": "388d601abade820f793a6668e41361f2798985ca4df873cf84e8a6f7c2f62b00",
+    "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0001/source.parquet": "f5cc63cad4b023c60d7acb29570a350f7661cb64f76f685d2675141c1b4a61ab",
+    "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0047/source.parquet": "dfb04ecd3bdbe5dfbfd673b355acab0e54380ed88a4443a9138b2ccfe639ca66",
+    "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0146/source.parquet": "dc4510a047dc09a91465b43c30e07768de0c71f05728b6858627154e922765fc",
+    "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0048/source.parquet": "d00fef0ffb6c3101d5dbfabc4d58b525f33601358ef84c90c08e1ca4551a9c4e",
+    "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0106/source.parquet": "1f4b5739a35c9a14e9f0e0eccdd1b264207c7c8720655a6ecde22d98a8f913c0",
+    "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0147/source.parquet": "bf152b5ed17bb06752d9822ee1fab98297425bba5df4d57b859991929979bb26",
+    "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0036/source.parquet": "113d72426eba72f248710789f9bc8cc66f81a9189a8864a161c5cc493bbc7b38",
+    "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0134/source.parquet": "a35c25ee775db35481ee24471753354361ca70456a00fc87e5bb62f2727098fd",
+    "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0082/source.parquet": "74f3df145ed02e23d7982fcf95b024714725a45df7ea8c6415c0cb9a1867589a",
+    "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0072/source.parquet": "6b29c9bff1adad0454ae18d845591e09f252e8789b22f6d47d216547acd12f4a",
+    "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0111/source.parquet": "36fcd928d484cf3f666c5ae2236d1d491b737bcf12046cf8169dd8a21ae1b557",
+    "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0003/source.parquet": "dbb2a90fb94845770ba962284748641bb0e692e3492d2bd1d9b0e0e3915f33c6",
+    "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0094/source.parquet": "ae421e59c09f59be40b77cbbe082258d97387b5501c6c33b8079a567fd122d07",
+    "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0145/source.parquet": "4d7bfee64a121927c220f35a6d45efacd79457b17bf389f50c351e6243250d7e",
+    "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0126/source.parquet": "9fcee83e0ed86c7ca4ed7f3584d17e36b4601e71d8cefacec27e5fea33f8261a",
+    "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0021/source.parquet": "b63445dbccf0d6c1a5086f7c1a023dfdda0d5208d5270da5f2bf02df1be8546e",
+    "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0013/source.parquet": "55683f8019faee229632eecb8d36bf0cca472948d5ccecc056d1fb386450485a",
+    "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0113/source.parquet": "97b15d7396de644f64a574b4038517dccf539f762d9c01516f68771a4c1d3b1b",
+    "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0027/source.parquet": "ae06ed14edba24cf91adea23189a80b4e54c8b93fda264a2d9c0f361628f4ca9",
+    "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0112/source.parquet": "8b179a411b9f3488beabbcf6706b306591626ed136784416a283cf52b9506aff",
+    "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0091/source.parquet": "384dcf6fcb0e31a00ca405f4a5e73fed5c0f728734f47d2cc4bb3b5fa45919d7",
+    "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0029/source.parquet": "d3c90266026acf337da606dbceb3d2abb427f86cd06bc1887302c0070debb8cd",
+    "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0050/source.parquet": "6f744548ccc24fd362114d29f8a3403316ca83ef07b3a25b43aa703df52bd60d",
+    "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0105/source.parquet": "3c5fd504824ddc14692245b271da230ca1598f5a4d86d7e55ea549307b62bed3",
+    "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0116/source.parquet": "caf82896c47385d3af95abe375be5b1c2b8b4b051b226ef2c4f370be4d77b4b9",
+    "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0024/source.parquet": "04d940c01a5baed4c7ea23af6ebd5d33dfca468418f94bce7cf72d8eca169e64",
+    "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0087/source.parquet": "a5126b4a93bc76925753d2204b4859e1dd3c5291c79d9363d0e2585db3214d71",
+    "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0100/source.parquet": "709a99a1a56490ce31c58d7ccabb84cb79c5f73ce9c549f3d31f8fc1d4319f3f",
+    "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0033/source.parquet": "5721812f48f6c9a1babec71b7ee82f674f8479303f29394ef1b060d52987dc47",
+    "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0142/source.parquet": "2a4bad4bb134c8261c18e708f4aef3bef8f9020ba635cb488a774057bd6234a1",
+    "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0096/source.parquet": "465e6e3cd568918d548d901a226e5687c54ce9218642bf37aa12dc813abc5e70",
+    "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0119/source.parquet": "987264a22b54e13506d37efff71f4411708428a19e427eb8de45902924c6d934",
+    "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0020/source.parquet": "f258f625bff5a0fe5f49791b69dac2e6264141474d301d71918904058361f913",
+    "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0051/source.parquet": "d3f5082ada0b54c445d67117d0b1611c8fa306b38cd5913bff049e8142177e86",
+    "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0120/source.parquet": "0840b076febafe06354be79e8e48af47bfd428bdb388f0b95bdd8e2939fe7337",
+    "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0101/source.parquet": "d210185620e41ec443682a73aede902bc4f68558b9c165c9e04916fc9bab7eda",
+    "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0139/source.parquet": "827144139c9f10c758c1c9937a53d3153dd328aaddfd7268921e5ef946536c7a",
+    "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0102/source.parquet": "bafe8b2e6446439040dd6a30e62bbf4680a82dbd1299d1af67730b1cc3ea7e23",
+    "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0067/source.parquet": "76725371424a0e6cbc3687c5cbee3cbb1225cd568ed65f9a172768b96cc90e03",
+    "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0074/source.parquet": "d5b026084810c58c52a6c3265f1fd639ba01d2cba41a3e3758137a7ca8b78529",
+    "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0054/source.parquet": "e3e82c0c451e02d0b43d7c8629300d66b0a328ffaf87015ce8f0e96856e22dba",
+    "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/controls-20260926/todo-20260926/opened-sparse-pixels-v3/input-manifest.json": "b5d92cf0c22340f759351fed3abccb9db99e94436c8bf3fe7231df8622d56af6",
+    "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/controls-20260926/todo-20260926/opened-sparse-pixels-v3/materialization.json": "28c2e50790dbdc28a8d8d3cf6ea1b039a9d7f7634efcf4655016de40dcb3772f",
+    "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/controls-20260926/todo-20260926/opened-sparse-pixels-v3/source-ids.json": "b0cf864c181935ccfdceae5fd32ded2be4a77c57897329259553c320cc87b3af",
+    "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/controls-20260926/todo-20260926/opened-sparse-pixels-v3/truth.jsonl": "8735acd1bfc3b5eed461b0ee3d9d613e849c878c566f4fe264ef046f8abb5088",
+    "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0404/source.parquet": "44a81e6a77e817dd3c7fea7d5391ef0fadf30bc9721bae69dbbbd4e6d91d687d",
+    "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0122/source.parquet": "a1a3bdef8188472cb007a895b6229c61e90b620ad49f33b62055fb303913d2b4",
+    "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0472/source.parquet": "2e7c2fd8ed0836503ab365989b313dd24604c96dd1f639297efcf2aafec899d6",
+    "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0081/source.parquet": "99ba518dc4bd8a00e4e9d59fc75976f1987dbdba8db2066180e6ac211032ad13",
+    "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0577/source.parquet": "b5cab3d9d301a5b2f0bcf8534b7fbacfb6bcf995ca0e4876986c9de358e44e7c",
+    "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0412/source.parquet": "03f199d78e20bbde538adad26cd58d0dfca9cd8aef2fb25abea9f860105bd4a9",
+    "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0739/source.parquet": "8b664b37b10e411e1da78a826bd133837895d2dbf6fe4211644e30d228970f41",
+    "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0784/source.parquet": "92568381769babb2c355f3c248fc25a895c1770bb30412fb695667edc4f10859",
+    "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0615/source.parquet": "cf1e72709cfc549a1dff4b40750608be15b992e959d1cc94553f6c8f1fb0bc24",
+    "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0553/source.parquet": "b50700117954405ee5271194435ce1956e7e21975642e981273fb7503e44aab2",
+    "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0812/source.parquet": "22363aabe43a961c271ee8173af1a16ff5ccd7ba46051085e3966d5761a33626",
+    "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0740/source.parquet": "58f68e734fb686b08a04ad7172c258a5ae80e81c8a7747c5860f818a7e0dd9aa",
+    "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0773/source.parquet": "02cf45512e29142add3597af49c6e19131ee29a107eab8a922a1ea3b4fa43ca9",
+    "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0164/source.parquet": "dd694855934dfc68c780bc6583c117a77a4fc8bb3b46e9c3acbb934ea52f570a",
+    "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0813/source.parquet": "603d387c26f1da6eafe18b64a87919a8e7d2c5ca0eb4dfe20f872b875f2ab4bf",
+    "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0216/source.parquet": "872f3b7221a73123b722912f3b56e3eba3c579ea6619fc10d803d046c23d3d86",
+    "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0572/source.parquet": "f09cd739d1ea48bb5e64e8975ec4343b8c58541679ad95ed0d2b00392a06248b",
+    "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0597/source.parquet": "07c411d58b501cfcd6ac92e3d4e2a645f2f022e3a5a83481518475097889e410",
+    "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0060/source.parquet": "068b3590a9ab65e916ee836998754f93474d66ccddd4ce16d9c71134bf2b2198",
+    "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0650/source.parquet": "29ca067321297f6e16e5e9c736ab797df526079ebc064767df662884a1ef3164",
+    "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0457/source.parquet": "f113ff5ba91611337cca1f6ca0ee4bcaff1e1966fe26d4320ad0c505b671bc35",
+    "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0744/source.parquet": "0d2df1313d20b5a454c006dc3e27db68aca915833d3f779dc9df83b581d0f12c",
+    "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0746/source.parquet": "a7566f80d8d3c2093b73687d0e5a08d45bcc2349d4e4c891137bd6a32b3a531f",
+    "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0131/source.parquet": "2b50f731bbf0dbcd2c1f5d59265b579ef47968e5b019c11de6535533987fdf75",
+    "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0652/source.parquet": "9c4be87e30cd49ee6b5986fd56b012325b1fe9c8da5fd3672e6f7ffc98d42507",
+    "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0566/source.parquet": "8a8121dc9df30b34d0558833b1a0018d07405632b2ec10df100159fc6711c5a9",
+    "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0210/source.parquet": "343c44b61db21ae4febf4d6e11de227be3076d22f166b26bac8fbbd910208bcc",
+    "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0617/source.parquet": "4cf369c3175cbe6d9ec250a468cae3b7ceb18dc78f574c745f1512b94e9fc0f2",
+    "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0538/source.parquet": "fa5a546367e744bcc05c95e3cce6a22259ad5766cb23099f6faad2d1ee1a0009",
+    "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0590/source.parquet": "c1edfb57f4553f59e31fb7a83f3f81c3c58d6fd0f092da030a6384b6653d6af4",
+    "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0789/source.parquet": "dc15cd49025fdec015b8e26fb69fb093fbf7fe98ac47c07d1391cce5be776f58",
+    "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0172/source.parquet": "6d0cd85303535e589f44ff68bd0d7471dddedd9d7aa2ba2653f01edc0e2375d0",
+    "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/controls-20260926/todo-20260926/opened-ttv-pixels-v3/input-manifest.json": "3e17d10713f9ffb706bd44b4caf7aaeba82c55aae0bcf147d10330f2e681583d",
+    "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/controls-20260926/todo-20260926/opened-ttv-pixels-v3/materialization.json": "fda650177fbbe7ca69760945df1b756bdbfc2e108b6537e3e668aedc9a7a8422",
+    "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/controls-20260926/todo-20260926/opened-ttv-pixels-v3/source-ids.json": "4b68704bcc09f0b73337a3ba7b39597d73b897a85913d7e9f338ebd0616a2916",
+    "$KBONUS_VOLUME_ODD/forgotten-stars-workspace/dump/controls-20260926/todo-20260926/opened-ttv-pixels-v3/truth.jsonl": "15c7986df95ca2f7f7553fe0c1a028590b4af0381f24f9022a2d5eedf84f2776",
+    "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0061/source.parquet": "7ca39d69fa0b1b8ca843cb119006c05b990903b242062408150174ad72cd9fce",
+    "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0622/source.parquet": "491feec9b74ea55b08b5ba8ded6ee818c92aaafb4e4e798d4671360d3439b789",
+    "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0574/source.parquet": "6a0c7ee02454caffa3953c2bc5801c9d730f8d3601a0398c466bbf7a7d3e2879",
+    "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0118/source.parquet": "77bfab5561842397f25cd7d4aed3629f0a97c5574422eeb28c0e3bc59639f4db",
+    "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0649/source.parquet": "16187fc5c512843c585ec9fead382f449a7a150e55a072abac311275186f8b80",
+    "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0700/source.parquet": "a0df7d7f11381e65ace79330d57e1b4731fe4d33564d483cb94eca6dcc2fe818",
+    "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0410/source.parquet": "49a1d536345550cc958d33b291af85e44a7768ae26913cdd591477fde738d9a4",
+    "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0215/source.parquet": "fe5b11425a4c6718377d937c28fe5aec5299373770e3ec19840732a15d275fa6",
+    "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0616/source.parquet": "dbf9a36db4ceee662f8bc67d45361f345a6d463f15b87e85f427366a970c1f7d",
+    "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0633/source.parquet": "7a64bc09adedd55b40f55f379253cba9cdbbf5ff8538785087750240c69403c2",
+    "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0486/source.parquet": "9b9c939939f6463f33d8dd55533cf31f908b5846ecd335c0a1a2a74c07e3fe30",
+    "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0083/source.parquet": "da06923bcc00fd72ae9b5a87c34715a4c9370285d27aba673a1bf2291d91d0fb",
+    "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0056/source.parquet": "38d94c9d45fec3c3d4e06b3b9879a80920fb2405b5ba412a32b749b3a01dd218",
+    "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0443/source.parquet": "5047920fe28c7a8659d426e8ec0a649419675a7162d5ad58c5f2b3d6d2f842e5",
+    "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0674/source.parquet": "0e6a75d777ce61dea674ad3d5371f6ce46b22a1f742196d9bb80383a48fe7850",
+    "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0713/source.parquet": "bf83fdf52d2280c1aa1830f2d21ce82238cc6797f0b9abfeaf620a802ec4727e",
+    "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0780/source.parquet": "f80eb23dcaf594ab6a3224542b8869ba1ab4b1e3f935ea763ede11c9c36a2997",
+    "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0555/source.parquet": "0f4097452ef8275d61df9105c9a7a7b475dc32bd4bbe3941d6fbe005ac42d321",
+    "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0691/source.parquet": "21621d96f2be636802c48c986f0d00da1962340dc60a354c6ac050186e413abd",
+    "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0676/source.parquet": "c10c51e94471fb91166aea56b5df0cfc650d166ba236b003b74a87fbc6f43fd8",
+    "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0598/source.parquet": "c4507f611935fab5bf1d3326241c9606cf82f2ed5ec9c5f3ca8b0499eef430ac",
+    "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0130/source.parquet": "335c288a1b12cbc5afabae75e015716da9e91316e32041ca437fb6c231236158",
+    "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0138/source.parquet": "068dd82b72b39b92d6c66ae5c8302e5f65d5350cbe509708abb225e5cb0dd88e",
+    "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0042/source.parquet": "81c2b968f1e94818c626e8830a26fe24407cd117d04f73fc50650b978e39fa3c",
+    "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0639/source.parquet": "fccafc16866f7f6ed016a272f1bc686f9c08d26e7c9ea3d190517d94e1d1f73d",
+    "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0148/source.parquet": "2837fd11d211a19fd6d0756d15718fa183043dc644277092c75fbcd21b20e08d",
+    "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0403/source.parquet": "6574320148a82c0a7cf59bd19f3b20ce4bc8b2e25458f94579402ac0da4ccb9d",
+    "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0549/source.parquet": "9c7fefdefad87da6731a181ed8d01cfc4f8fe3ab03e437b282627c2212472ab4",
+    "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0562/source.parquet": "59926318efad6ebaa01ecb8f26316f7a86e420294d0aa5a35e50cbb801e77965",
+    "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0504/source.parquet": "3dccc80be74481de2c88822d792373822151b12e89ea461e1062017489bcccec",
+    "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0014/source.parquet": "5ad13d09015f5405dbb45d94d47185cb7b28a3079a27b54a5165d66116bffb69",
+    "$KBONUS_VOLUME_EVEN/data/kbonus/lc2/shard-0424/source.parquet": "e313bf02e0cb875183f03024fcde61fe4c6c0ed34c6885dca4d29e9986c67213",
+    "$KBONUS_VOLUME_ODD/data/kbonus/lc2/shard-0523/source.parquet": "474c3f57f96c45a99b3ac737e68a85a715f848b4c47e195ad62a699561a7748a"
   },
   "export_program": {
-    "path": "/Users/adam/Other/spacelab/dump/overnight-20261001/opened-pixel-expansion-feasibility/source-metadata-export/export.py",
+    "path": "$KBONUS_REPO/dump/overnight-20261001/opened-pixel-expansion-feasibility/source-metadata-export/export.py",
     "bytes": 6902,
     "sha256": "8a2f35d66b23bf0e20ae6506d614f1a79d52fe269c37f34e43d97106645837e2"
   }

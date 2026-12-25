@@ -225,7 +225,7 @@ def queue_source_identities(source_ids, input_manifest):
     from deterministic.control_partitions import parent_sources
 
     parents, raw, _ = parent_sources(
-        ROOT, ROOT / "discSSD/data/index.sqlite", source_ids
+        ROOT, ROOT / "volume-even/data/index.sqlite", source_ids
     )
     return [
         {"source_id": sid, "parent_tpf": parents[sid], "raw_fits_sha256": raw[sid]}

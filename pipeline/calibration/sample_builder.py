@@ -28,6 +28,7 @@ from calibration.lane_census import (
 )
 from calibration.signal_injection import SMOOTHER, binary_flux, flattened, transit_flux
 from common import (
+    DATA,
     ROOT,
     config_file,
     digest,
@@ -57,13 +58,11 @@ HZ_EDGES = {
     "maximum_greenhouse": (0.356, 6.171e-5, 1.698e-9, -3.198e-12, -5.575e-16),
 }
 AU = 1.495978707e11
-CONFIRMED = Path(
-    "/Volumes/discPCIe/data/kepler-planets/catalogue/nasa-confirmed-kepler-planets-20260904.json"
+CONFIRMED = (
+    DATA / "kepler-planets/catalogue/nasa-confirmed-kepler-planets-20260904.json"
 )
-KBONUS_FITS = Path("/Volumes/discPCIe/data/kepler-planets/kbonus-fits")
-EB_CATALOGUE = Path(
-    "/Volumes/discPCIe/data/reference-catalogues/kepler-eb-2016-0694ada5b64a.csv"
-)
+KBONUS_FITS = DATA / "kepler-planets/kbonus-fits"
+EB_CATALOGUE = DATA / "reference-catalogues/kepler-eb-2016-0694ada5b64a.csv"
 DISPOSITIONS = ROOT.parent / "results/boi-validation"
 LD_GRID = ROOT / "detector/upstream/data/meta/limb_coeffs.h5"
 
@@ -151,7 +150,7 @@ def eb_periods():
 def lc2_arrays(source_id):
     from photometry.program import locate_source, source_table
 
-    folder = locate_source(str(source_id), "/Volumes/discPCIe/data/index.sqlite")
+    folder = locate_source(str(source_id), DATA / "index.sqlite")
     table = source_table(
         folder / "cadence.parquet", str(source_id), list(LC2_COLUMNS.values())
     )

@@ -11,13 +11,15 @@ import numpy as np
 import pandas as pd
 from threadpoolctl import threadpool_limits
 
-INDEX = "/Volumes/discPCIe/data/index.sqlite"
+from common import DATA
+
+INDEX = str(DATA / "index.sqlite")
 DESIGN = Path(__file__).resolve().parents[1] / "data/calibration-sample-design"
 # LC2 inventory and KOI table, copied from kepler-diverse-20261028-v1 on 31 Oct 2026.
 INVENTORY = DESIGN / "lane-inventory.parquet"
 # Gaia DR3 photometry of every inventory source (ARI Heidelberg mirror, 1 Nov 2026).
 COLOURS = DESIGN / "gaia-colours.parquet"
-CATALOGUES = Path("/Volumes/discPCIe/data/reference-catalogues")
+CATALOGUES = DATA / "reference-catalogues"
 KOI_TABLE = DESIGN / "koi-cumulative-table.json"
 CADENCE_DAYS = 1765.464 / 86400
 LC2_COLUMNS = {

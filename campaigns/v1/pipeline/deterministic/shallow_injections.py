@@ -149,7 +149,7 @@ def pilot_exclusions(controls_root, inputs, parents, source_ids, raw_hashes):
 
 
 def resolve_source_parents(controls_root, inputs, parents, source_ids):
-    index = controls_root / "discSSD/data/index.sqlite"
+    index = controls_root / "volume-even/data/index.sqlite"
     mapped, _, metadata_files = parent_sources(
         controls_root, index, sorted(source_ids)
     )
@@ -374,7 +374,7 @@ def screen(args):
         Path(metadata[0]["shard_path"])
         if metadata
         else ROOT
-        / ("discSSD" if args.shard % 2 == 0 else "discPCIe")
+        / ("volume-even" if args.shard % 2 == 0 else "volume-odd")
         / f"data/kbonus/lc2/shard-{args.shard:04d}"
     )
     manifest = shard_folder / "manifest.json"

@@ -130,8 +130,8 @@ def frozen_sources(path, expected):
         or len(set(source_ids)) != expected
     ):
         raise ValueError("Frozen source identities are missing, repeated or malformed")
-    index = ROOT / "discSSD/data/index.sqlite"
-    if not index.is_file() or not (ROOT / "discPCIe/data/index.json").is_file():
+    index = ROOT / "volume-even/data/index.sqlite"
+    if not index.is_file() or not (ROOT / "volume-odd/data/index.json").is_file():
         raise ValueError("Both read-only corpus volumes must be mounted")
     with sqlite3.connect(f"file:{index}?mode=ro", uri=True) as connection:
         indexed = dict(connection.execute("SELECT gaia_source_id, shard FROM sources"))

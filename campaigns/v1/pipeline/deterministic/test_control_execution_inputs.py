@@ -252,7 +252,7 @@ def current_scopes():
 def test_current_graph_preserves_all_five_shared_opened_trials(current_scopes):
     stopped, receipt = execution.component_exclusions(current_scopes)
     assert receipt["canonical_json_sha256"] == (
-        "aff2e0baea45bd89dd4e9b36eb93e4e441a3310ad96c15f2f7cbe6cd7ce1049f"
+        "fe100a9a3e53ce518412bb16784644ad97a7edc7e148f0d011cf0fac901b223e"
     )
     rows = [
         row

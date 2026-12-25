@@ -46,7 +46,7 @@ command -v "$compiler" >/dev/null || {
   echo 'The cloud compiler must be Clang 18 or 19; verify the frozen oracle afterward.' >&2
   exit 2
 }
-for volume in discSSD discPCIe; do
+for volume in volume-even volume-odd; do
   mkdir -p "$scratch/cloud-volumes/$volume"
   if [[ ! -e "$volume" && ! -L "$volume" ]]; then
     ln -s "$scratch/cloud-volumes/$volume" "$volume"

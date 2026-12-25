@@ -70,14 +70,14 @@ def build(output):
     if output.exists() or partial.exists() or report_path.exists():
         raise FileExistsError("Parent index output already exists")
 
-    specification = json.loads((ROOT / "discSSD/data/index.json").read_text())
-    peer = json.loads((ROOT / "discPCIe/data/index.json").read_text())
+    specification = json.loads((ROOT / "volume-even/data/index.json").read_text())
+    peer = json.loads((ROOT / "volume-odd/data/index.json").read_text())
     corpus = specification["primary_collections"]["kbonus"]
-    index = ROOT / "discSSD/data/index.sqlite"
+    index = ROOT / "volume-even/data/index.sqlite"
     if (
         peer["lookup_sha256"] != specification["lookup_sha256"]
         or digest(index) != specification["lookup_sha256"]
-        or digest(ROOT / "discPCIe/data/index.sqlite") != peer["lookup_sha256"]
+        or digest(ROOT / "volume-odd/data/index.sqlite") != peer["lookup_sha256"]
     ):
         raise ValueError("KBonus corpus index hash differs from its manifest")
     remaining = corpus_sources(index)
@@ -92,7 +92,7 @@ def build(output):
         )
         database.execute("CREATE TABLE metadata (key TEXT PRIMARY KEY, value TEXT NOT NULL)")
         for shard in range(corpus["shards"]):
-            volume = "discSSD" if shard % 2 == 0 else "discPCIe"
+            volume = "volume-even" if shard % 2 == 0 else "volume-odd"
             folder = ROOT / volume / f"data/kbonus/lc2/shard-{shard:04d}"
             manifest_path = folder / "manifest.json"
             manifest = json.loads(manifest_path.read_text())
