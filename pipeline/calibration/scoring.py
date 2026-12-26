@@ -10,6 +10,7 @@ import numpy as np
 import pandas as pd
 
 from calibration.lane_census import single_threaded
+from calibration.paths import read_cases
 from calibration.vetting_policy import PLANETS
 from common import config_file, phase, require, write
 from detector.upstream_adapter import DURATION_WINDOW, MIN_TEMPLATE_CADENCES
@@ -210,6 +211,9 @@ def candidate_row(case, candidate, label, truth, vetted):
                         "period" if p == q else f"period_{p}/{q}",
                     )
                     break
+    errors = [e["component"] for e in vetted.get("metric_errors", [])]
+    if not vetted:
+        errors.append("missing_vetting")
     metrics = {
         f"m_{k}": v
         for k, v in vetted.get("metrics", {}).items()
@@ -219,7 +223,7 @@ def candidate_row(case, candidate, label, truth, vetted):
         "case_id": case["case_id"], "kind": case["kind"], "signal_id": candidate["signal_id"],
         "period": candidate["period"], "mes": candidate["mes"], "tdur": candidate["tdur"], "label": kind,
         "match": outcome, "signal_index": index, "lane": truth.get("lane", "psf_flat"),
-        "metric_errors": ",".join(e["component"] for e in vetted.get("metric_errors", [])), **metrics,
+        "metric_errors": ",".join(errors), **metrics,
     }  # fmt: skip
 
 
@@ -564,21 +568,36 @@ def artifact_pairs(signals, candidates, cases, pairs):
     return out
 
 
-def policy_kept(candidates):
-    """Each proposed policy's KEPT flag for every candidate row."""
-    rows = candidates.to_dict("records")
-    metrics = [{k[2:]: v for k, v in row.items() if k.startswith("m_")} for row in rows]
-    lanes = [row.get("lane") or "psf_flat" for row in rows]
-    return {
-        name: np.array(
-            [
-                assess(m, name, lane)["state"] == "KEPT"
-                for m, lane in zip(metrics, lanes, strict=True)
-            ],
-            bool,
+def policy_kept(candidates, policies=POLICIES):
+    """Apply each policy only to candidates with a completed metric measurement.
+
+    The scorer stores metric_errors, the release stores failed_components. As in
+    vetter.program.vet_one an unresolved candidate cannot pass any policy.
+    """
+    ok = np.ones(len(candidates), dtype=bool)
+    for column in ("metric_errors", "failed_components"):
+        if column in candidates:
+            ok &= candidates[column].fillna("").eq("").to_numpy(dtype=bool)
+    if "vetting_state" in candidates:
+        ok &= ~candidates.vetting_state.eq("UNRESOLVED").fillna(False).to_numpy(
+            dtype=bool
         )
-        for name in POLICIES
-    }
+    kept = {name: np.zeros(len(candidates), dtype=bool) for name in policies}
+    # Bounded batches keep the native Python booleans needed by binary_pieces
+    # (nullable pandas booleans yield numpy scalars under itertuples).
+    for start in range(0, len(candidates), 4096):
+        rows = candidates.iloc[start : start + 4096].to_dict("records")
+        for i, row in enumerate(rows, start):
+            if not ok[i]:
+                continue
+            lane = row.get("lane") or "psf_flat"
+            metrics = {k[2:]: v for k, v in row.items() if k.startswith("m_")}
+            if "transits" in metrics and "det_mes" in row:
+                # The released search MES is the shape test's strength input.
+                metrics.setdefault("transits_search_mes", row["det_mes"])
+            for name, flags in kept.items():
+                flags[i] = assess(metrics, name, lane)["state"] == "KEPT"
+    return kept
 
 
 def efficiency_after(searchable, candidates, kept, n_boot):
@@ -760,7 +779,7 @@ def main():
     parser.add_argument("--bootstrap", type=int, default=100)
     args = parser.parse_args()
     detection = config_file()["detection"]
-    cases = pd.read_parquet(args.sample / "cases.parquet")
+    cases = read_cases(args.sample)
     run_of = case_runs(args.runs)
     chosen = cases[cases.case_id.isin(run_of)]
     jobs = [

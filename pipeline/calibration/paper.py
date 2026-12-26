@@ -2,9 +2,10 @@
 
 paper.py numbers [CATALOGUE]            every number of the text, in its order
 paper.py figures [CATALOGUE] [FOLDER]   the six figures, as PDF and PNG (by default in figures/ next to CATALOGUE)
+paper.py manifest CATALOGUE FILE        the original v3 search requests, in submission order
+paper.py inputs [CATALOGUE]             maintainers only, refresh the archived inputs from the survey
 
-CATALOGUE is the catalogue/ folder of the public repository, by default the one next to this pipeline. Fig. 2 also reads
-one star's KBonus light curves and TPFs, and Fig. 3 two signals' maps of calibration/localization_maps.py.
+CATALOGUE is the public catalogue/ folder. Only the inputs command needs the external survey and pixel archives.
 """
 
 import json
@@ -34,10 +35,6 @@ EXAMPLE, EXAMPLE_TPF, EXAMPLE_SEASON = (
     (5, 9, 13, 17),
 )  # KIC 7214792
 EXAMPLE_SKY = (295.8594928269175, 42.71319179524683)  # its Gaia position
-EXAMPLE_POSITION = (
-    295.8595558639331,
-    42.713239459051415,
-)  # its transit's fitted position in SAP
 ON_EXAMPLE = (
     "psf_flat",
     "2102677179081055488",
@@ -71,7 +68,9 @@ def survey(catalogue):
         r is not None and set(r.split(";")) <= LATER for r in dismissed.rules_fired
     ]
     held = read(catalogue, "held", columns).assign(first=False)
-    passed = read(catalogue, "passed").assign(first=True)
+    passed = read(catalogue, "passed", columns + ["localization", "boi"]).assign(
+        first=True
+    )
     rows = pd.concat(
         [dismissed.drop(columns="rules_fired"), held, passed], ignore_index=True
     )
@@ -90,8 +89,10 @@ def calibration(catalogue):
     curves = read(catalogue, "calibration/curves")
     found = read(catalogue, "calibration/detections")
     found = found[found.partition == "holdout"].reset_index(drop=True)
-    found["first"] = np.asarray(policy_kept(found)["linear-score-binary-gate"])
-    found["kept"] = found["first"] & found.rules_fired.isna()
+    found["first"] = np.asarray(
+        policy_kept(found, ("linear-score-binary-gate",))["linear-score-binary-gate"]
+    )
+    found["kept"] = found.vetting_state.eq("KEPT")
     truth = read(catalogue, "calibration/signals")
     return (
         curves[curves.partition == "holdout"],
@@ -100,6 +101,7 @@ def calibration(catalogue):
     )
 
 
+@lru_cache(maxsize=1)
 def holdout(catalogue):
     """The holdout's injected planets, and what vetting keeps of every kind of signal and control light curve."""
     from calibration import vetting_policy
@@ -215,17 +217,24 @@ def shares(catalogue):
 
 
 def depths(catalogue):
-    """Depths of the BOI signals found in both products, and the star's mean share of the SAP flux."""
-    rows = read(
+    """Compare actual merged members with on-source support in both products."""
+    keys = ["lane", "signal_id", "source_id"]
+    members = read(catalogue, "boi-members", keys + ["boi_id"])
+    passed = read(
         catalogue,
         "passed",
-        ["lane", "source_id", "det_period", "det_mes", "m_depth_ppt", "boi"],
+        keys + ["det_period", "det_mes", "m_depth_ppt", "localization"],
     )
-    rows = rows[rows.boi]
+    rows = members.merge(passed, on=keys, validate="1:1")
+    if len(rows) != len(members):
+        raise ValueError("Missing BOI measurement")
+    rows = rows[rows.localization == "ON_STAR"]
     both = rows[rows.lane == "psf_flat"].merge(
-        rows[rows.lane == "sap_flat"], on="source_id", suffixes=("_psf", "_sap")
+        rows[rows.lane == "sap_flat"],
+        on=["boi_id", "source_id"],
+        suffixes=("_psf", "_sap"),
+        validate="1:1",
     )
-    both = both[abs(both.det_period_psf / both.det_period_sap - 1) < 1e-3]
     both["share"] = both.source_id.map(shares(catalogue))
     return both.rename(columns={"det_period_psf": "period_psf", "det_mes_psf": "mes_psf", "det_mes_sap": "mes_sap",
                                 "m_depth_ppt_psf": "depth_ppt_psf", "m_depth_ppt_sap": "depth_ppt_sap"})  # fmt: skip
@@ -260,9 +269,11 @@ def kois(catalogue):
     k = k[
         k.disposition.isin(["CONFIRMED", "CANDIDATE"])
         & k.host_localization.notna()
+        & k.host_source_id.notna()
+        & k.host_source_id.astype(str).ne(k.source_id.astype(str))
         & (k.pixel_snr >= 4)
     ].copy()
-    k["separation_arcsec"] = np.hypot(k.host_east_arcsec, k.host_north_arcsec)
+    k["separation_arcsec"] = k.host_separation_arcsec
     k["error"] = np.hypot(
         k.offset_east_arcsec - k.host_east_arcsec,
         k.offset_north_arcsec - k.host_north_arcsec,
@@ -296,7 +307,7 @@ def sky_maps():
             tuple(stars[own][2:4]),
         )
         axis = np.arange(-14, 14.01, 0.5)
-        out |= {f"{tag}_snr": np.array([[sky.snr(x, y) for x in axis] for y in axis]), f"{tag}_stars": stars,
+        out |= {f"{tag}_snr": np.array([[sky.significance(x, y, (row.peak_pmra, row.peak_pmdec), row.peak_limit) for x in axis] for y in axis]), f"{tag}_stars": stars,
                 f"{tag}_at": [row.x, row.y], "axis": axis}  # fmt: skip
     return out
 
@@ -393,7 +404,7 @@ def example_data(catalogue):
         "share": share, "level": level, "psf_time": psf["time"][p], "psf_quarter": psf["quarter"][p], "psf_flux": psf["flux"][p],
         "pixel_depth": np.median(events, axis=0).reshape(shape), "pixel_flux": np.mean(images, axis=0), "transits": len(events),
         "target": sky.all_world2pix([target], 0)[0], "source": sky.all_world2pix([(ra, dec)], 0)[0],
-        "fitted": sky.all_world2pix([EXAMPLE_POSITION], 0)[0], "stars": np.c_[sky.all_world2pix(stars[:, :2], 0), stars[:, 2]],
+        "stars": np.c_[sky.all_world2pix(stars[:, :2], 0), stars[:, 2]],
     }  # fmt: skip
 
 
@@ -501,7 +512,7 @@ def pipeline(s):
         (label, tuple(s[p][key] for p in COLOUR), process)
         for label, key, process in (
             (
-                "Light curves",
+                "Input light curves",
                 "light_curves",
                 "Preparation (Sect. 3.1), transit search (Sect. 3.2)",
             ),
@@ -515,8 +526,8 @@ def pipeline(s):
                 "first_tests",
                 "Individual transits, secondary eclipse, shape (Sect. 3.3)",
             ),
-            ("Passed all tests", "passed", "Origin in the Kepler pixels (Sect. 3.4)"),
-            ("From the source", "on_star", "Common signals counted once"),
+            ("Passed all tests", "passed", "Pixel localization (Sect. 3.4)"),
+            ("On source", "on_star", "Common signals counted once"),
         )
     ]
     centres, width, top, step, tall = (
@@ -814,7 +825,9 @@ def example(d, depth):
         lw=1.0,
     )
     ax.text(0.27, 5.2, "corrected", color=DARK["SAP"], size=7, path_effects=HALO)
-    ax.text(0.13, 0.36, "uncorrected", color="#555555", size=7, path_effects=HALO)
+    ax.text(
+        0.13, 0.36, "approx. uncorrected", color="#555555", size=7, path_effects=HALO
+    )
     ax.set(
         yscale="log",
         xlabel="Share of the source in the SAP flux, $s$",
@@ -1303,6 +1316,28 @@ def vetting(x, s, c, record):
     return fig
 
 
+def bootstrap(family, numerator, denominator):
+    """95% percentile interval for a ratio of sums, resampling whole parent apertures."""
+    sample = (
+        pd.DataFrame(dict(family=family, n=numerator, d=denominator))
+        .groupby("family")
+        .sum()
+        .to_numpy()
+    )
+    if not len(sample):
+        return np.nan, np.nan, np.nan
+    rng = np.random.default_rng(20261226)
+    totals = np.vstack(
+        [
+            sample[rng.integers(len(sample), size=(50, len(sample)))].sum(axis=1)
+            for _ in range(20)
+        ]
+    )
+    ratios = totals[:, 0] / totals[:, 1]
+    n, d = sample.sum(axis=0)
+    return n / d, *np.quantile(ratios, [0.025, 0.975])
+
+
 def localization(m, k, t):
     """Two signals on the sky, the accuracy on KOIs of known hosts, and what is kept by distance and S/N."""
     fig = fs.plt.figure(figsize=(fs.PAGE, 2.3))
@@ -1414,16 +1449,22 @@ def localization(m, k, t):
     for step, (label, g, mark, colour) in enumerate(groups):
         koi = label == "KOIs"
         at, away = (g, g) if koi else (g[g.at_star], g[~g.at_star])
-        verdicts = [at.host_localization if koi else at.localization]
         bins = [
             away[(away.separation_arcsec >= u) & (away.separation_arcsec < v)]
             for u, v in zip(edges, edges[1:])
         ]
-        verdicts += [b.localization for b in bins]
-        p, e = wilson(
-            [(v == "ON_STAR").sum() for v in verdicts],
-            [max(len(v), 1) for v in verdicts],
-        )
+        rates = [
+            bootstrap(
+                b.parent_kic,
+                (b.host_localization if koi and i == 0 else b.localization)
+                .eq("ON_STAR")
+                .astype(int),
+                1,
+            )
+            for i, b in enumerate([at, *bins])
+        ]
+        p, low, high = 100 * np.array(rates).T
+        e = np.maximum(0, np.array([p - low, high - p]))
         x = np.array([here] + [b.separation_arcsec.median() for b in bins]) * (
             1 + 0.09 * (step - 1)
         )
@@ -1457,6 +1498,13 @@ def localization(m, k, t):
     return fig
 
 
+def reference_arrays(catalogue, name):
+    with np.load(
+        Path(catalogue) / f"v3/reference/{name}.npz", allow_pickle=False
+    ) as data:
+        return dict(data)
+
+
 def figures(catalogue=CATALOGUE, folder=None):
     """The six figures, each as PDF and PNG."""
     folder = Path(folder or Path(catalogue).parent / "figures")
@@ -1464,31 +1512,19 @@ def figures(catalogue=CATALOGUE, folder=None):
     h, record = holdout(catalogue), stages(catalogue)
     drawn = {
         "pipeline": lambda: pipeline(record),
-        "example": lambda: example(example_data(catalogue), depths(catalogue)),
+        "example": lambda: example(
+            reference_arrays(catalogue, "example"), depths(catalogue)
+        ),
         "periods": lambda: periods(*period_data(catalogue)),
         "efficiency": lambda: efficiency(h["planets"], h["fits"]),
         "vetting": lambda: vetting(h["scores"], h["signals"], h["controls"], record),
         "localization": lambda: localization(
-            sky_maps(),
+            reference_arrays(catalogue, "sky-maps"),
             kois(catalogue),
-            read(catalogue, "calibration/localization-injections"),
+            read(catalogue, "calibration/localization-injections").query("feasible"),
         ),
     }
-    from calibration import localization as local
-
-    outside = {
-        "example": [
-            DATA / "pixels/kepler",
-            DATA / "gaia-dr3-kepler-field",
-            DATA / "index.sqlite",
-        ],
-        "localization": [local.OUT / "maps"],
-    }
     for name, draw in drawn.items():
-        missing = [str(path) for path in outside.get(name, []) if not path.exists()]
-        if missing:
-            print(f"{name}: needs {', '.join(missing)}", flush=True)
-            continue
         fig = draw()
         fig.savefig(folder / f"{name}.pdf")
         fig.savefig(folder / f"{name}.png", dpi=260)
@@ -1545,12 +1581,8 @@ def development_targets(catalogue):
 def rediscovered(catalogue, bois):
     """The BOIs with the ephemeris of a confirmed KOI: the host's distance from the source, and its Gaia stars within
     2 arcsec."""
-    from calibration import localization as local
-    from localizator import position
-
-    table = pd.DataFrame(json.loads(local.KOI_TABLE.read_text())).set_index(
-        "kepoi_name"
-    )
+    field = read(catalogue, "reference/koi-field")
+    table = read(catalogue, "reference/kois").set_index("kepoi_name")
     stars = read(catalogue, "stars", ["source_id", "ra", "dec"]).set_index("source_id")
     found = []
     for b in bois[bois.kepler_signals.notna()].itertuples():
@@ -1566,9 +1598,7 @@ def rediscovered(catalogue, bois):
                 )
                 * 3600
             )
-            near = position.neighbours(float(host.ra), float(host.dec), local.field())[
-                0
-            ]
+            near = field.loc[field.kic == int(host.kepid), ["east", "north"]].to_numpy()
             found.append(
                 (
                     host.kepler_name,
@@ -1584,78 +1614,94 @@ def rediscovered(catalogue, bois):
     ).drop_duplicates("planet")
 
 
+def inputs(catalogue=CATALOGUE):
+    """Archive the search, controls, quarter diagnostics and raw plotting arrays."""
+    from calibration import paper_inputs
+
+    v3 = Path(catalogue) / "v3"
+    ref = v3 / "reference"
+    ref.mkdir(exist_ok=True)
+    passing = paper_inputs.sources(v3)
+    paper_inputs.mast(ref, passing)
+    paper_inputs.kois(v3)
+    paper_inputs.quarters(v3)
+    np.savez_compressed(ref / "example.npz", **example_data(catalogue))
+    np.savez_compressed(ref / "sky-maps.npz", **sky_maps())
+
+
+def say(section, text, value):
+    print(f"{section:<5} {text}: {value}", flush=True)
+
+
 def numbers(catalogue=CATALOGUE):
     """Every number of Sects. 2 to 4, in the order of the text."""
-    import pickle
+    curves, inventory = read(catalogue, "curves"), read(catalogue, "sources")
+    passed, bois = read(catalogue, "passed"), read(catalogue, "candidates")
+    sample_numbers(catalogue, curves, inventory)
+    search_numbers(catalogue, curves, inventory, passed)
+    localization_numbers(catalogue, inventory, passed)
+    boi_numbers(catalogue, bois)
+    calib = read(catalogue, "calibration/curves")
+    set_numbers(catalogue, calib)
+    h, (cases, _, truth) = holdout(catalogue), calibration(catalogue)
+    holdout_numbers(catalogue, calib, truth)
+    efficiency_numbers(curves, h, cases, truth)
+    vetting_numbers(catalogue, calib, h, truth)
+    koi_numbers(catalogue, passed, bois)
 
-    from astropy.io import fits
 
-    from calibration import localization as local
-    from calibration import localization_maps, transit_gate
-    from calibration.population import catalogue_stellar
-    from calibration.sample_builder import config
-    from calibration.scoring import policy_kept
+def sample_numbers(catalogue, curves, inventory):
+    """The numbers of Sect. 2: the sample."""
     from localizator import pixel_maps
 
-    def say(section, text, value):
-        print(f"{section:<5} {text}: {value}", flush=True)
-
-    def needs(section, text, *paths):
-        """Whether the inputs outside the catalogue are there; if not, says which are missing."""
-        missing = [str(path) for path in paths if not Path(path).exists()]
-        if missing:
-            say(section, text, "needs " + ", ".join(missing))
-        return not missing
-
     # Sect. 2
-    curves = read(catalogue, "curves")
     say(
         "2",
         "light curves PSF Flat, all",
         ((curves.lane == "psf_flat").sum(), len(curves)),
     )
-    kbonus = (
-        DATA
-        / "kbonus/catalogue/hlsp_kbonus-bkg_kepler_kepler_source-catalog_kepler_v1.0_cat.fits"
+    kbonus = read(catalogue, "reference/kbonus")
+    targets = read(catalogue, "reference/kepler-targets").kic
+    say("2", "KBonus sources", len(kbonus))
+    say("2", "of them Kepler targets", int(kbonus.kic.isin(targets).sum()))
+    done = curves[curves.state == "COMPLETE"]
+    say(
+        "2",
+        "attempted stars, completed stars and completed curves",
+        (len(inventory), done.source_id.nunique(), len(done)),
     )
-    targets = DATA / "reference-catalogues/kepler_pipeline_target_ids.csv.gz"
-    inventory = None
-    if needs("2", "the sample", kbonus, targets, localization_maps.INVENTORY):
-        kbonus, targets = fits.getdata(kbonus), set(pd.read_csv(targets).kic)
-        inventory = pd.read_parquet(localization_maps.INVENTORY)
-        say("2", "KBonus sources", len(kbonus))
-        say(
-            "2",
-            "of them Kepler targets",
-            int(np.isin(kbonus["kic"], list(targets)).sum()),
-        )
-        say("2", "sources searched", len(inventory))
-        say(
-            "2",
-            "apertures, custom",
-            (
-                inventory.origin_tpf_kic.nunique(),
-                inventory.origin_tpf_kic[
-                    inventory.origin_tpf_kic >= pixel_maps.CUSTOM
-                ].nunique(),
-            ),
-        )
-        say(
-            "2",
-            "G median, 5% and 95%",
-            inventory.phot_g_mean_mag.quantile([0.5, 0.05, 0.95]).round(2).tolist(),
-        )
-        known = inventory.teff_gspphot.notna() & inventory.logg_gspphot.notna()
-        say(
-            "2",
-            "parallax S/N below 10, of the sources with parameters",
-            f"{100 * (inventory.parallax_snr[known] < 10).mean():.1f}%",
-        )
-        say(
-            "2",
-            "sources without Gaia parameters",
-            share(int((~known).sum()), len(inventory)),
-        )
+    say(
+        "2",
+        "apertures, custom",
+        (
+            inventory.origin_tpf_kic.nunique(),
+            inventory.origin_tpf_kic[
+                inventory.origin_tpf_kic >= pixel_maps.CUSTOM
+            ].nunique(),
+        ),
+    )
+    say(
+        "2",
+        "G median, 5% and 95%",
+        inventory.G.quantile([0.5, 0.05, 0.95]).round(2).tolist(),
+    )
+    known = inventory.teff_gspphot.notna() & inventory.logg_gspphot.notna()
+    say(
+        "2",
+        "parallax S/N below 10, of the sources with parameters",
+        f"{100 * (inventory.parallax_snr[known] < 10).mean():.1f}%",
+    )
+    say(
+        "2",
+        "sources without Gaia parameters",
+        share(int((~known).sum()), len(inventory)),
+    )
+
+
+def search_numbers(catalogue, curves, inventory, passed):
+    """The numbers of Sects. 3.1 to 3.3: the light curves, the search and vetting."""
+    from calibration.sample_builder import config
+    from photometry.star_share import SHARE_SCALE, expected_flux
 
     # Sect. 3
     windows = json.loads(
@@ -1688,36 +1734,39 @@ def numbers(catalogue=CATALOGUE):
             round(ratio[d.share < 0.2].median(), 2),
         ),
     )
-    passed = read(catalogue, "passed")
     q = passed[
         passed.boi
         & (passed.localization == "ON_STAR")
         & (passed.pixel_snr_at_star > 10)
     ].copy()
     q["ratio"] = q.pixel_drop / q.expected_drop
-    q = q.merge(d[["source_id", "period_psf", "share"]], on="source_id")
-    q = q[abs(q.det_period / q.period_psf - 1) < 1e-3]
-    say(
-        "3.1",
-        "pixel drop / expected, SAP; PSF Flat at s < 0.2",
-        (
-            round(q[q.lane == "sap_flat"].ratio.median(), 2),
-            round(q[(q.lane == "psf_flat") & (q.share < 0.2)].ratio.median(), 2),
-        ),
+    members = d.melt(
+        id_vars=["source_id", "share"],
+        value_vars=["signal_id_psf", "signal_id_sap"],
+        value_name="signal_id",
     )
-    if inventory is not None:
-        density = np.array(
-            [
-                catalogue_stellar(t, g)["density_solar"]
-                for t, g in zip(inventory.teff_gspphot, inventory.logg_gspphot)
-            ]
-        )
+    members["lane"] = members.variable.str[-3:] + "_flat"
+    q = q.merge(members, on=["lane", "source_id", "signal_id"], validate="1:1")
+    q = q.merge(inventory[["source_id", "G", "bp_rp"]], on="source_id", validate="m:1")
+    flux = np.array([expected_flux(g, c) for g, c in zip(q.G, q.bp_rp)])
+    q["aligned"] = q.pixel_drop / (q.m_depth_ppt * 1e-3 * SHARE_SCALE * flux)
+    for col in ("ratio", "aligned"):
         say(
-            "3.2",
-            "sources whose shortest period is above 0.5 d",
-            f"{100 * (0.25 / np.sqrt(density) > 0.5).mean():.1f}%",
+            "3.1",
+            f"pixel drop / expected ({col}), SAP and PSF Flat at s < 0.2",
+            (
+                round(q[q.lane == "sap_flat"][col].median(), 3),
+                round(q[(q.lane == "psf_flat") & (q.share < 0.2)][col].median(), 3),
+            ),
         )
+    density = inventory.search_density_solar
+    say(
+        "3.2",
+        "sources whose shortest period is above 0.5 d",
+        f"{100 * (0.25 / np.sqrt(density) > 0.5).mean():.1f}%",
+    )
     rows = survey(catalogue)
+    say("3.3", "unresolved detections", len(read(catalogue, "held", ["lane"])))
     for lane, name in PRODUCTS.items():
         of = rows[rows.lane == lane]
         say("3.2", f"detections {name}", len(of))
@@ -1735,54 +1784,58 @@ def numbers(catalogue=CATALOGUE):
         "passed without the first test (a quantity unavailable)",
         share(int(passed.score.isna().sum()), len(passed)),
     )
-    # Sect. 3.4: the KBonus quarters and MAST's lists of TPFs, and the localizer's own results
-    if needs(
+
+
+def localization_numbers(catalogue, inventory, passed):
+    """The numbers of Sect. 3.4 on the localization."""
+    from calibration.paper_inputs import parent_quarters
+    from localizator import pixel_maps
+
+    # Sect. 3.4: MAST's lists of TPFs, and the localizer's maps
+    stars = inventory[
+        inventory.source_id.isin(passed.source_id)
+        & (inventory.origin_tpf_kic < pixel_maps.CUSTOM)
+    ].drop_duplicates("source_id")
+    own = parent_quarters(Path(catalogue) / "v3/reference/mast-lc.csv.gz")
+    quarters = [
+        (parent, int(q))
+        for parent, observed in zip(stars.origin_tpf_kic, stars.kbonus_quarters)
+        for q in observed.split(",")
+        if int(q) > 0
+    ]
+    say(
         "3.4",
-        "quarters in another target's TPF",
-        localization_maps.INVENTORY,
-        DATA / "index.sqlite",
-    ):
-        stars = pd.read_parquet(
-            localization_maps.INVENTORY,
-            columns=["source_id", "origin_tpf_kic", "ra_deg", "dec_deg"],
-        ).astype({"source_id": int})
-        stars = stars[
-            stars.source_id.isin(passed.source_id)
-            & (stars.origin_tpf_kic < pixel_maps.CUSTOM)
-        ].astype({"source_id": str})
-        stars = stars.drop_duplicates("source_id").set_index("source_id")
-        own = localization_maps.listings(sorted(stars.origin_tpf_kic.unique()))
-        quarters = localization_maps.star_quarters(stars.index)
-        quarters = quarters[quarters.quarter > 0]
-        lacking = [
-            q not in own[stars.origin_tpf_kic[s]]
-            for s, q in zip(quarters.source_id, quarters.quarter)
-        ]
-        say(
-            "3.4",
-            "quarters of the passing signals' stars without their parent's TPF",
-            share(int(np.sum(lacking)), len(quarters)),
-        )
-    if needs("3.4", "noise and alignment", local.OUT / "maps", local.OUT / "positions"):
-        ratios = []
-        for path in sorted((local.OUT / "maps").glob("*.pickle")):
-            for quarters in pickle.loads(path.read_bytes()).values():
-                for m in quarters:
-                    if len(m["empty"]) >= 6:
-                        ratios.append(
-                            np.sqrt(np.median((m["empty"] / m["error"]) ** 2) / 0.4549)
-                        )
-        say(
-            "3.4",
-            "noise of the empty phases over the formal errors, median",
-            round(float(np.median(ratios)), 2),
-        )
-        signals, _ = local.results()
-        say(
-            "3.4",
-            "shift of the quarters' coordinates, median pixels",
-            round(float(signals["shift"].median()), 3),
-        )
+        "quarters of the passing signals' stars without their parent's TPF",
+        share(sum(q not in own[parent] for parent, q in quarters), len(quarters)),
+    )
+    maps = read(catalogue, "calibration/localization-quarters")
+    alternate = maps[maps.alternate].merge(
+        passed[["lane", "signal_id", "source_id"]],
+        on=["lane", "signal_id"],
+        validate="m:1",
+    )
+    say(
+        "3.4",
+        "alternate maps, unique source-quarters, stars",
+        (
+            len(alternate),
+            len(alternate.drop_duplicates(["source_id", "quarter"])),
+            alternate.source_id.nunique(),
+        ),
+    )
+    say(
+        "3.4",
+        "noise of the empty phases over the formal errors, median",
+        round(float(maps.noise_over_errors[maps.empty_phases >= 6].median()), 2),
+    )
+    say(
+        "3.4",
+        "shift of the quarters' coordinates, median pixels",
+        round(
+            float(maps.shift_pixels.median()),
+            3,
+        ),
+    )
     for lane, name in PRODUCTS.items():
         say(
             "3.4",
@@ -1791,12 +1844,32 @@ def numbers(catalogue=CATALOGUE):
         )
     say("3.4", "verdicts", passed.localization.value_counts().to_dict())
     weak = passed[passed.localization == "NOT_SEEN"]
+    say("3.4", "not seen with peak S/N at least four", int((weak.pixel_snr >= 4).sum()))
     say(
         "3.4",
         "not seen, expected below S/N 4",
         f"{100 * (weak.expected_drop / weak.pixel_drop_error < 4).mean():.0f}%",
     )
-    bois = read(catalogue, "candidates")
+
+
+def boi_numbers(catalogue, bois):
+    """The numbers of Sect. 3.4 on the BOIs."""
+    members = read(catalogue, "boi-members")
+    flags = members.groupby("boi_id")[members.filter(regex="^flag_").columns].any()
+    say("3.4", "BOIs by review flag", flags.sum().to_dict())
+    say("3.4", "distinct BOIs flagged", int(flags.any(axis=1).sum()))
+    say(
+        "3.4",
+        "most alternate eclipse matches in one BOI product",
+        int(members.eclipse_alternate.max()),
+    )
+    say("3.4", "BOIs with two on-source products", len(depths(catalogue)))
+    say(
+        "3.4",
+        "BOIs at the 999 ppt depth limit",
+        int((bois.depth_ppt >= 999 - 1e-6).sum()),
+    )
+    rows = survey(catalogue)
     say("3.4", "BOIs, stars, in both products, stars with more than one", (len(bois), bois.source_id.nunique(),
         int(bois.lanes.str.contains(r"\+").sum()), int((bois.source_id.value_counts() > 1).sum())))  # fmt: skip
     single = bois[~bois.lanes.str.contains(r"\+")]
@@ -1817,19 +1890,18 @@ def numbers(catalogue=CATALOGUE):
         "stars with one BOI in each product, periods within 1%, same transit times",
         (len(pairs), pairs.difference.round(4).tolist()),
     )
-    if needs("3.4", "rediscovered planets", local.KOI_TABLE, local.FIELD):
-        planets = rediscovered(catalogue, bois)
-        say(
-            "3.4",
-            "rediscovered confirmed planets, the hosts' largest distance",
-            (planets.planet.tolist(), planets.distance_arcsec.max()),
-        )
-        hosts = planets.drop_duplicates("kic")
-        say(
-            "3.4",
-            "their hosts, with two Gaia stars within 2 arcsec",
-            (int((hosts.gaia_within_2 >= 2).sum()), len(hosts)),
-        )
+    planets = rediscovered(catalogue, bois)
+    say(
+        "3.4",
+        "rediscovered confirmed planets, the hosts' largest distance",
+        (planets.planet.tolist(), planets.distance_arcsec.max()),
+    )
+    hosts = planets.drop_duplicates("kic")
+    say(
+        "3.4",
+        "their hosts, with two Gaia stars within 2 arcsec",
+        (int((hosts.gaia_within_2 >= 2).sum()), len(hosts)),
+    )
     for lane, name in PRODUCTS.items():
         of = rows[rows.lane == lane]
         long, short = of.period > 200, of.period < 10
@@ -1864,8 +1936,11 @@ def numbers(catalogue=CATALOGUE):
         .to_dict(),
     )
 
+
+def set_numbers(catalogue, calib):
+    """The numbers of Sect. 4.1: the calibration sets."""
+
     # Sect. 4
-    calib = read(catalogue, "calibration/curves")
     groups = {
         "Injected planets": ["synthetic_planet", "hz_planet"], "Confirmed Kepler planets": ["known_planet"], "Injected EBs": ["synthetic_binary"],
         "Injected blended EBs": ["synthetic_blend"], "Gaia DR3 EB candidates": ["real_binary"], "Leaked signals": ["contamination"],
@@ -1891,20 +1966,56 @@ def numbers(catalogue=CATALOGUE):
         .size()
         .to_dict(),
     )
+    same = read(catalogue, "calibration/unchanged")
+    if not same.flux_sha256.eq(same.original_flux_sha256).all():
+        raise ValueError("Scrambled control exclusion without a matching original")
     for lane in PRODUCTS:
-        if needs(
-            "4.1",
-            f"unchanged scrambled {lane}",
-            transit_gate.SAMPLES[lane] / "cases.parquet",
-        ):
-            say(
-                "4.1",
-                f"unchanged scrambled {lane}",
-                sum(
-                    len(transit_gate.unshuffled(transit_gate.cases_of(lane, p)))
-                    for p in ("development", "holdout")
-                ),
-            )
+        say("4.1", f"unchanged scrambled {lane}", int((same.lane == lane).sum()))
+
+
+def held_out_apertures(calib):
+    """Exclude any parent used by either December training set or by the November SAP benchmark."""
+    family = calib.parent_tpf.astype(str).str.removeprefix("kic")
+    development = calib.partition.eq("development")
+    exposed = family[development | calib.prior_sap]
+    return calib[calib.partition.eq("holdout") & ~family.isin(exposed)]
+
+
+def aperture_check(calib, truth):
+    """Sensitivity to shared apertures. The historical evaluation labels stay unchanged."""
+    strict = held_out_apertures(calib)
+    rows = truth.merge(
+        strict[["lane", "case_id", "kic"]], on=["lane", "case_id"], validate="m:1"
+    )
+    known = (
+        rows[rows.kind.eq("known_planet") & rows.outcome.eq("exact")]
+        .groupby(["kic", "signal"])
+        .passed.any()
+    )
+    say("4.2", "holdout curves with no earlier development aperture", len(strict))
+    say(
+        "4.2",
+        "known planets retained without those apertures",
+        share(int(known.sum()), len(known)),
+    )
+    detected = rows[
+        rows.detectable
+        & rows.origin.eq("planet")
+        & rows.kind.isin(["synthetic_planet", "hz_planet"])
+    ]
+    for lane, name in PRODUCTS.items():
+        p = detected[detected.lane == lane]
+        say(
+            "4.2",
+            f"vetted of detectable without those apertures, {name}",
+            share(int(p.passed.sum()), len(p)),
+        )
+
+
+def holdout_numbers(catalogue, calib, truth):
+    """The numbers of Sect. 4.2: the development and holdout sets."""
+    from calibration import transit_gate
+
     say(
         "4.2",
         "development planets above the first test's threshold",
@@ -1915,9 +2026,16 @@ def numbers(catalogue=CATALOGUE):
         "third test: development planets lost; fifth: injected planets lost",
         (transit_gate.LOSS, transit_gate.SHAPE_LOSS),
     )
-    h = holdout(catalogue)
-    cases, found, truth = calibration(catalogue)
+    aperture_check(calib, truth)
     calib["tpf"] = calib.parent_tpf.astype(str).str.removeprefix("kic")
+    overlap = calib.partition.eq("holdout") & calib.tpf.isin(
+        calib.tpf[calib.partition.eq("development")]
+    )
+    say(
+        "4.2",
+        "shared parent TPFs and affected holdout curves, both products",
+        (calib.tpf[overlap].nunique(), int(overlap.sum())),
+    )
     every = calib.groupby(["lane", "tpf"]).partition.nunique()
     shared = {k for k, v in every.items() if v > 1}
     mixed = {
@@ -1944,6 +2062,10 @@ def numbers(catalogue=CATALOGUE):
             od, orr = o[g.detectable.to_numpy()], o[g.recovered.to_numpy()]
             say("4.2", f"  {name} {label}: recovered of detectable, passed of recovered, without them (percentage points)",
                 (round(100 * (d.recovered[od].mean() - d.recovered.mean()), 2), round(100 * (r.passed[orr].mean() - r.passed.mean()), 2)))  # fmt: skip
+
+
+def efficiency_numbers(curves, h, cases, truth):
+    """The numbers of Sect. 4.3: the search efficiency."""
     p = h["planets"]
     for name in COLOUR:
         s = p[(p["product"] == name) & p.detectable]
@@ -1965,11 +2087,25 @@ def numbers(catalogue=CATALOGUE):
         & (truth.origin == "planet")
     ]
     for lane, name in PRODUCTS.items():
-        w = weighted[weighted.lane == lane]
+        w = weighted[(weighted.lane == lane) & (weighted.weight > 0)]
+        family = w.case_id.map(
+            cases[cases.lane == lane].set_index("case_id").parent_tpf
+        )
+        rate, low, high = bootstrap(family, w.weight * w.recovered, w.weight)
+        say(
+            "4.3",
+            f"positive weights, effective sample and bootstrap interval (%), {name}",
+            (
+                len(w),
+                round(w.weight.sum() ** 2 / w.weight.pow(2).sum()),
+                round(low * 100, 1),
+                round(high * 100, 1),
+            ),
+        )
         say(
             "4.3",
             f"recovered, weighted by the occurrence rates, {name}",
-            f"{100 * (w.weight * (w.outcome == 'exact')).sum() / w.weight.sum():.1f}%",
+            f"{100 * rate:.1f}%",
         )
     w = weighted[weighted.lane == "sap_flat"]
     psf = set(curves.source_id[curves.lane == "psf_flat"])
@@ -1978,6 +2114,10 @@ def numbers(catalogue=CATALOGUE):
     ).isin(psf)
     say("4.3", "SAP recovered with and without PSF Flat photometry", (f"{100 * (w.outcome[has] == 'exact').mean():.1f}% of {int(has.sum())}",
         f"{100 * (w.outcome[~has] == 'exact').mean():.1f}% of {int((~has).sum())}"))  # fmt: skip
+
+
+def vetting_numbers(catalogue, calib, h, truth):
+    """The numbers of Sect. 4.4: vetting."""
     s = h["signals"].set_index(["product", "signal"])
     for name in COLOUR:
         for label in ("planet", "known_planet"):
@@ -2008,6 +2148,32 @@ def numbers(catalogue=CATALOGUE):
             len(set(zip(k.kic, k.signal))),
         ),
     )
+    exposed = calib[
+        (calib.kind == "known_planet")
+        & (calib.partition == "holdout")
+        & calib.prior_sap
+    ]
+    unseen = k[~k.kic.isin(exposed.kic)]
+    say(
+        "4.4",
+        "SAP holdout hosts used previously",
+        (
+            exposed.kic.nunique(),
+            calib[
+                (calib.kind == "known_planet")
+                & (calib.partition == "holdout")
+                & (calib.lane == "sap_flat")
+            ].kic.nunique(),
+        ),
+    )
+    say(
+        "4.4",
+        "excluding previously processed hosts, passed in either product",
+        share(
+            len(set(zip(unseen.kic[unseen.passed], unseen.signal[unseen.passed]))),
+            len(set(zip(unseen.kic, unseen.signal))),
+        ),
+    )
     c = h["controls"].set_index(["product", "control"])
     record = stages(catalogue)
     for name in COLOUR:
@@ -2025,6 +2191,18 @@ def numbers(catalogue=CATALOGUE):
             ),
         )
     scrambled = read(catalogue, "calibration/detections")
+    for kind in ("control_inverted_binary", "control_inverted_flare"):
+        cases = calib[
+            (calib.kind == kind)
+            & (calib.partition == "holdout")
+            & (calib.lane == "sap_flat")
+        ]
+        kept = scrambled[
+            (scrambled.lane == "sap_flat")
+            & scrambled.case_id.isin(cases.case_id)
+            & scrambled.vetting_state.eq("KEPT")
+        ]
+        say("4.4", kind, share(kept.case_id.nunique(), len(cases)))
     ids = set(
         zip(
             calib.lane[calib.kind == "control_scrambled"],
@@ -2035,10 +2213,7 @@ def numbers(catalogue=CATALOGUE):
         [k in ids for k in zip(scrambled.lane, scrambled.case_id)]
         & (scrambled.origin == "unexplained")
     ]
-    scrambled = scrambled[
-        scrambled.rules_fired.isna()
-        & np.asarray(policy_kept(scrambled)["linear-score-binary-gate"])
-    ]
+    scrambled = scrambled[scrambled.vetting_state.eq("KEPT")]
     long = scrambled[scrambled.det_period >= 10]
     say(
         "4.4",
@@ -2046,6 +2221,9 @@ def numbers(catalogue=CATALOGUE):
         (len(long), int((long.det_mes < 8).sum())),
     )
 
+
+def koi_numbers(catalogue, passed, bois):
+    """The numbers of Sect. 4.5: the localization tests."""
     # Sect. 4.5
     koi = kois(catalogue)
     say("4.5", "KOI test signals, KOIs", (len(koi), koi.koi.nunique()))
@@ -2059,35 +2237,42 @@ def numbers(catalogue=CATALOGUE):
         "host identified",
         share(int((koi.host_localization == "ON_STAR").sum()), len(koi), 0),
     )
-    if needs("4.5", "hosts with a Gaia companion", local.KOI_TABLE, local.FIELD):
-        from localizator import position
-
-        table = pd.DataFrame(json.loads(local.KOI_TABLE.read_text())).set_index(
-            "kepoi_name"
-        )
-        missed, companions = (
-            koi[koi.host_localization != "ON_STAR"].koi.map(table.kepid).unique(),
-            0,
-        )
-        for kic in missed:
-            host = table[table.kepid == kic].iloc[0]
-            stars = position.neighbours(float(host.ra), float(host.dec), local.field())[
-                0
-            ]
-            own = position.nearest(stars)
-            apart = np.hypot(stars[:, 0] - stars[own, 0], stars[:, 1] - stars[own, 1])
-            companions += int(((apart < 2.2) & (np.arange(len(stars)) != own)).any())
-        say(
-            "4.5",
-            "hosts not identified, of them with a Gaia companion within 2.2 arcsec",
-            (len(missed), companions),
-        )
+    table = read(catalogue, "reference/kois").set_index("kepoi_name")
+    missed = koi[koi.host_localization != "ON_STAR"].koi.map(table.kepid).unique()
+    field = read(catalogue, "reference/koi-field")
+    close = field[field.kic.isin(missed)].merge(
+        field[field.nearest], on="kic", suffixes=("", "_host"), validate="m:1"
+    )
+    apart = np.hypot(close.east - close.east_host, close.north - close.north_host)
+    companions = close.kic[(apart < 2.2) & ~close.nearest].nunique()
+    say(
+        "4.5",
+        "hosts not identified, of them with a Gaia companion within 2.2 arcsec",
+        (len(missed), companions),
+    )
     near = koi.separation_arcsec < 3
     say("4.5", "source accepted within 3 arcsec of the host, beyond", (share(int((koi.localization[near] == "ON_STAR").sum()), int(near.sum()), 0),
         share(int((koi.localization[~near] == "ON_STAR").sum()), int((~near).sum()), 0)))  # fmt: skip
     trials = read(catalogue, "calibration/localization-injections")
+    say(
+        "4.5",
+        "all injections, above flux limit, parents",
+        (len(trials), int((~trials.feasible).sum()), trials.parent_kic.nunique()),
+    )
+    trials = trials[trials.feasible]
     at, away = trials[trials.at_star], trials[~trials.at_star]
     say("4.5", "injected signals", len(trials))
+    for label, group in (
+        ("source below 10", at[at.injected_snr < 10]),
+        ("source at least 10", at[at.injected_snr >= 10]),
+        ("neighbour beyond 3 arcsec", away[away.separation_arcsec > 3]),
+        ("neighbour within 2 arcsec", away[away.separation_arcsec < 2]),
+    ):
+        say(
+            "4.5",
+            f"attributed injections, {label}",
+            (int(group.localization.eq("ON_STAR").sum()), len(group)),
+        )
     say("4.5", "at the source, attributed: S/N 5-10, above 10", (f"{100 * (at.localization[at.injected_snr < 10] == 'ON_STAR').mean():.1f}%",
         f"{100 * (at.localization[at.injected_snr >= 10] == 'ON_STAR').mean():.1f}%"))  # fmt: skip
     say("4.5", "at a neighbour, attributed: beyond 3 arcsec, within 2", (f"{100 * (away.localization[away.separation_arcsec > 3] == 'ON_STAR').mean():.3f}%",
@@ -2116,29 +2301,6 @@ def numbers(catalogue=CATALOGUE):
         "BOIs above 10 d, of them MES above 8",
         (len(above), int((above.mes > 8).sum())),
     )
-    # Expected BOIs from a neighbour: the signals placed elsewhere, by distance, times the odds that such a signal is
-    # attributed to its source, from the injections at a neighbour and the KOIs seen through one.
-    x = passed[passed.localization.isin(["ELSEWHERE", "NEIGHBOUR"])]
-    distance = np.where(
-        x.localization == "NEIGHBOUR",
-        x.rival_separation_arcsec.fillna(1.5),
-        x.offset_arcsec,
-    )
-    total, edges = 0.0, [0, 1, 2, 3, 4, 6, 10, 25, 60]
-    for u, v in zip(edges, edges[1:]):
-        tests = pd.concat(
-            [
-                away.localization[away.separation_arcsec.between(u, v)],
-                koi.localization[koi.separation_arcsec.between(u, v)],
-            ]
-        )
-        rate = (tests == "ON_STAR").mean() if len(tests) else 0.0
-        total += (
-            ((distance >= u) & (distance < v)).sum() * rate / (1 - rate)
-            if rate < 1
-            else 0
-        )
-    say("4.5", "BOIs expected from a neighbouring Gaia star", round(total, 1))
     say(
         "4.5",
         "BOIs with a KOI's, EB's or TCE's ephemeris",
@@ -2148,4 +2310,8 @@ def numbers(catalogue=CATALOGUE):
 
 if __name__ == "__main__":
     command, rest = sys.argv[1], sys.argv[2:]
-    {"numbers": numbers, "figures": figures}[command](*rest)
+    from calibration.paper_inputs import manifest
+
+    {"manifest": manifest, "inputs": inputs, "numbers": numbers, "figures": figures}[
+        command
+    ](*rest)

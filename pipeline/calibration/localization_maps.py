@@ -311,7 +311,7 @@ def other_maps(kic, item, rows):
     from astropy.wcs import WCS
 
     warnings.filterwarnings("ignore")
-    _, raw = next(iter(mast_pixels.fetch([item], mast_pixels.session(4), 4)))
+    delivery, raw = next(iter(mast_pixels.fetch([item], mast_pixels.session(4), 4)))
     tpf = opened(raw, kic)
     wcs, found = WCS(tpf.headers[2]), {}
     for (lane, source_id), group in rows.groupby(["lane", "source_id"]):
@@ -332,7 +332,15 @@ def other_maps(kic, item, rows):
         for i, own in (maps or {"signals": {}})["signals"].items():
             shared = {k: v for k, v in maps.items() if k != "signals"}
             found[lane, group.signal_id.iloc[i]] = (
-                shared | own | {"wcs": wcs.to_header_string(), "inside": inside}
+                shared
+                | own
+                | {
+                    "wcs": wcs.to_header_string(),
+                    "inside": inside,
+                    "tpf_kic": int(kic),
+                    "tpf_url": delivery["url"],
+                    "tpf_sha256": delivery["sha256"],
+                }
             )
     return found
 
@@ -386,8 +394,8 @@ def others(workers):
     )
 
 
-def inverted(workers):
-    """Inverted light curves hold no transits: the signals that pass there test what the localization accepts."""
+def inverted_targets():
+    """Ordinary inversions with a complete passing verdict, before aperture selection."""
     from calibration import transit_gate
 
     stars = pd.read_parquet(INVENTORY, columns=["source_id", "origin_tpf_kic", "ra_deg", "dec_deg", "phot_g_mean_mag"])  # fmt: skip
@@ -398,7 +406,9 @@ def inverted(workers):
             cases = transit_gate.cases_of(lane, partition)
             cases = cases[cases.kind == "control_inverted"][["case_id", "source_id"]]
             rows = pd.read_parquet(GATES / f"signals-{lane}-{partition}-gates.parquet")
-            rows = rows[rows.failed.isna()].drop(columns=["source_id"], errors="ignore")
+            rows = rows[rows.failed.isna() & rows.metric_errors.fillna("").eq("")].drop(
+                columns=["source_id"], errors="ignore"
+            )
             rows = rows.merge(cases.astype({"source_id": str}), on="case_id")
             for r in rows.itertuples():
                 found.append({"lane": lane, "signal_id": f"{r.case_id}/{r.signal_id}", "source_id": r.source_id, "partition": partition,
@@ -413,7 +423,12 @@ def inverted(workers):
         0,
         None,
     )
-    rows = with_left_out(rows)
+    return rows
+
+
+def inverted(workers):
+    """Measure the flux gains of passing ordinary inversions as a localization control."""
+    rows = with_left_out(inverted_targets())
     rows.to_parquet(OUT / "targets-inverted.parquet")
     print(
         len(rows),

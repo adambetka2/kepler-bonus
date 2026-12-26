@@ -51,6 +51,7 @@ from calibration.lane_census import (
     read_lc2,
     single_threaded,
 )
+from calibration.paths import counterpart_path, read_cases
 from calibration.signal_injection import binary_flux, transit_flux
 from common import (
     ROOT,
@@ -658,7 +659,9 @@ def twin_case(c, case):
     truth = read(case["truth"])
     kind = case["kind"]
     record = {
-        k: v for k, v in truth.items() if k not in ("host", "signals", "diagnostics")
+        k: v
+        for k, v in truth.items()
+        if k not in ("host", "signals", "diagnostics", "prepared")
     }
     signals = []
     arrays, metadata = c["clean"], c["metadata"]
@@ -894,10 +897,10 @@ def psf_flat_copy(record):
     `paired_case`, rebuilt as that sample built it, plus a blend's residual or the SAP
     copy's donor's own PSF Flat artifact."""
     truth = read(PSF_SAMPLE / "truth" / f"{record['paired_case']}.json")
-    packet = read(ROOT / truth["prepared"] / "packet.json")
+    packet = read(PSF_SAMPLE / "light-curves" / record["paired_case"] / "packet.json")
     provenance = packet["provenance"]
     if "kbonus_fits" in provenance:
-        arrays, _ = sb.fits_arrays(provenance["kbonus_fits"]["path"])
+        arrays, _ = sb.fits_arrays(sb.registered_fits(provenance))
     else:
         arrays, provenance = sb.lc2_arrays(truth["source_id"])
     prepared, raw, base = sb.prepare(
@@ -1077,7 +1080,7 @@ def psf_lane_jobs(frame, plan, out):
         ]
         if kinds:
             extra[job["host"]["source_id"]] = (kinds, job.get("artifact_pair"))
-    cases = pd.read_parquet(PSF_SAMPLE / "cases.parquet")
+    cases = read_cases(PSF_SAMPLE)
     blends = set(cases.source_id[cases.kind == "synthetic_blend"])
     require(blends <= {s for s, (k, _) in extra.items() if "synthetic_blend" in k},
             "PSF Flat lane jobs no longer reproduce the sample's blend candidates")  # fmt: skip
@@ -1109,7 +1112,7 @@ def psf_lane_jobs(frame, plan, out):
             "artifact_pairs": {k: pair for k in kinds if k.startswith("artifact_")},
             "base": {k: v for k, v in packet.items() if k not in
                      ("arrays", "provenance", "case_id", "calibration_case")},
-            "fits": provenance["kbonus_fits"]["path"] if "kbonus_fits" in provenance else None,
+            "fits": sb.registered_fits(provenance),
             "role": first.role, "psf_prepared": prepared[source],
         }  # fmt: skip
         job["host"] = {
@@ -1728,9 +1731,7 @@ def audit_case(row):
     truth = read(row["truth"])
     stored, meta = load_packet(row["prepared"])
     provenance = meta["provenance"]
-    fits_path = (
-        provenance["kbonus_fits"]["path"] if "kbonus_fits" in provenance else None
-    )
+    fits_path = sb.registered_fits(provenance)
     arrays, prov = sap_arrays(truth["source_id"], fits_path)
     plan = read(Path(row["truth"]).parents[1] / "plan.json")
     true = sky(str(truth["source_id"]), prov["star_share"], plan)
@@ -1773,7 +1774,8 @@ def audit_case(row):
     good = stored["mask"]
     counterpart = truth.get("psf_flat_counterpart")
     if counterpart:
-        kept, _ = load_packet(counterpart["prepared"])
+        sample = Path(row["truth"]).parents[1]
+        kept, _ = load_packet(counterpart_path(sample, counterpart["prepared"]))
         again, _ = psf_flat_copy(counterpart)
         counterpart = set(kept) == set(again) and all(
             np.array_equal(kept[n], again[n], equal_nan=True) for n in kept
@@ -1793,7 +1795,7 @@ def audit_case(row):
 def audit(out, per_kind=200, workers=8):
     """audit.json: sampled cases of every kind rebuilt array by array from their truth record."""
     out = Path(out)
-    cases = pd.read_parquet(out / "cases.parquet")
+    cases = read_cases(out)
     cases = cases[cases.role != "empty"]  # empty_curves audits its own
     picks = [
         g.sample(min(len(g), per_kind if kind == "synthetic_planet" else per_kind // 4), random_state=3)

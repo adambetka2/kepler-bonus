@@ -27,6 +27,9 @@ sys.path.insert(0, str(ROOT))
 from localizator import gaia_field, position  # noqa: E402
 
 OUT = ROOT / "results/calibration-studies/2026-12-23-localizer"
+# Keep the original measurements for comparison. An old cache is incompatible with the new fit.
+POSITIONS = "positions-v3"
+INVERTED = "inverted-v3.parquet"
 KOI_TABLE = ROOT / "data/calibration-sample-design/koi-cumulative-table.json"
 FIELD = ROOT / "data/gaia-dr3-kepler-field"
 CATALOGUE = ROOT / "catalogues/2026-12-full-study"
@@ -40,6 +43,7 @@ COLUMNS = {
 INJECTIONS = 2  # at the star, and as many at a neighbour
 # The KOI test: the verdict had the light curve been its host's, and the host's place from the star.
 HOST = {
+    "host_source_id": "host_source_id", "host_separation_arcsec": "host_separation_arcsec",
     "host_x": "host_east_arcsec", "host_y": "host_north_arcsec", "host_g": "host_g", "host_verdict": "host_localization",
     "host_behind": "host_chi2", "host_share": "host_share_of_probability",
 }  # fmt: skip
@@ -82,14 +86,14 @@ def tests(maps, responses, stars, own, rng):
         return [], []
     nothing, injected = [], []
     motion = (stars[own][2], stars[own][3])
-    distance = np.hypot(stars[:, 0], stars[:, 1])
+    distance = np.hypot(*(stars[:, :2] - stars[own, :2]).T)
     near = [k for k in np.flatnonzero((distance > 0.3) & (distance < 25)) if k != own]
     for k in range(count):
         others = [np.delete(m["empty"], k, axis=0) for m in maps]
         sky = position.Sky(
             responses, maps, motion, [m["empty"][k] for m in maps], others
         )
-        nothing.append(sky.snr(0.0, 0.0))
+        nothing.append(sky.snr(*stars[own, :2], motion))
         if k >= 2 * INJECTIONS:
             continue
         source = own if k < INJECTIONS or not near else int(rng.choice(near))
@@ -98,14 +102,15 @@ def tests(maps, responses, stars, own, rng):
         if not bottom > 0:
             continue
         want = float(np.exp(rng.uniform(np.log(5), np.log(40))))
+        drop = float(want / np.sqrt(bottom))
+        nominal = float(position.flux(stars[source, 4]))
         for i, response in enumerate(responses):
             years = response.year - position.EPOCH
             image = response.image(x + east * years, y + north * years)
-            sky.depths[i] = sky.depths[i] + want / np.sqrt(bottom) * sky.whiten[i](
-                image
-            )
+            sky.depths[i] = sky.depths[i] + drop * sky.whiten[i](image)
         found = position.locate(sky, stars, own)
         injected.append({
+            "injected_drop": drop, "injected_flux": nominal, "feasible": drop <= position.FLUX_MARGIN * nominal,
             "at_star": source == own, "want": want, "separation": float(distance[source]),
             "error": float(np.hypot(found["x"] - x, found["y"] - y)), "best_snr": found["best_snr"],
             "star_snr": found["star_snr"], "behind": found["behind"], "share": found["share"],
@@ -114,7 +119,7 @@ def tests(maps, responses, stars, own, rng):
     return nothing, injected
 
 
-def as_host(sky, stars, host, r):
+def as_host(sky, stars, names, own, host, r):
     """The verdict had the light curve been the known host's: the truth of a KOI seen through its neighbour."""
     x = (host[0] - r.ra_deg) * 3600 * np.cos(np.radians(r.dec_deg))
     y = (host[1] - r.dec_deg) * 3600
@@ -126,6 +131,8 @@ def as_host(sky, stars, host, r):
         position.Sky(sky.responses, sky.maps, tuple(stars[k][2:4])), stars, k
     )
     return {
+        "host_source_id": str(names[k]),
+        "host_separation_arcsec": float(np.hypot(*(stars[k, :2] - stars[own, :2]))),
         "host_x": float(stars[k][0]), "host_y": float(stars[k][1]), "host_g": float(stars[k][4]),
         "host_verdict": position.verdict(found), "host_behind": found["behind"], "host_share": found["share"],
     }  # fmt: skip
@@ -164,7 +171,13 @@ def one_file(path):
             "syy": covariance[1, 1],
             "sxy": covariance[0, 1],
         }
-        found["shift"] = float(np.median([np.hypot(*q.shift) for q in responses]))
+        found["shift_by_quarter"] = [
+            {"quarter": int(m["quarter"]), "shift_pixels": float(np.hypot(*q.shift))}
+            for m, q in zip(quarters, responses, strict=True)
+        ]
+        found["shift"] = float(
+            np.median([q["shift_pixels"] for q in found["shift_by_quarter"]])
+        )
         found["expected_drop"] = float(
             r.depth_ppt / 1e3 * position.flux(r.phot_g_mean_mag)
         )
@@ -172,10 +185,10 @@ def one_file(path):
         if rival is not None:
             found |= {
                 "rival": str(names[rival]), "rival_g": float(stars[rival][4]),
-                "rival_separation": float(np.hypot(*stars[rival][:2])),
+                "rival_separation": float(np.hypot(*(stars[rival, :2] - stars[own, :2]))),
             }  # fmt: skip
         if isinstance(r.koi, str):
-            found |= as_host(sky, stars, hosts()[r.koi], r)
+            found |= as_host(sky, stars, names, own, hosts()[r.koi], r)
         nothing, injected = tests(
             quarters,
             responses,
@@ -197,7 +210,7 @@ def attempt(path):
 
 def measure(workers):
     """Positions of every map file not yet measured, appended in parts."""
-    folder = OUT / "positions"
+    folder = OUT / POSITIONS
     folder.mkdir(parents=True, exist_ok=True)
     done = {}
     for part in folder.glob("files-*.json"):
@@ -240,12 +253,21 @@ def measure(workers):
 def inverted():
     """The inverted light curves' signals, placed by the light they gain in the pixels."""
     warnings.filterwarnings("ignore")
-    table = pd.read_parquet(OUT / "targets-inverted.parquet").set_index(
-        ["lane", "signal_id"]
+    from calibration.localization_maps import inverted_targets
+
+    # Old map caches can also contain unresolved controls.
+    keys = ["lane", "signal_id"]
+    active = inverted_targets().set_index(keys, verify_integrity=True).index
+    table = (
+        pd.read_parquet(OUT / "targets-inverted.parquet")
+        .set_index(keys, verify_integrity=True)
+        .loc[active]
     )
     rows = []
     for path in sorted((OUT / "maps-inverted").glob("*.pickle")):
         for key, quarters in pickle.loads(path.read_bytes()).items():
+            if key not in table.index:
+                continue
             r = table.loc[key]
             row = {"lane": key[0], "signal_id": key[1], "verdict": "NO_PIXELS"}
             if quarters:
@@ -267,7 +289,9 @@ def inverted():
     rows = pd.DataFrame(rows).merge(
         table.reset_index(), on=["lane", "signal_id"], validate="1:1"
     )
-    rows.drop(columns=["left_out"]).to_parquet(OUT / "inverted.parquet")
+    if len(rows) != len(table):
+        raise ValueError("Missing inverted control position")
+    rows.drop(columns=["left_out"]).to_parquet(OUT / INVERTED)
     rows[["partition", "lane", "source_id", "signal_id", "period", "t0", "tdur", "mes", "depth_ppt", "verdict",
           "best_snr", "star_snr", "behind", "share"]].rename(columns=COLUMNS).to_parquet(
         CATALOGUE / "localization-inverted.parquet", index=False
@@ -275,24 +299,46 @@ def inverted():
     print(pd.crosstab(rows.verdict, rows.lane, margins=True).to_string())
 
 
+def latest_batches(folder):
+    """Use the last complete measurement of each aperture for both signals and injections."""
+    latest = {}
+    for manifest in sorted(
+        folder.glob("files-*.json"), key=lambda p: p.stat().st_mtime_ns
+    ):
+        for name in json.loads(manifest.read_text()):
+            latest[int(name)] = manifest
+    if not latest:
+        raise FileNotFoundError(f"Run localization.py measure before using {folder}")
+    groups = {}
+    for parent, manifest in latest.items():
+        path = OUT / "maps" / f"{parent}.pickle"
+        if path.exists() and path.stat().st_mtime_ns > manifest.stat().st_mtime_ns:
+            raise ValueError(f"{path} changed since localization")
+        groups.setdefault(manifest.stem.removeprefix("files-"), set()).add(parent)
+    return groups
+
+
+def measurements(folder, batches, kind):
+    parts = []
+    for stamp, parents in batches.items():
+        data = pd.read_parquet(folder / f"{kind}-{stamp}.parquet")
+        if not data.empty:
+            parts.append(data[data.parent.isin(parents)])
+    return pd.concat(parts, ignore_index=True)
+
+
 def results():
-    parts = sorted(
-        (OUT / "positions").glob("signals-*.parquet"), key=lambda p: p.stat().st_mtime
-    )
-    signals = pd.concat([pd.read_parquet(p) for p in parts], ignore_index=True)
-    signals = signals.drop_duplicates(
-        ["lane", "signal_id"], keep="last", ignore_index=True
-    )
-    trials = pd.concat(
-        [
-            pd.read_parquet(p)
-            for p in sorted((OUT / "positions").glob("trials-*.parquet"))
-        ],
-        ignore_index=True,
-    )
-    trials = trials.drop_duplicates(
-        ["lane", "signal_id", "want", "at_star"], keep="last", ignore_index=True
-    )
+    folder = OUT / POSITIONS
+    batches = latest_batches(folder)
+    signals = measurements(folder, batches, "signals")
+    trials = measurements(folder, batches, "trials")
+
+    keys = ["lane", "signal_id"]
+    present = signals.set_index(keys, verify_integrity=True).index
+    missing = targets().index.difference(present)
+    if len(missing):
+        raise ValueError(f"{len(missing)} localization targets have no measurement")
+    trials = trials[trials.set_index(keys).index.isin(targets().index)]
     seen = signals.best_snr.notna()
     signals.loc[seen, "verdict"] = [
         position.verdict(r) for r in signals[seen].to_dict("records")
@@ -449,7 +495,19 @@ def own_names(bois):
     """Each BOI its own name: of BOIs of a star that share one, the later is named after the star's last detection."""
     from calibration.transit_gate import survey_rows
 
-    taken = bois.boi_id.duplicated()
+    # Keep identifiers for unchanged product detections, even when the strongest
+    # position switches products. Retired names must not migrate to a new signal.
+    previous = CATALOGUE / "bois.csv"
+    ids = ["lanes", "boi_ids"]
+    old = (
+        pd.read_csv(previous, usecols=ids + ["boi_id"])
+        if previous.exists()
+        else pd.DataFrame(columns=ids + ["boi_id"])
+    )
+    names = bois[ids].merge(old, how="left", on=ids, validate="1:1").boi_id
+    fresh = names.isna()
+    names = names.fillna(bois.boi_id)
+    taken = fresh & (names.isin(old.boi_id) | names.duplicated())
     stars = set(bois.source_id[taken])
     last = {}
     cases = {f"{lane}:{s}" for s in stars for lane in ("psf_flat", "sap_flat")}
@@ -458,17 +516,23 @@ def own_names(bois):
         for signal in row.get("signals") or []:
             number = int(signal["signal_id"].split(":")[1])
             last[star] = max(last.get(star, 0), number)
-    names = bois.boi_id.copy()
+    for name in old.boi_id:
+        _, star, n = name.split("-")
+        last[star] = max(last.get(star, 0), int(n))
     for i in bois.index[taken]:
         star = bois.source_id[i]
         last[star] += 1
         names[i] = f"BOI-{star}-{last[star]}"
+    if not names.is_unique:
+        raise ValueError("Nonunique BOI names")
     return bois.assign(boi_id=names)
 
 
 def apply():
     """The localization of every signal that passes the gates, and the BOIs: those whose light comes from their star."""
     signals, trials = results()
+    trials = trials.sort_values(["lane", "signal_id", "want"]).reset_index(drop=True)
+    signals = signals.sort_values(["lane", "signal_id"]).reset_index(drop=True)
     trials.rename(columns=TRIALS).to_parquet(
         CATALOGUE / "localization-injections.parquet", index=False
     )
@@ -482,6 +546,8 @@ def apply():
         + signals.y**2 * signals.syy
         + 2 * signals.x * signals.y * signals.sxy
     ) / signals.offset**2
+    # Radial error is isotropic by convention at zero displacement.
+    along = along.where(signals.offset != 0, (signals.sxx + signals.syy) / 2)
     signals["sigma"] = np.sqrt(along.where(along > 0))
     places = ["ra_deg", "dec_deg"]
     signals = signals[["lane", "signal_id", *places, *COLUMNS, *HOST]].rename(
@@ -490,7 +556,10 @@ def apply():
     check_kois(signals)
     signals = signals.drop(columns=[*places, *HOST.values()])
     kept = pd.read_csv(
-        CATALOGUE / "kept-signals.csv", dtype={"source_id": str}, low_memory=False
+        CATALOGUE / "kept-signals.csv",
+        dtype={"source_id": str},
+        low_memory=False,
+        float_precision="round_trip",
     )
     first = list(kept)[: list(kept).index("metric_errors") + 1]
     kept = kept[
@@ -508,9 +577,9 @@ def apply():
     kept["kepler_hosts"] = kept.kepler_signals.map(kepler_hosts)
     dismissed = kept.failed_gate.notna()
     kept.loc[dismissed, list(COLUMNS.values())] = None
-    kept["localization"] = kept.localization.where(~dismissed, "NOT_RUN").fillna(
-        "NO_PIXELS"
-    )
+    if kept.loc[~dismissed, "localization"].isna().any():
+        raise ValueError("Missing position for a passing detection")
+    kept["localization"] = kept.localization.where(~dismissed, "NOT_RUN")
     entries, chosen = merged(kept[~dismissed])
     kept["boi"] = kept.index.isin(chosen)
     kept.to_csv(CATALOGUE / "kept-signals.csv", index=False)

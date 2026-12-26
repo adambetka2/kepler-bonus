@@ -25,6 +25,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from calibration import vetting_policy as vp  # noqa: E402
+from calibration.paths import read_cases  # noqa: E402
 from calibration.scoring import SYNTHETIC_PLANETS, efficiency_after, policy_kept  # noqa: E402
 from runner.outputs import RunOutputs  # noqa: E402
 from vetter.policy import (  # noqa: E402
@@ -90,7 +91,7 @@ def packet(folder):
 
 
 def cases_of(lane, partition):
-    cases = pd.read_parquet(SAMPLES[lane] / "cases.parquet")
+    cases = read_cases(SAMPLES[lane])
     return cases[cases.partition == partition]
 
 
@@ -197,11 +198,16 @@ def run_survey(manifest, out, workers=2):
                    check=True, capture_output=True)  # fmt: skip
 
 
-def kept_signals(lane, partition):
+def kept_signals(lane, partition, *, historical_fit=False):
+    # Reproduce the original fitting roster only when fitting the frozen scores.
+    # It included candidates with metric failures. Reports always use full verdicts.
+    if historical_fit and partition != "development":
+        raise ValueError("Only development candidates enter the historical fit")
     cases = cases_of(lane, partition)
     c = pd.read_parquet(STUDIES / RUNS[lane, partition] / "score/candidates.parquet")
     c = c[c.case_id.isin(cases.case_id)].reset_index(drop=True)
-    c = c[np.asarray(policy_kept(c)[SEALED])]
+    assessed = c.drop(columns="metric_errors") if historical_fit else c
+    c = c[policy_kept(assessed, (SEALED,))[SEALED]]
     c = c.drop(columns=["kind", "source_id", "family", "partition"], errors="ignore")
     return c.merge(
         cases[["case_id", "kind", "source_id", "family", "prepared"]], on="case_id"
@@ -213,9 +219,10 @@ def measure(partition):
     with tempfile.NamedTemporaryFile("w", suffix=".jsonl") as manifest:
         for lane in SAMPLES:
             stored = RunOutputs(STUDIES / RUNS[lane, partition] / "attempts/1")
-            for case, group in kept_signals(lane, partition).groupby(
-                "case_id", sort=False
-            ):
+            signals = kept_signals(
+                lane, partition, historical_fit=partition == "development"
+            )
+            for case, group in signals.groupby("case_id", sort=False):
                 found = stored.read_json(case, "detections/detections.json")
                 clocks = {c["signal_id"]: c for c in found["candidates"]}
                 rows = request([clocks[s] for s in group.signal_id], found.get("search_detections") or found["candidates"])  # fmt: skip
@@ -249,9 +256,9 @@ def measured(path):
     return out
 
 
-def signals_with_metrics(lane, partition):
+def signals_with_metrics(lane, partition, *, historical_fit=False):
     """The kept signals with the gate's metrics; a scrambled curve's transits keep their own dates."""
-    signals = kept_signals(lane, partition)
+    signals = kept_signals(lane, partition, historical_fit=historical_fit)
     clock = RunOutputs(STUDIES / RUNS[lane, partition] / "attempts/1").database
     clock = pd.read_sql(
         "SELECT case_id, signal_id, tdur AS duration FROM candidates", clock
@@ -310,11 +317,18 @@ def is_planet(signals):
     ).to_numpy()
 
 
-def fit():
+def training_signals():
+    """The original development roster, including unresolved measurements."""
+    return {
+        lane: signals_with_metrics(lane, "development", historical_fit=True)
+        for lane in SAMPLES
+    }
+
+
+def transit_scores(training):
     """Each lane's penalised logistic score of its planets against its unidentified signals."""
     scores = {}
-    for lane in SAMPLES:
-        s = signals_with_metrics(lane, "development")
+    for lane, s in training.items():
         planet = is_planet(s)
         used = (
             planet
@@ -355,6 +369,11 @@ def fit():
             int((used & ~planet).sum()),
             "unidentified",
         )
+    return scores
+
+
+def fit():
+    scores = transit_scores(training_signals())
     (OUT / "scores.json").write_text(json.dumps(scores, indent=1) + "\n")
     print(json.dumps(scores, indent=1))
 
@@ -369,11 +388,10 @@ def fired(metrics, lane):
     return "shape" if shape_pieces(metrics, policy["shape_gate"]) else None
 
 
-def fit_shape():
+def shape_score(training):
     """The shape score: binaries against planets of both lanes, among the signals the transit gate passes."""
     x, binary, injected = [], [], []
-    for lane in SAMPLES:
-        s = signals_with_metrics(lane, "development")
+    for lane, s in training.items():
         eclipsing = s.label.str.contains("eclipsing").to_numpy()
         s = s[is_planet(s) | eclipsing]
         for m, label in zip(metrics_of(s), s.label):
@@ -391,12 +409,17 @@ def fit_shape():
     score = {"intercept": intercept} | dict(zip(names, weights)) | {"cut": cut}
     score = {k: round(float(v), 4) for k, v in score.items()}
     print(int(binary.sum()), "binaries,", int((~binary).sum()), "planets")
+    return score
+
+
+def fit_shape():
+    score = shape_score(training_signals())
     print(json.dumps(score, indent=1))
     print("as in vetter.policy:", score == SHAPE_SCORE)
 
 
 def unshuffled(cases):
-    """Scrambled curves equal to their originals: too short for a second block."""
+    """Scrambled curves whose usable flux is identical to the original."""
     host = cases[cases.kind == "control_original"].set_index("source_id").prepared
     return {
         r.case_id for r in cases[cases.kind == "control_scrambled"].itertuples()
@@ -445,12 +468,14 @@ def report(partition):
     """What the vetting keeps without and with the gates."""
     record, known, found = {}, {False: set(), True: set()}, set()
     for lane in SAMPLES:
-        s = signals_with_metrics(lane, partition)
+        cases = cases_of(lane, partition)
+        truth, skip = truth_of(lane, partition, cases), unshuffled(cases)
+        measured = signals_with_metrics(lane, partition)
+        # Exclude unchanged scrambles from signal totals as well as control rates.
+        s = measured[~measured.case_id.isin(skip)].copy()
         s["failed"] = [fired(m, lane) for m in metrics_of(s)]
         s["passed"] = s.failed.isna()
         s.to_parquet(OUT / f"signals-{lane}-{partition}-gates.parquet")
-        cases = cases_of(lane, partition)
-        truth, skip = truth_of(lane, partition, cases), unshuffled(cases)
         real = truth[(truth.signal_kind == "known_planet") & (truth.outcome == "exact")]
         injected = truth[
             (truth.signal_kind == "planet") & truth.kind.isin(SYNTHETIC_PLANETS)
@@ -459,23 +484,26 @@ def report(partition):
             STUDIES / RUNS[lane, partition] / "score/candidates.parquet"
         )
         c = c[c.case_id.isin(cases.case_id)].reset_index(drop=True)
+        # Count searchable truth signals, excluding the separate artifact copies.
+        recovered = injected[injected.outcome == "exact"]
+        injected_keys = list(zip(recovered.case_id, recovered.matched_signal_id))
         found |= set(real.planet)
         record[lane] = {}
         for gated in (False, True):
             kept = s[s.passed] if gated else s
             keys = set(zip(kept.case_id, kept.signal_id))
-            known[gated] |= {
+            retained = {
                 p
                 for p, k in zip(real.planet, zip(real.case_id, real.matched_signal_id))
                 if k in keys
             }
+            known[gated] |= retained
             flags = np.array([k in keys for k in zip(c.case_id, c.signal_id)])
             curve = efficiency_after(injected, c, flags, 100)["gamma_fit"]
-            exact = kept[kept.match == "exact"]
             record[lane]["with_gates" if gated else "without_gates"] = {
                 "signals": len(kept), "snr_50": round(curve["snr_at_50pct"], 2), "snr_90": round(curve["snr_at_90pct"], 2),
-                "injected_planets": int((exact.label == "planet").sum()),
-                "known_planets": int((exact.label == "known_planet").sum()),
+                "injected_planets": sum(k in keys for k in injected_keys),
+                "known_planets": len(retained),
                 "eclipsing_binaries": int(kept.label.str.contains("eclipsing").sum()),
                 "false_alarms": false_alarms(kept, cases, skip),
             }  # fmt: skip

@@ -1,15 +1,16 @@
 """Where a signal's light comes from: the position at which one star explains its depth maps best.
 
 A dimming star leaves the same image in every quarter, the pixel response function (PRF) at its position times one
-flux drop. Its S/N at a position is the matched filter of that image in the depth maps, in the noise the maps show at
-empty phases (localizator/pixel_maps.py). The S/N over the sky is largest at the source: the best position, its error,
-and how much worse the light curve's own star or any Gaia neighbour explains the signal all follow from it.
+flux drop. The signed S/N is the matched filter at the source, with noise estimated from empty phases.
+For localization, compare the gain in chi-square of models that can only dim and have a finite flux budget
+(localizator/profile.py). The reported peak significance is the square root of that gain.
 """
 
 import math
 
 import numpy as np
 
+from localizator import profile
 from localizator.cone_search import ArchiveUnreachable, archive_columns  # noqa: F401
 
 ARCSEC = 3600.0
@@ -27,6 +28,9 @@ SEEN = 4.0
 LIKELIEST = 0.5
 
 
+# Allow color and flux-scale uncertainty in the G to Kepler conversion.
+# The independent SAP scale alone is 1.30 times this zero point at median color.
+FLUX_MARGIN = 2.0
 ZERO_FLUX = 1.74e5  # e/s of a 12th magnitude star in Kepler's band
 
 
@@ -221,31 +225,20 @@ class Sky:
         top, bottom = self.quarters(x, y, motion).sum(axis=0)
         return top / math.sqrt(bottom) if bottom > 0 else 0.0
 
-    def gain(self, x, y):
-        """The chi-square a star at the position explains; negative where it would have to brighten."""
-        value = self.snr(x, y)
-        return value * abs(value)
+    def gain(self, x, y, motion=None, limit=math.inf):
+        """Improvement in chi-square for one dimming star with a bounded loss."""
+        top, bottom = self.quarters(x, y, motion).sum(axis=0)
+        return profile.gain(top, bottom, limit)
 
-    def climb(self, x, y):
-        """(gain, x, y) of the nearest maximum, by a pattern search."""
-        best, step = self.gain(x, y), 1.0
-        while step > 0.02:
-            around = [
-                (x + a * step, y + b * step)
-                for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1))
-            ]
-            value, at = max((self.gain(*p), p) for p in around)
-            if value <= best:
-                step /= 2
-                continue
-            if math.hypot(*at) > REACH:
-                break
-            best, (x, y) = value, at
-        return best, x, y
+    def significance(self, x, y, motion=None, limit=math.inf):
+        return math.sqrt(self.gain(x, y, motion, limit))
 
-    def covariance(self, x, y, best, step=0.1):
-        """The position's covariance (arcsec squared) from the gain's curvature at its maximum; NaN without one."""
-        f = self.gain
+    def covariance(self, x, y, best, step=0.1, motion=None, limit=math.inf):
+        """Position covariance from the curvature of the profiled gain, in arcsec squared."""
+
+        def f(a, b):
+            return self.gain(a, b, motion, limit)
+
         xx = f(x + step, y) + f(x - step, y) - 2 * best
         yy = f(x, y + step) + f(x, y - step) - 2 * best
         xy = (
@@ -258,32 +251,6 @@ class Sky:
         if not (curvature[0, 0] > 0 and np.linalg.det(curvature) > 0):
             return np.full((2, 2), np.nan)
         return np.linalg.inv(curvature)
-
-
-def worse(sky, best, star):
-    """Chi-square by which a star explains the signal worse than the best gain.
-
-    Coordinates and PRF are off by FLOOR per axis: a star may be displaced, at that cost.
-    """
-    x, y, motion = star[0], star[1], (star[2], star[3])
-
-    def excess(dx, dy):
-        snr = sky.snr(x + dx, y + dy, motion)
-        return best - snr * abs(snr) + (dx * dx + dy * dy) / FLOOR**2
-
-    value, (a, b), step = excess(0.0, 0.0), (0.0, 0.0), FLOOR
-    if value <= 0.0:
-        return max(value, 0.0)
-    while step > 0.02:
-        around = [
-            (a + i * step, b + j * step) for i, j in ((1, 0), (-1, 0), (0, 1), (0, -1))
-        ]
-        least, place = min((excess(*p), p) for p in around)
-        if least < value:
-            value, (a, b) = least, place
-        else:
-            step /= 2
-    return max(value, 0.0)
 
 
 def aligned(maps, ra, dec, stars):
@@ -303,17 +270,27 @@ def aligned(maps, ra, dec, stars):
 
 
 def locate(sky, stars, own):
-    """The best position and how the light curve's star (row `own` of `stars`) and its neighbours compare with it."""
-    snr = np.array([sky.snr(s[0], s[1], (s[2], s[3])) for s in stars])
-    starts = [(0.0, 0.0)] + [
-        (stars[k][0], stars[k][1])
-        for k in np.argsort(-snr)[:2]
-        if k != own or math.hypot(*stars[k][:2]) > 1.0
-    ]
-    best, x, y = max(sky.climb(*p) for p in starts)
-    covariance = sky.covariance(x, y, best)
-    behind = np.array([worse(sky, best, s) for s in stars])
-    terms = sky.quarters(0.0, 0.0, (stars[own][2], stars[own][3]))
+    """Best position and profiled scores of the selected star and its neighbours.
+
+    The raw drop and signed S/N describe the matched Gaia position, before
+    the amplitude constraint. The free and stellar scores use bounded fits.
+    """
+    stars = np.ascontiguousarray(stars, dtype=float)
+    limits = FLUX_MARGIN * flux(stars[:, 4])
+    if all(isinstance(q, Response) and profile.supported(q) for q in sky.responses):
+        solution = profile.native(profile.packed(sky), stars, limits, own, FLOOR, REACH)
+    else:
+
+        def evaluate(s, x, y, east, north):
+            return s.quarters(x, y, (east, north)).sum(axis=0)
+
+        solution = profile.solve(evaluate, sky, stars, limits, own, FLOOR, REACH)
+    best, x, y, peak, scores = solution
+    motion = tuple(stars[peak, 2:4])
+    ceiling = float(limits.max())
+    covariance = sky.covariance(x, y, best, motion=motion, limit=ceiling)
+    behind = best - scores
+    terms = sky.quarters(*stars[own, :2], tuple(stars[own, 2:4]))
     top, bottom = terms.sum(axis=0)
     drop, error = (
         (top / bottom, 1.0 / math.sqrt(bottom)) if bottom > 0 else (0.0, math.inf)
@@ -323,7 +300,8 @@ def locate(sky, stars, own):
     used = terms[:, 1] > 0
     amplitude = terms[used, 0] / terms[used, 1]
     return {
-        "x": x, "y": y, "best_snr": math.copysign(math.sqrt(abs(best)), best), "star_snr": float(snr[own]),
+        "x": x, "y": y, "best_snr": math.sqrt(best), "star_snr": float(drop / error),
+        "peak_pmra": float(motion[0]), "peak_pmdec": float(motion[1]), "peak_limit": ceiling,
         "covariance": covariance, "behind": float(behind[own]), "share": float(weight[own] / weight.sum()),
         "drop": float(drop), "drop_error": float(error),
         "rival": int(rivals[0]) if rivals else None, "rival_behind": float(behind[rivals[0]]) if rivals else None,
@@ -335,8 +313,8 @@ def verdict(found):
     """ON_STAR, NEIGHBOUR (a star too close to tell apart is as likely or likelier), ELSEWHERE, or NOT_SEEN."""
     if found["best_snr"] < SEEN:
         return "NOT_SEEN"
-    if found["behind"] > CONSISTENT:
+    if found["behind"] >= CONSISTENT:
         return "ELSEWHERE"
     if found["star_snr"] < SEEN:
         return "NOT_SEEN"
-    return "NEIGHBOUR" if found["share"] < LIKELIEST else "ON_STAR"
+    return "NEIGHBOUR" if found["share"] <= LIKELIEST else "ON_STAR"

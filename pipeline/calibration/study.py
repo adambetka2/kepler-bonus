@@ -7,6 +7,7 @@ import sys
 import time
 from pathlib import Path
 
+from calibration.paths import resolve_case, sample_root
 from common import ROOT, config_file, digest, read, receipt, require, write
 from runner.outputs import RunOutputs
 
@@ -46,15 +47,30 @@ def code_state(paths=CODE):
 
 def sample_state(registry=REGISTRY):
     """The registered sample, every record checked against its receipt."""
-    path, registry = registry, read(registry)
-    for name, record in {**registry["records"], **registry["manifests"]}.items():
-        require(
-            digest(Path(record["path"])) == record["sha256"],
-            f"Sample record changed since registration: {name}",
-        )
+    path = Path(registry).resolve()
+    registered = read(path)
+    root = sample_root(registered)
+    records = {name: root / name for name in registered["records"]}
+    records.update(
+        {name: root / "manifests" / f"{name}.jsonl" for name in registered["manifests"]}
+    )
+    found = {name: digest(file) for name, file in records.items()}
+    expected = {
+        name: rec["sha256"]
+        for name, rec in (registered["records"] | registered["manifests"]).items()
+    }
+    # The SAP archive has two documented byte versions after a storage move.
+    # Accept only an entire receipt set, never a mix of the two.
+    moved = path.with_name(path.stem + "-relocated.json")
+    if found != expected and path == REGISTRIES["sap_flat"] and moved.is_file():
+        other = read(moved)
+        require(other["registry_sha256"] == digest(path), "Different sample registry")
+        expected.update(other["replaced_sha256"])
+        path = moved
+    require(found == expected, f"Sample record changed since registration: {root}")
     return {
-        "name": registry["name"],
-        "root": registry["root"],
+        "name": registered["name"],
+        "root": str(root),
         "registry_sha256": digest(path),
     }
 
@@ -87,11 +103,13 @@ def start(folder, code, sample, partitions):
     write(folder / "config.json", config_file())
     lines = []
     for part in partitions:
-        lines += (
-            (Path(sample["root"]) / "manifests" / f"{part}-all.jsonl")
-            .read_text()
-            .splitlines()
-        )
+        manifest = Path(sample["root"]) / "manifests" / f"{part}-all.jsonl"
+        with manifest.open() as stream:
+            lines.extend(
+                json.dumps(resolve_case(sample["root"], json.loads(line)))
+                for line in stream
+                if line.strip()
+            )
     (folder / "manifest.jsonl").write_text("\n".join(lines) + "\n")
     study = {
         "schema": 1, "name": folder.name, "state": "RUNNING", "started_utc": now(),
@@ -249,7 +267,7 @@ def score(name, bootstrap=200, workers=10, studies=STUDIES):
         out = folder / f"score-{n}"
     command = [
         sys.executable, "-m", "calibration.scoring", *map(str, attempts(folder)),
-        "--sample", study["sample"]["root"], "--out", str(out),
+        "--sample", str(sample_root(study["sample"])), "--out", str(out),
         "--workers", str(workers), "--bootstrap", str(bootstrap),
     ]  # fmt: skip
     subprocess.run(command, cwd=ROOT, check=True)

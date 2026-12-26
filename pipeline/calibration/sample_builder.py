@@ -26,6 +26,7 @@ from calibration.lane_census import (
     robust_std,
     single_threaded,
 )
+from calibration.paths import read_cases
 from calibration.signal_injection import SMOOTHER, binary_flux, flattened, transit_flux
 from common import (
     DATA,
@@ -156,6 +157,17 @@ def lc2_arrays(source_id):
     )
     arrays = {key: table[name].to_numpy() for key, name in LC2_COLUMNS.items()}
     return arrays, {"shard": str(folder)}
+
+
+def registered_fits(provenance):
+    """Find a registered target FITS by name and verify its original receipt."""
+    record = provenance.get("kbonus_fits")
+    if record is None:
+        return None
+    archived = Path(record["path"])
+    path = archived if archived.is_file() else KBONUS_FITS / archived.name
+    require(digest(path) == record["sha256"], f"KBonus FITS changed: {path}")
+    return str(path)
 
 
 def fits_arrays(path):
@@ -1760,7 +1772,7 @@ def audit_case(row):
 def audit(out, per_kind=200, workers=4):
     """audit.json: sampled cases of every lane kind rebuilt array by array from their truth record."""
     out = Path(out)
-    cases = pd.read_parquet(out / "cases.parquet")
+    cases = read_cases(out)
     cases = cases[cases.role != "empty"]  # empty_curves audits its own
     picks = [
         g.sample(

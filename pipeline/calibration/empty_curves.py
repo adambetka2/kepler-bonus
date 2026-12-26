@@ -23,6 +23,7 @@ import pandas as pd
 
 from calibration import sample_builder as sb
 from calibration.lane_census import robust_std
+from calibration.paths import read_cases, resolve_case
 from common import digest, load_packet, read, receipt, require, save_packet, write
 from detector.gap_padding import MIN_SEARCH_CADENCES
 
@@ -105,6 +106,7 @@ def lane_of(sample):
 def build(row, kind, sample, case_id):
     """One empty case from its control_original `row`: packet, truth, case row."""
     sample = Path(sample)
+    row = resolve_case(sample, row)
     arrays, metadata = load_packet(row["prepared"])
     seed = seed_of(kind, row["source_id"])
     empty = empty_arrays(arrays, metadata, kind, seed)
@@ -125,7 +127,7 @@ def build(row, kind, sample, case_id):
     write(path, truth)
     return row | {
         "case_id": case_id, "kind": kind, "prepared": str(folder), "truth": str(path),
-        "truth_sha256": digest(path), "packet_sha256": digest(folder / "photometry.npz"),
+        "truth_sha256": digest(path), "packet_sha256": digest(folder / "packet.json"),
         "usable_cadences": int(empty["mask"].sum()), "n_signals": 0, "role": "empty",
         "host_weight": np.nan, "lane_weight": np.nan, "hz_stratum": False, "artifact_pair": None,
         **({"cross_lane": None, "psf_flat_twin": None} if "cross_lane" in row else {}),
@@ -198,7 +200,7 @@ def summarise(sample):
 
 def audit(sample):
     """Every empty case rebuilt from its truth and its source packet, against storage."""
-    cases = pd.read_parquet(Path(sample) / "cases.parquet")
+    cases = read_cases(sample)
     bad = []
     for row in cases[cases.kind.isin(KINDS)].to_dict("records"):
         truth = read(row["truth"])

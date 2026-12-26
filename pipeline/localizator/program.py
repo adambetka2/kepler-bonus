@@ -235,7 +235,7 @@ def located(responses, maps, stars, names, depth_ppt, ra, dec):
         "snr": found["best_snr"], "expected_drop": expected,
         "shift_pixels": float(np.median([np.hypot(*r.shift) for r in responses])), "stars": len(stars),
         "rival": None if rival is None else {
-            "source_id": str(names[rival]), "separation_arcsec": float(np.hypot(*stars[rival][:2])),
+            "source_id": str(names[rival]), "separation_arcsec": float(np.hypot(*(stars[rival, :2] - stars[own, :2]))),
             "magnitude": float(stars[rival][4]), "behind": found["rival_behind"],
         },
     } | {k: found[k] for k in ("star_snr", "behind", "share", "drop", "drop_error", "quarters_chi2")}  # fmt: skip
