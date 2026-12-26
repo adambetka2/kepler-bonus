@@ -4,11 +4,13 @@ We selected 406,547 *Kepler* background sources for a transit search. These sour
 
 ## Main campaign (v3)
 
+The [full v3 catalogue](catalogue/v3/) includes [one row per BOI](catalogue/v3/candidates.parquet), [the individual detections and review flags](catalogue/v3/boi-members.parquet), and [the calibration datasets](catalogue/v3/calibration/). The [survey snapshot at `66aa89d`](https://github.com/adambetka2/kepler-bonus/tree/66aa89d16c9475597beba1ff53c5147533b01bb5) preserves the data and code used for the results below.
+
 We submitted 250,923 flattened PSF light curves (PSF Flat) and 406,547 simple aperture light curves (SAP) for separate searches. The nominal period range was 0.5–500 d. Searches completed on 652,206 curves from 403,570 distinct stars. Preparation failed for 5,264 SAP curves, leaving 2,977 stars with no usable product.
 
 Of 1,938,018 detections, 1,155 had unresolved vetting and 14,078 passed all applicable tests. The pixel analysis attributed 1,831 detections to the searched source. Merging products gives **1,408 KBonus objects of interest (BOIs) on 1,251 stars**. We paired detections on the same star when their periods differed by less than 0.1% and their epochs agreed within the longer transit duration, modulo the PSF Flat period. Either product can establish attribution. Both detected 456 BOIs, and both support the position for 423. There are 116 stars with multiple BOIs. Twelve signals match confirmed planet timings. Such matches leave the host uncertain in crowded fields.
 
-The updated pixel fits changed 70 product decisions across the on-source threshold compared with [the earlier release](https://github.com/adambetka2/kepler-bonus/tree/13cb7943713b503d2dcf93edd16a20f163ad1a6f). The catalogue retains 1,392 BOI identifiers, retires 48 and adds 16. The search and vetting thresholds are unchanged. See `v3/attribution-changes` for the affected detections.
+The updated pixel fits changed 70 product decisions across the on-source threshold compared with [the earlier release](https://github.com/adambetka2/kepler-bonus/tree/13cb7943713b503d2dcf93edd16a20f163ad1a6f). The catalogue retains 1,392 BOI identifiers, retires 48 and adds 16. The search and vetting thresholds are unchanged. See the [attribution changes](catalogue/v3/attribution-changes.parquet) for the affected detections.
 
 <img src="figures/pipeline.png" width="440">
 
